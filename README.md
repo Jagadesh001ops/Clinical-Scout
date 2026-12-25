@@ -33,11 +33,25 @@ The best five trials are checked automatically. The others are checked on reques
 
 ## Run it
 
-You need Python 3.11 or newer, Node.js 22.12 or newer (22, 24 or 26), and a free [Groq key](https://console.groq.com/keys).
+You need [Docker Desktop](https://docs.docker.com/desktop/) and a free [Groq key](https://console.groq.com/keys).
 
-Copy `backend/.env.example` to a file named `.env` in this folder and add your key. Git ignores `.env`.
+Copy `backend/.env.example` to a file named `.env` in this folder and add your key. Git ignores `.env`, and the key is never stored in an image.
 
-In PowerShell, from this folder, start the API:
+With Docker Desktop open, run this from this folder:
+
+```powershell
+docker compose up --build --watch
+```
+
+The website is at http://localhost:3000 and the API at http://localhost:8000/docs. Saved code changes are picked up while it runs; reload the page to see them. Packages are downloaded the first time, and again only when `backend/requirements.txt`, `package.json` or `package-lock.json` changes. After changing `.env`, run the command again.
+
+**Open the sample case** needs no key and no API.
+
+The API has no sign-in yet, so run it only on your own computer. Compose keeps both addresses private to it.
+
+### Without Docker
+
+You need Python 3.11 or newer and Node.js 22.12 or newer (22, 24 or 26). Start the API:
 
 ```powershell
 python -m venv backend\.venv
@@ -53,11 +67,14 @@ npm install
 npm start
 ```
 
-**Open the sample case** needs no key and no API.
-
-The API has no sign-in yet, so run it only on your own computer.
-
 ## Check it
+
+```powershell
+docker compose run --rm --build api-tests
+docker compose run --rm --build website-tests
+```
+
+Or without Docker:
 
 ```powershell
 backend\.venv\Scripts\python -m pytest backend
@@ -73,6 +90,7 @@ These tests use no network and no key. To try the real services, open **Actions 
 backend/                  API, trial search, agents and their tests
 clinicalscout-frontend/   Website and its tests
 .github/workflows/        The live check
+compose.yaml              Runs both parts, and their tests, with Docker
 ```
 
 ## Planned
