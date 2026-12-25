@@ -2,7 +2,14 @@
 
 The API behind the website. It has the trial search and the two agents.
 
-Run these from the project folder, in PowerShell. Python 3.11 or newer is needed.
+To run everything with Docker, see the [main README](../README.md). The two checks also work there, except for `--record`, which has to write to your folder:
+
+```powershell
+docker compose run --rm --build api python -m backend.scripts.live_check
+docker compose run --rm --build api python -m backend.scripts.agents_check
+```
+
+Without Docker, run these from the project folder, in PowerShell. Python 3.11 or newer is needed.
 
 ```powershell
 python -m venv backend\.venv
