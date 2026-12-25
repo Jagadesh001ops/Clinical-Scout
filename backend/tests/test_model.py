@@ -92,5 +92,5 @@ def test_failures_are_reported(replies):
 
 def test_a_missing_key_is_explained(monkeypatch):
     monkeypatch.delenv("GROQ_API_KEY", raising=False)
-    with pytest.raises(ModelUnavailable, match="GROQ_API_KEY is missing"):
+    with pytest.raises(ModelUnavailable, match="GROQ_API_KEY is not set.*repository secret"):
         ask(ModelClient())

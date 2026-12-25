@@ -85,7 +85,10 @@ class ModelClient:
         """Returns the reply's text, or None if it is unusable and worth asking for again."""
         key = self._api_key or os.getenv("GROQ_API_KEY")
         if not key:
-            raise ModelUnavailable("GROQ_API_KEY is missing from the .env file")
+            raise ModelUnavailable(
+                "GROQ_API_KEY is not set. On your computer, add it to the .env file in the project folder. "
+                "On GitHub, add it as a repository secret under Settings > Secrets and variables > Actions"
+            )
         waits = failures = 0
         while True:
             try:
