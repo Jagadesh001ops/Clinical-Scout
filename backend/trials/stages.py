@@ -9,7 +9,10 @@ _ONE = r"(?:iv|iii|ii|i|[0-4])[abc]?\d?"
 _JOIN = r"\s*(?:,\s*(?:or|and)\b|,|/|-|\u2013|\bto\b|\bor\b|\band\b|\bthrough\b)\s*(?:stages?\s+)?"
 _STAGES = re.compile(rf"\bstages?\s+({_ONE}(?:{_JOIN}{_ONE})*)\b", re.IGNORECASE)
 _RANGE = re.compile(r"-|\u2013|\bto\b|\bthrough\b", re.IGNORECASE)
-_NEGATIVE = re.compile(r"\b(no|not|without|non|absence|exclud\w+)\b", re.IGNORECASE)
+_NEGATIVE = re.compile(r"\b(no|not|without|non|absence|exclud\w+|ineligible)\b", re.IGNORECASE)
+# These have stages of their own, or are about another cancer than the one the trial studies.
+_OTHER_ILLNESS = re.compile(r"\b(kidney|renal|ckd|fibrosis|ulcers?|heart|copd|other|another|prior|previous|history|except|unless)\b", re.IGNORECASE)
+_SPREAD = re.compile(r"\b(?:distant |overt )*metasta(?:tic disease|ses|sis)\W*$", re.IGNORECASE)
 
 
 def _number(text: str) -> int:
@@ -31,16 +34,25 @@ def stages_in(text: str) -> set[int]:
     return found
 
 
-def trial_stages(trial: Trial) -> set[int]:
-    """The stages a trial says it takes, from its title, conditions, keywords and inclusion criteria."""
-    inclusion = re.split(r"(?im)^\W*(?:key\s+)?(?:exclusion|non-inclusion|ineligibility)\b", trial.criteria)[0]
-    found: set[int] = set()
-    for line in [trial.title, *trial.conditions, *trial.keywords, *inclusion.splitlines()]:
-        if _NEGATIVE.search(line):
-            continue
-        found |= stages_in(line)
-        if re.search(r"\bmetastatic\b", line, re.IGNORECASE):
-            found.add(4)
-        if re.search(r"\b(advanced|unresectable)\b", line, re.IGNORECASE):
-            found |= {3, 4}
-    return found
+def trial_stages(trial: Trial) -> tuple[set[int], set[int]]:
+    """The stages a trial says it takes, and the ones it says it refuses."""
+    parts = re.split(r"(?im)^\W*(?:key\s+)?(?:exclusion|non-inclusion|ineligibility)\b", trial.criteria, maxsplit=1)
+    named: set[int] = set()
+    vague: set[int] = set()
+    refused: set[int] = set()
+    lines = [(line, False) for line in (trial.title, *trial.conditions, *trial.keywords, *parts[0].splitlines())]
+    lines += [(line, True) for line in "".join(parts[1:]).splitlines()]
+    for line, excluding in lines:
+        # One line can take some stages and refuse others, so each sentence is read on its own.
+        for sentence in re.split(r"(?<=[.;])\s+", line):
+            if excluding or _NEGATIVE.search(sentence):
+                if not _OTHER_ILLNESS.search(sentence):
+                    refused |= stages_in(sentence) | ({4} if _SPREAD.search(sentence) else set())
+                continue
+            named |= stages_in(sentence)
+            if re.search(r"\bmetastatic\b", sentence, re.IGNORECASE):
+                vague.add(4)
+            if re.search(r"\b(advanced|unresectable)\b", sentence, re.IGNORECASE):
+                vague |= {3, 4}
+    # "Advanced" in a title says less than a stage number, or a refusal, in the criteria.
+    return named or vague - refused, refused - named

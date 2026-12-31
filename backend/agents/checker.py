@@ -27,6 +27,19 @@ FORMULA = re.compile(r"=\s*\(140\b|\(140\s*[-\u2013]\s*age\)", re.IGNORECASE)
 LIST_HEADING = re.compile(r"\b(as follows|the following)\b[^:]*:?$|:$", re.IGNORECASE)
 EXCEPTION = re.compile(r"\b(except\w*|unless)\b", re.IGNORECASE)
 ANY_OF = re.compile(r"\b(one|any|either|at least one|1) (or more )?of\b|\beither\b", re.IGNORECASE)
+# Lines that only say who else may join, or define a term. Failing one of these rules nobody out.
+WIDENS = re.compile(
+    r"^note\b.*\b(allowed|permitted|eligible)\b|\balso (eligible|allowed|permitted)\b"
+    r"|\bacceptable\b.*\bmethods\b|\bchildbearing potential (is )?defined as\b",
+    re.IGNORECASE,
+)
+STRICT_WORDS = re.compile(
+    r"\b(must|should|require\w*|only|exclud\w*|ineligible|not (be )?(allowed|permitted|eligible))\b|[<>\u2264\u2265]", re.IGNORECASE
+)
+CANCER_TYPES = re.compile(
+    r"\b(adenocarcinoma|squamous|neuroendocrine|sarcoma|carcinosarcoma|lobular|ductal|serous|endometrioid|urothelial"
+    r"|small[- ]cell|clear[- ]cell)", re.IGNORECASE
+)
 RULE_WORDS = re.compile(r"\b(must|should|require\w*|eligible|allowed|permitted|exclud\w*|at least)\b|[<>=\u2264\u2265]", re.IGNORECASE)
 
 # For these, saying nothing about a problem does not show it is absent. The patient has to say so.
@@ -50,8 +63,8 @@ For every numbered line, in order, write one requirement. If a line holds severa
 - plain: the requirement in plain English, said to the patient, at most 15 words. Write exclusions as what must be true, for example "You have no active hepatitis B".
 - fact: the kind of patient fact this requirement is about.
 - uses: the numbers of the patient facts that decide it. Leave it empty when no listed fact is about this requirement. Never cite an unrelated fact.
-- why: one plain sentence to the patient that compares those facts with the requirement and explains any medical term. At most 25 words, or 12 for "unknown". Never say the patient has something the facts do not say.
-- verdict: "met" if the facts show the patient satisfies the trial on this point. For an exclusion, "met" means the patient is clear of it. "not_met" if the facts show the opposite. "unknown" if the facts do not say. When in doubt, use "unknown". A fact that is not mentioned is unknown, not absent: if no fact speaks of a transplant, "no transplant" is "unknown". "not_a_rule" only for a line that asks nothing of the patient, such as a definition or a formula.
+- why: one plain sentence to the patient that compares those facts with the requirement and explains any medical term. At most 25 words. For "unknown", say in at most 12 words what the facts leave out, such as "You did not mention a platelet count". Never write only "unknown". Never say the patient has something the facts do not say.
+- verdict: "met" if the facts show the patient satisfies the trial on this point. For an exclusion, "met" means the patient is clear of it. "not_met" if the facts show the opposite. "unknown" if the facts do not say. When in doubt, use "unknown". A fact that is not mentioned is unknown, not absent: if no fact speaks of a transplant, "no transplant" is "unknown". Do not assume detail the patient did not give: "colon cancer" does not show that it is an adenocarcinoma. "not_a_rule" only for a line that asks nothing of the patient, such as a definition or a formula.
 - settles: only for "unknown", what information would answer it, such as "A recent creatinine result". Otherwise null.
 
 Then write:
@@ -92,7 +105,7 @@ class Requirement(BaseModel):
 
 class LeftOut(BaseModel):
     quote: str
-    reason: Literal["note", "repeated", "later_stage"]
+    reason: Literal["note", "repeated", "later_stage", "exception"]
 
 
 class TrialCheck(BaseModel):
@@ -146,6 +159,13 @@ def _is_aside(text: str) -> bool:
     return bool(FORMULA.search(text) or (NOTE.search(text) and not RULE_WORDS.search(text)))
 
 
+def _only_widens(text: str) -> bool:
+    """True for an exception or definition such as "Patients with rectal cancer are also eligible"."""
+    if re.search(r"\bchildbearing potential (is )?defined as\b", text, re.IGNORECASE):
+        return True
+    return bool(WIDENS.search(text)) and not STRICT_WORDS.search(text)
+
+
 def _only_introduces(text: str) -> bool:
     """True for a list heading that sets no rule of its own, such as "Adequate liver function defined as follows:"."""
     if not LIST_HEADING.search(text) or EXCEPTION.search(text):
@@ -191,7 +211,7 @@ def split_criteria(criteria: str) -> tuple[list[Line], list[LeftOut]]:
         elif text.lower().rstrip(":").endswith("as follows") and index < len(rows) and not later and _only_introduces(text):
             continue  # A heading whose list is not indented.
         same = (kind, " ".join(re.findall(r"\w+|[<>=≤≥]", text.lower())))
-        reason = "later_stage" if later else "note" if _is_aside(text) else "repeated" if same in seen else None
+        reason = "later_stage" if later else "exception" if _only_widens(text) else "note" if _is_aside(text) else "repeated" if same in seen else None
         if reason:
             left_out.append(LeftOut(quote=text, reason=reason))
             continue
@@ -233,6 +253,25 @@ def _prompt(trial: Trial, lines: list[Line], profile: Profile) -> str:
     return "\n".join(parts)
 
 
+def _evidence(item: RequirementReply, known: list[Fact]) -> list[Fact]:
+    """The cited facts, corrected when the model named a measured value but gave another fact's number."""
+    cited = [known[number - 1] for number in dict.fromkeys(item.uses) if 1 <= number <= len(known)]
+    if any(fact.name == item.fact for fact in cited):
+        return cited
+    named = [fact for fact in known if fact.name == item.fact]
+    if named and cited and item.fact not in NEEDS_SAYING:
+        return named
+    # "other" holds anything, so on its own it cannot stand in for a missing kind of fact.
+    return [fact for fact in cited if fact.name != FactName.other]
+
+
+def _assumes_type(line: Line, known: list[Fact]) -> bool:
+    """Whether the trial names a cancer type, such as adenocarcinoma, that the patient never mentioned."""
+    types = {match[0].lower() for match in CANCER_TYPES.finditer(line.text)}
+    said = " ".join(fact.value.lower() for fact in known)
+    return bool(types) and not any(kind in said for kind in types)
+
+
 def _supported(verdict: Verdict, line: Line, facts: list[Fact]) -> bool:
     """Whether the cited facts can carry the verdict. Silence about a problem never can."""
     if not facts:
@@ -246,15 +285,18 @@ def _supported(verdict: Verdict, line: Line, facts: list[Fact]) -> bool:
 
 
 def _requirement(item: RequirementReply, line: Line, known: list[Fact]) -> Requirement:
-    facts = [known[number - 1] for number in dict.fromkeys(item.uses) if 1 <= number <= len(known)]
+    facts = _evidence(item, known)
     verdict: Verdict = "unknown" if item.verdict == "not_a_rule" else item.verdict
     why, settles = item.why, item.settles
     if verdict != "unknown" and not _supported(verdict, line, facts):
         verdict, why, settles = "unknown", "You did not mention this, so it cannot be decided yet.", None
         facts = []
+    elif verdict == "met" and item.fact == FactName.condition and _assumes_type(line, known):
+        verdict, why, settles = "unknown", "You did not say which type of this cancer you have.", "Your pathology report"
     if verdict == "unknown":
-        # "other" holds anything, so it says little about an unknown it did not settle.
         facts = [fact for fact in facts if fact.name != FactName.other]
+        if len(why.split()) < 3:
+            why = "Your description does not cover this yet."
     return Requirement(
         plain=item.plain,
         quote=line.text,

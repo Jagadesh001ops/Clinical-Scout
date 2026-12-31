@@ -36,12 +36,21 @@ def mistakes(profile: Profile, conditions: list[str], top: RankedTrial, result: 
     claims = [r for r in result.requirements if BRAIN_CLAIM.search(r.why) and not says_absent(r.why)]
     silent = [r for r in result.requirements if r.verdict == "met" and NEVER_MENTIONED.search(r.quote)]
     unread = [r for r in result.requirements if r.fact is None]
+    # Agent 2 reads the criteria itself, so this also catches a trial that the ranking misread.
+    by_stage = [r for r in result.requirements if r.verdict == "not_met" and r.fact == FactName.stage]
+    by_stage += [reason for reason in top.reasons if reason.startswith("Seems to")]
+    terse = [r for r in result.requirements if len(r.why.split()) < 3]
+    decided = [r for r in result.requirements if r.verdict != "unknown"]
+    misplaced = [r for r in decided if all(f.name == FactName.other for f in r.patient_facts) and r.fact != FactName.other]
     return [
         (profile.stage() == 4, "The stage was read as 4"),
         (all(says_absent(f.value) for f in brain), "The clear brain scan was not saved as spread to the brain"),
         (not claims, "No explanation says the cancer is in the brain"),
         (not any("liver" in c.lower() for c in conditions), "The liver was not searched as a separate illness"),
-        (not any("Seems to be for stage" in r for r in top.reasons), "The top trial is not for another stage"),
+        (len(conditions) > 1, "The broader name of the illness was searched too"),
+        (not by_stage, "The top trial does not rule out the patient's stage"),
+        (not terse, f"Every answer has an explanation ({len(terse)} do not)"),
+        (not misplaced, "Every decided answer shows the fact it is about"),
         (not silent, "Nothing the patient left out was marked as met"),
         (not unread, f"Every line was read ({len(unread)} of {len(result.requirements)} were not)"),
     ]

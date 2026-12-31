@@ -33,8 +33,11 @@ def score(trial: Trial, request: SearchRequest, miles: float) -> tuple[int, list
         points = 10
         reasons.append("Listed by the registry as related to your condition")
 
-    stages = trial_stages(trial) if request.stage is not None else set()
-    if request.stage in stages:
+    stages, refused = trial_stages(trial) if request.stage is not None else (set(), set())
+    if request.stage in refused:
+        points -= OTHER_STAGE_PENALTY
+        reasons.append(f"Seems to exclude stage {request.stage}, which is your stage")
+    elif request.stage in stages:
         points += 15
         reasons.append(f"Takes stage {request.stage}")
     elif stages:

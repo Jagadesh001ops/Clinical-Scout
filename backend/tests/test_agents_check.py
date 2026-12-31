@@ -20,16 +20,16 @@ def failed(spread, conditions, reason, requirements):
     return [text for ok, text in mistakes(profile, conditions, top, result) if not ok]
 
 
-def requirement(quote, verdict, why, fact="spread"):
+def requirement(quote, verdict, why, fact="spread", facts=({"name": "spread", "value": "liver"},)):
     return Requirement(
-        plain="x", quote=quote, kind="must_not_have", verdict=verdict, why=why, fact=fact, patient_facts=[], settles=None
+        plain="x", quote=quote, kind="must_not_have", verdict=verdict, why=why, fact=fact, patient_facts=list(facts), settles=None
     )
 
 
 def test_the_first_real_run_would_fail():
     found = failed(
         "brain",
-        ["colon cancer", "liver metastasis"],
+        ["liver metastasis"],
         "Seems to be for stage 2 and 3, and you are stage 4",
         [
             requirement("Metastatic disease", "not_met", "You have liver and brain metastases."),
@@ -37,7 +37,7 @@ def test_the_first_real_run_would_fail():
             requirement("Skipped", "unknown", "Ask the trial team.", fact=None),
         ],
     )
-    assert len(found) == 6
+    assert len(found) == 7
 
 
 def test_a_good_run_passes():
@@ -45,4 +45,18 @@ def test_a_good_run_passes():
         requirement("Brain metastases", "met", "Your brain scan was clear, so you have no brain metastases."),
         requirement("Solid organ transplantation", "unknown", "You did not mention this."),
     ]
-    assert failed("No spread to the brain", ["colon cancer"], "Takes stage 4", good) == []
+    assert failed("No spread to the brain", ["colon cancer", "colorectal cancer"], "Takes stage 4", good) == []
+
+
+def test_the_second_real_run_would_fail():
+    found = failed(
+        "No spread to the brain",
+        ["colon cancer"],
+        "Takes stage 4",
+        [
+            requirement("Patients with stage IV disease are excluded", "not_met", "Your stage excludes you.", "stage"),
+            requirement("ECOG below 2", "met", "Your ECOG is 1.", "ecog_status", [{"name": "other", "value": "brain scan clear"}]),
+            requirement("AST below 3 x ULN", "unknown", "unknown", "liver_function"),
+        ],
+    )
+    assert len(found) == 4
