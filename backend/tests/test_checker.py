@@ -260,3 +260,66 @@ def test_the_model_can_set_aside_a_note_but_not_a_rule():
 )
 def test_a_list_heading_that_is_itself_a_rule_is_checked(criteria, expected):
     assert [line.text for line in split_criteria(criteria)[0]] == expected
+
+
+# The mistakes of the second real run, on trial NCT07595874.
+
+
+def test_exceptions_and_definitions_cannot_rule_anyone_out():
+    text = """* Patients with rectal cancer treated like colon cancer are also eligible
+* Note: Surgery to relieve an obstruction will be allowed as long as no distant metastatic disease
+* Childbearing potential defined as having had menses in the past > 1 year
+* Note: Patients with stage IV disease are excluded
+* NOTE: Platelet transfusions are not permitted within 14 days
+* Patients with ECOG 0-1 are eligible"""
+    lines, left_out = split_criteria(text)
+    assert [line.number for line in lines] == [1, 2, 3] and lines[2].text == "Patients with ECOG 0-1 are eligible"
+    assert [item.reason for item in left_out] == ["exception"] * 3
+
+
+def test_a_wrong_fact_number_is_corrected_from_the_kind_of_fact():
+    patient = Profile(facts=[Fact(name=FactName.ecog_status, value="1"), Fact(name=FactName.other, value="brain scan clear")])
+    item = verdict_on("ECOG 2 or lower", "met", [2], "ecog_status", "Inclusion", patient)
+    assert item.verdict == "met" and [fact.value for fact in item.patient_facts] == ["1"]
+    assert verdict_on("Platelets above 75", "met", [2], "blood_counts", "Inclusion", patient).verdict == "unknown"
+
+
+def test_a_cancer_type_the_patient_did_not_give_is_not_assumed():
+    text = "Histologically confirmed colorectal adenocarcinoma"
+    assert verdict_on(text, "met", [1], "condition", "Inclusion").verdict == "unknown"
+    assert verdict_on("Confirmed colon cancer", "met", [1], "condition", "Inclusion").verdict == "met"
+    gene = "Colon cancer with a mutation of the kirsten rat sarcoma (KRAS) oncogene"
+    assert verdict_on(gene, "met", [1], "condition", "Inclusion").verdict == "met"
+    told = Profile(facts=[Fact(name=FactName.condition, value="Colon adenocarcinoma")])
+    assert verdict_on(text, "met", [1], "condition", "Inclusion", told).verdict == "met"
+
+
+def test_an_unknown_always_has_an_explanation():
+    result, _ = check([{**answer(1, "stage", "unknown"), "why": "unknown"}, *GOOD[1:]])
+    assert by_quote(result)["Stage IV colon cancer"].why == "Your description does not cover this yet."
+
+
+# The third real run, on trial NCT07143487, put answers beside the wrong lines.
+
+GROUPS = """* STEP 1 PROBANDS: No patients with stage 0 or in-situ colorectal cancer
+* STEP 1 PROBANDS: Patients with synchronous second malignancies are eligible
+* FDRs: Age >= 18 years"""
+
+
+def test_an_answer_goes_to_the_line_it_copied_not_the_number_it_gave():
+    def said_of(line, copied):
+        return {**answer(line, "stage", "unknown"), "plain": copied, "copied": copied}
+
+    result, groq = check(
+        [
+            said_of(2, "No patients with stage 0 or in-situ colorectal"),
+            said_of(3, "Patients with synchronus second malignancies are eligible"),
+            said_of(1, "Something the trial never says anywhere at all"),
+        ],
+        GROUPS,
+        again=[said_of(3, "Age 18 years")],
+    )
+    assert {item.quote.split(": ")[1][:12]: item.plain[:12] for item in result.requirements} == {
+        "No patients ": "No patients ", "Patients wit": "Patients wit", "Age >= 18 ye": "Age 18 years",
+    }
+    assert "3. FDRs" in groq.asked[1]["messages"][1]["content"]

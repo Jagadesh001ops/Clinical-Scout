@@ -9,7 +9,7 @@ tokens used, and it fails if a known mistake comes back.
 import re
 import sys
 
-from ..agents.checker import TrialCheck, check_trial
+from ..agents.checker import Requirement, TrialCheck, check_trial
 from ..agents.errors import ModelUnavailable
 from ..agents.intake import find_trials, read_description
 from ..agents.model import ModelClient
@@ -30,18 +30,40 @@ NEVER_MENTIONED = re.compile(r"transplant|\bhiv\b|hepatitis|pregnan|neuropath|se
 BRAIN_CLAIM = re.compile(r"\byou(r| have)\b[^.]*\bbrain\b[^.]*\b(metasta|cancer|tumou?r|spread)", re.IGNORECASE)
 
 
+def about_another_line(item: Requirement) -> bool:
+    """True when an answer shares no telling word with the trial's words shown beside it."""
+
+    def telling(text: str) -> set[str]:
+        return {word[:5] for word in re.findall(r"[a-z]{4,}|\d+", text.lower())} - {"your", "have", "must", "with", "that", "patie"}
+
+    return not telling(item.plain) & telling(item.quote)
+
+
 def mistakes(profile: Profile, conditions: list[str], top: RankedTrial, result: TrialCheck) -> list[tuple[bool, str]]:
     """Each known mistake, and whether this run was free of it."""
     brain = [f for f in profile.facts if f.name == FactName.spread and "brain" in f.value.lower()]
     claims = [r for r in result.requirements if BRAIN_CLAIM.search(r.why) and not says_absent(r.why)]
     silent = [r for r in result.requirements if r.verdict == "met" and NEVER_MENTIONED.search(r.quote)]
     unread = [r for r in result.requirements if r.fact is None]
+    # Agent 2 reads the criteria itself, so this also catches a trial that the ranking misread.
+    by_stage = [r for r in result.requirements if r.verdict == "not_met" and r.fact == FactName.stage]
+    by_stage += [reason for reason in top.reasons if reason.startswith("Seems to")]
+    terse = [r for r in result.requirements if len(r.why.split()) < 3]
+    decided = [r for r in result.requirements if r.verdict != "unknown"]
+    misplaced = [r for r in decided if all(f.name == FactName.other for f in r.patient_facts) and r.fact != FactName.other]
+    shifted = [r for r in result.requirements if r.fact is not None and about_another_line(r)]
     return [
         (profile.stage() == 4, "The stage was read as 4"),
         (all(says_absent(f.value) for f in brain), "The clear brain scan was not saved as spread to the brain"),
         (not claims, "No explanation says the cancer is in the brain"),
         (not any("liver" in c.lower() for c in conditions), "The liver was not searched as a separate illness"),
-        (not any("Seems to be for stage" in r for r in top.reasons), "The top trial is not for another stage"),
+        (len(conditions) > 1, "The broader name of the illness was searched too"),
+        (not by_stage, "The top trial does not rule out the patient's stage"),
+        (not terse, f"Every answer has an explanation ({len(terse)} do not)"),
+        (not misplaced, "Every decided answer shows the fact it is about"),
+        (top.trial.purpose in (None, "TREATMENT"), "The top trial tests a treatment"),
+        # In three real runs, no well-matched answer lacked a shared word.
+        (len(shifted) <= len(result.requirements) * 0.05, f"Answers match the lines beside them ({len(shifted)} look unrelated)"),
         (not silent, "Nothing the patient left out was marked as met"),
         (not unread, f"Every line was read ({len(unread)} of {len(result.requirements)} were not)"),
     ]
@@ -57,6 +79,7 @@ def main() -> int:
             print(f"  {fact.name.value}: {fact.value} ({fact.source})")
         print(f"  still missing: {', '.join(profile.missing()) or 'nothing'}")
 
+        intake_tokens = model.tokens_used
         found = find_trials(profile, model, registry)
         print("\nAGENT 1: searches")
         for search in found.tried:
@@ -66,6 +89,7 @@ def main() -> int:
             return 1
 
         top = found.result.trials[0]
+        search_tokens = model.tokens_used - intake_tokens
         result = check_trial(top.trial, profile, model)
     except (ModelUnavailable, SearchUnavailable) as error:
         print(f"FAIL  {error}")
@@ -84,7 +108,11 @@ def main() -> int:
     outcomes = mistakes(profile, found.tried[0].conditions, top, result)
     for ok, text in outcomes:
         print(("PASS  " if ok else "FAIL  ") + text)
-    print(f"\nTokens used: {model.tokens_used}")
+    check_tokens = model.tokens_used - intake_tokens - search_tokens
+    print(
+        f"\nTokens used: {model.tokens_used} (reading the description {intake_tokens}, searching {search_tokens}, "
+        f"checking {len(result.requirements)} requirements {check_tokens})"
+    )
     return 0 if all(ok for ok, _ in outcomes) else 1
 
 

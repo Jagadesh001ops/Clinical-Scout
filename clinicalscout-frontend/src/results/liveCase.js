@@ -4,6 +4,7 @@ import { factLabel } from "../facts";
 const PHASES = { EARLY_PHASE1: "Early phase 1", PHASE1: "1", PHASE2: "2", PHASE3: "3", PHASE4: "4" };
 const LEFT_OUT = {
   note: "A note, not a rule",
+  exception: "An exception or definition, so it cannot rule you out",
   repeated: "Already listed above",
   later_stage: "For a later part of the trial",
 };

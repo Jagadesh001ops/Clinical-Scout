@@ -63,6 +63,7 @@ def parse_study(study: dict[str, Any]) -> Trial:
         title=identification.get("briefTitle") or identification["nctId"],
         status=protocol["statusModule"]["overallStatus"],
         study_type=design.get("studyType"),
+        purpose=(design.get("designInfo") or {}).get("primaryPurpose"),
         phases=design.get("phases", []),
         conditions=conditions.get("conditions", []),
         keywords=conditions.get("keywords", []),
