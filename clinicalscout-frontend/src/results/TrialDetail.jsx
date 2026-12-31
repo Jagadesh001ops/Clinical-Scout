@@ -134,6 +134,18 @@ function TrialDetail({ trial, instant, showAllSignal, onTypingChange }) {
           </section>
         );
       })}
+
+      {!typing && trial.leftOut?.length > 0 && (
+        <details className="rs-group">
+          <summary>Not checked ({trial.leftOut.length})</summary>
+          {trial.leftOut.map(({ quote, reason }, i) => (
+            <div key={i}>
+              <p className="rs-small">{reason}. The trial's exact words:</p>
+              <blockquote>"{quote}"</blockquote>
+            </div>
+          ))}
+        </details>
+      )}
     </>
   );
 }

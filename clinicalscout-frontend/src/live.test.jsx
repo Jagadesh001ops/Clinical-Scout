@@ -17,10 +17,10 @@ const shortlist = (trials, extra) => ({
   result: { trials, removed_by: {}, found_at_any_distance: null, ...extra }, tried: [],
 });
 const CHECK = {
-  status: "RECRUITING", fit: "likely", summary: "A trial of a new drug.", questions: [], records: [],
+  status: "RECRUITING", fit: "likely", summary: "A trial of a new drug.", questions: [], records: [], left_out: [{ quote: "A second randomization", reason: "later_stage" }],
   requirements: ["met", "unknown"].map((verdict) => ({
     plain: "Same wording", quote: "Adults", kind: "must_have", verdict, why: `It is ${verdict}`,
-    fact: "stage", patient_fact: verdict === "met" ? "Stage 4" : null, inferred: false, settles: null,
+    fact: "stage", patient_facts: verdict === "met" ? [{ name: "stage", value: "Stage 4" }] : [], settles: null,
   })),
 };
 
@@ -88,6 +88,11 @@ test("a corrected profile is searched, and the best five trials are checked", as
   expect(screen.getAllByText(/1 unknown/).length).toBeGreaterThan(0);
   expect(screen.getByRole("link", { name: "View on ClinicalTrials.gov" })).toBeInTheDocument();
   expect(screen.queryByLabelText("Your question")).toBeNull();
+  // Lines that were left out can still be seen.
+  click("Show all");
+  await wait(200);
+  expect(screen.getByText("Not checked (1)")).toBeInTheDocument();
+  expect(screen.getAllByText(/Stage: Stage 4/).length).toBeGreaterThan(0);
 });
 
 test("a trial beyond the best five is checked on request", async () => {

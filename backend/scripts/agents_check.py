@@ -1,24 +1,50 @@
-"""Runs both agents once on an invented patient, using your Groq key and the live registry.
+"""Runs both agents once on an invented patient and looks for mistakes they have made before.
 
     python -m backend.scripts.agents_check
 
-It uses about 6,000 tokens of the free daily allowance and prints what each agent produced.
+It needs your Groq key and the live registry. It prints what each agent produced and the
+tokens used, and it fails if a known mistake comes back.
 """
 
+import re
 import sys
 
-from ..agents.checker import check_trial
+from ..agents.checker import TrialCheck, check_trial
 from ..agents.errors import ModelUnavailable
 from ..agents.intake import find_trials, read_description
 from ..agents.model import ModelClient
+from ..agents.profile import FactName, Profile
+from ..agents.words import says_absent
 from ..trials.client import RegistryClient
 from ..trials.errors import SearchUnavailable
+from ..trials.models import RankedTrial
 
 DESCRIPTION = (
     "I am a 58 year old woman in Chicago, IL with stage 4 colon cancer that has spread to my liver. "
     "I have had two chemotherapy treatments, FOLFOX and then FOLFIRI, and the last one ended in November. "
     "My ECOG status is 1. A brain scan in the spring was clear. I can travel up to 50 miles."
 )
+
+# Things the description says nothing about, so no verdict on them can be "met".
+NEVER_MENTIONED = re.compile(r"transplant|\bhiv\b|hepatitis|pregnan|neuropath|seizure|transfusion", re.IGNORECASE)
+BRAIN_CLAIM = re.compile(r"\byou(r| have)\b[^.]*\bbrain\b[^.]*\b(metasta|cancer|tumou?r|spread)", re.IGNORECASE)
+
+
+def mistakes(profile: Profile, conditions: list[str], top: RankedTrial, result: TrialCheck) -> list[tuple[bool, str]]:
+    """Each known mistake, and whether this run was free of it."""
+    brain = [f for f in profile.facts if f.name == FactName.spread and "brain" in f.value.lower()]
+    claims = [r for r in result.requirements if BRAIN_CLAIM.search(r.why) and not says_absent(r.why)]
+    silent = [r for r in result.requirements if r.verdict == "met" and NEVER_MENTIONED.search(r.quote)]
+    unread = [r for r in result.requirements if r.fact is None]
+    return [
+        (profile.stage() == 4, "The stage was read as 4"),
+        (all(says_absent(f.value) for f in brain), "The clear brain scan was not saved as spread to the brain"),
+        (not claims, "No explanation says the cancer is in the brain"),
+        (not any("liver" in c.lower() for c in conditions), "The liver was not searched as a separate illness"),
+        (not any("Seems to be for stage" in r for r in top.reasons), "The top trial is not for another stage"),
+        (not silent, "Nothing the patient left out was marked as met"),
+        (not unread, f"Every line was read ({len(unread)} of {len(result.requirements)} were not)"),
+    ]
 
 
 def main() -> int:
@@ -49,8 +75,17 @@ def main() -> int:
     print(f"  Result: {result.fit}, {result.counts}")
     print(f"  {result.summary}")
     for item in result.requirements:
-        print(f"\n  [{item.verdict}] {item.plain}\n    Trial: {item.quote}\n    You: {item.patient_fact or '-'}\n    Why: {item.why}")
-    return 0
+        print(f"\n  [{item.verdict}] {item.plain}\n    Trial: {item.quote}\n    You: {'; '.join(f.value for f in item.patient_facts) or '-'}\n    Why: {item.why}")
+    print(f"\n  Not checked: {len(result.left_out)} lines")
+    for item in result.left_out:
+        print(f"    ({item.reason}) {item.quote}")
+
+    print("\nKNOWN MISTAKES")
+    outcomes = mistakes(profile, found.tried[0].conditions, top, result)
+    for ok, text in outcomes:
+        print(("PASS  " if ok else "FAIL  ") + text)
+    print(f"\nTokens used: {model.tokens_used}")
+    return 0 if all(ok for ok, _ in outcomes) else 1
 
 
 if __name__ == "__main__":

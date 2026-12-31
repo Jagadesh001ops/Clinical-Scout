@@ -55,6 +55,7 @@ class ModelClient:
         self._session = session or requests.Session()
         self._api_key = api_key
         self._sleep = sleep
+        self.tokens_used = 0
 
     def ask(self, model: str, instructions: str, content: str, reply: type[Reply], max_tokens: int) -> Reply:
         """Asks once, and once more if the reply does not fit. Never logs what the patient wrote."""
@@ -103,6 +104,7 @@ class ModelClient:
                 continue
             status = response.status_code
             if status == 200:
+                self._count(response)
                 return self._text(response)
             if status == 429:
                 wait = self._seconds_to_wait(response)
@@ -119,6 +121,12 @@ class ModelClient:
                 raise ModelUnavailable("Groq did not accept GROQ_API_KEY")
             else:
                 raise ModelUnavailable(f"Groq answered with status {status}")
+
+    def _count(self, response: requests.Response) -> None:
+        try:
+            self.tokens_used += response.json()["usage"]["total_tokens"]
+        except (ValueError, KeyError, TypeError):
+            pass
 
     @staticmethod
     def _text(response: requests.Response) -> str | None:

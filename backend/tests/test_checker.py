@@ -1,6 +1,6 @@
 import pytest
 
-from backend.agents.checker import check_trial, number_lines
+from backend.agents.checker import check_trial, split_criteria
 from backend.agents.profile import Conflict, Fact, FactName, Profile
 from backend.tests.fake_model import model, said
 from backend.tests.fake_registry import study
@@ -25,13 +25,16 @@ PATIENT = Profile(
 )
 
 
-def answer(line, fact, verdict, settles=None):
-    return {"line": line, "plain": f"Requirement {line}", "fact": fact, "why": "Because.", "verdict": verdict, "settles": settles}
+def answer(line, fact, verdict, settles=None, uses=()):
+    return {
+        "line": line, "plain": f"Requirement {line}", "fact": fact, "uses": list(uses), "why": "Because.",
+        "verdict": verdict, "settles": settles,
+    }
 
 
 GOOD = [
-    answer(1, "stage", "met"),
-    answer(2, "ecog_status", "met"),
+    answer(1, "stage", "met", uses=[1]),
+    answer(2, "ecog_status", "met", uses=[2]),
     answer(3, "kidney_function", "unknown", "A recent creatinine result"),
     answer(4, "infections", "unknown", "A hepatitis B test result"),
 ]
@@ -41,8 +44,9 @@ def reply(requirements, **extra):
     return said({"requirements": requirements, "about": "This trial tests a tablet.", "questions": ["Q?", "Q?"], "records": [], **extra})
 
 
-def check(requirements, criteria=CRITERIA, patient=PATIENT):
-    client, groq, _ = model(reply(requirements))
+def check(requirements, criteria=CRITERIA, patient=PATIENT, again=()):
+    """`again` is the answer to the second question, about any lines the first one left out."""
+    client, groq, _ = model(reply(requirements), reply(list(again)))
     return check_trial(parse_study(study(eligibilityCriteria=criteria)), patient, client), groq
 
 
@@ -51,7 +55,7 @@ def by_quote(result):
 
 
 def test_lines_drop_headings_and_keep_their_section():
-    lines = number_lines(CRITERIA)
+    lines = split_criteria(CRITERIA)[0]
     assert [(line.number, line.kind) for line in lines] == [
         (1, "must_have"), (2, "must_have"), (3, "must_have"), (4, "must_not_have"),
     ]
@@ -60,18 +64,18 @@ def test_lines_drop_headings_and_keep_their_section():
 
 @pytest.mark.parametrize("line", ["* Meets inclusion criteria of the parent study", "* No exclusion"])
 def test_a_criterion_that_mentions_criteria_is_not_a_heading(line):
-    assert len(number_lines(line)) == 1
+    assert len(split_criteria(line)[0]) == 1
 
 
 def test_non_inclusion_heading_means_exclusion():
-    assert number_lines("Non-inclusion criteria:\n* Pregnant")[0].kind == "must_not_have"
+    assert split_criteria("Non-inclusion criteria:\n* Pregnant")[0][0].kind == "must_not_have"
 
 
 def test_quotes_and_patient_words_come_from_code():
     result, groq = check(GOOD)
     item = by_quote(result)["Stage IV colon cancer"]
-    assert (item.verdict, item.patient_fact, item.inferred) == ("met", "Stage 4", False)
-    assert by_quote(result)["ECOG performance status 0-1"].inferred
+    assert (item.verdict, [fact.value for fact in item.patient_facts]) == ("met", ["Stage 4"])
+    assert by_quote(result)["ECOG performance status 0-1"].patient_facts[0].source == "inferred"
     assert groq.asked[0]["model"] == "openai/gpt-oss-120b"
     assert "1. Stage IV colon cancer" in groq.asked[0]["messages"][1]["content"]
 
@@ -85,7 +89,7 @@ def test_result_is_worked_out_from_the_verdicts():
 
 
 def test_one_failed_requirement_means_not_a_fit():
-    result, _ = check([answer(1, "stage", "not_met"), *GOOD[1:]])
+    result, _ = check([answer(1, "stage", "not_met", uses=[1]), *GOOD[1:]])
     assert result.fit == "not_a_fit" and result.requirements[0].verdict == "not_met"
 
 
@@ -97,12 +101,13 @@ def test_an_unknown_core_fact_is_only_a_possible_fit():
 def test_a_verdict_with_no_fact_behind_it_becomes_unknown():
     result, _ = check([*GOOD[:3], answer(4, "infections", "met")])
     item = by_quote(result)["Known active hepatitis B infection"]
-    assert item.verdict == "unknown" and item.patient_fact is None
+    assert item.verdict == "unknown" and item.patient_facts == []
 
 
 def test_a_conflicting_fact_decides_nothing():
     unsettled = PATIENT.model_copy(update={"conflicts": [Conflict(name=FactName.stage, first="4", second="2")]})
-    result, _ = check(GOOD, patient=unsettled)
+    result, groq = check([answer(1, "stage", "met"), *GOOD[1:]], patient=unsettled)
+    assert "Stage 4" not in groq.asked[0]["messages"][1]["content"]
     assert by_quote(result)["Stage IV colon cancer"].verdict == "unknown"
     assert result.fit == "possible"
 
@@ -120,13 +125,13 @@ def test_one_line_can_hold_two_requirements():
 
 
 def test_long_criteria_are_checked_in_parts():
-    criteria = "\n".join(f"* Rule {n}" for n in range(1, 61))
+    criteria = "\n".join(f"* Rule {n}" for n in range(1, 31))
     client, groq, _ = model(
-        reply([answer(n, "stage", "met") for n in range(1, 41)]),
-        reply([answer(n, "stage", "met") for n in range(41, 61)]),
+        reply([answer(n, "stage", "met", uses=[1]) for n in range(1, 21)]),
+        reply([answer(n, "stage", "met", uses=[1]) for n in range(21, 31)]),
     )
     result = check_trial(parse_study(study(eligibilityCriteria=criteria)), PATIENT, client)
-    assert len(groq.asked) == 2 and result.counts["met"] == 60
+    assert len(groq.asked) == 2 and result.counts["met"] == 30
 
 
 def test_no_criteria_is_not_a_likely_fit():
@@ -134,3 +139,124 @@ def test_no_criteria_is_not_a_likely_fit():
     result = check_trial(parse_study(study(eligibilityCriteria="")), PATIENT, client)
     assert result.fit == "possible" and groq.asked == []
     assert result.summary == "This trial lists no criteria to check."
+
+
+def test_lines_left_out_the_first_time_are_asked_again():
+    result, groq = check(GOOD[:2], again=GOOD[2:])
+    assert result.fit == "likely" and len(groq.asked) == 2
+    second = groq.asked[1]["messages"][1]["content"]
+    assert "3. Creatinine" in second and "1. Stage IV" not in second
+
+
+# The rest replays the mistakes of the first real run, on trial NCT05174169.
+
+SCAN = Profile(
+    facts=[
+        Fact(name=FactName.condition, value="Colon cancer"),
+        Fact(name=FactName.spread, value="Spread to the liver"),
+        Fact(name=FactName.spread, value="A brain scan in the spring was clear."),
+        Fact(name=FactName.other, value="Brain scan clear"),
+    ]
+)
+
+
+def verdict_on(text, verdict, uses, fact="other", kind="Exclusion", patient=SCAN):
+    result, _ = check([answer(1, fact, verdict, uses=uses)], f"{kind} Criteria:\n\n* {text}", patient)
+    return result.requirements[0]
+
+
+@pytest.mark.parametrize(
+    "text, kind, uses",
+    [
+        ("History of solid organ transplantation", "Exclusion", []),
+        ("History of prior invasive colon malignancy", "Exclusion", [1]),
+        ("No other invasive malignancy within 5 years", "Inclusion", [1]),
+    ],
+)
+def test_silence_is_never_proof_that_something_is_absent(text, kind, uses):
+    assert verdict_on(text, "met", uses, kind=kind).verdict == "unknown"
+
+
+def test_a_clear_scan_counts_for_the_patient_and_never_against():
+    assert verdict_on("Active brain metastases", "met", [3], "spread").verdict == "met"
+    assert verdict_on("Active brain metastases", "not_met", [3], "spread").verdict == "unknown"
+    assert verdict_on("Evidence of metastatic disease", "not_met", [2], "spread").verdict == "not_met"
+
+
+def test_a_value_can_be_compared_with_an_excluded_limit():
+    ecog = Profile(facts=[Fact(name=FactName.ecog_status, value="1")])
+    assert verdict_on("ECOG above 2", "met", [1], "ecog_status", patient=ecog).verdict == "met"
+
+
+def test_an_unrelated_fact_is_not_shown_beside_an_unknown():
+    assert verdict_on("Known DPD deficiency", "unknown", [4, 99]).patient_facts == []
+
+
+LONG = """Inclusion Criteria:
+
+* Adequate hepatic function defined as follows:
+
+  * Bilirubin \\<= ULN
+  * AST \\< 2.5 x ULN
+* One of the following:
+
+  * KRAS G12C mutation
+  * BRAF V600E mutation
+* BEN is an inherited cause of mild neutropenia.
+* Creatinine Clearance (mL/min) = (140 - age) x weight (kg)
+* AST \\< 2.5 x ULN
+
+Eligibility Criteria for Cohort A Arm-2 patients on Second Randomization
+
+* Bilirubin \\<= ULN
+
+Exclusion Criteria:
+
+* Pregnancy
+"""
+
+
+def test_only_rules_for_joining_are_checked_and_the_rest_is_listed():
+    lines, left_out = split_criteria(LONG)
+    assert [line.text for line in lines] == [
+        "Bilirubin <= ULN",
+        "AST < 2.5 x ULN",
+        "One of the following: KRAS G12C mutation; BRAF V600E mutation",
+        "BEN is an inherited cause of mild neutropenia.",
+        "Pregnancy",
+    ]
+    assert lines[0].under == "Adequate hepatic function defined as follows:" and lines[2].under == ""
+    assert lines[-1].kind == "must_not_have"
+    assert [item.reason for item in left_out] == ["note", "repeated", "later_stage"]
+
+
+def test_the_model_can_set_aside_a_note_but_not_a_rule():
+    note = answer(1, "other", "not_a_rule")
+    result, _ = check([note], "* BEN is an inherited cause of mild neutropenia.")
+    assert result.requirements == [] and result.left_out[0].reason == "note"
+    result, _ = check([note], "* Platelets must be normal")
+    assert result.requirements[0].verdict == "unknown" and result.left_out == []
+
+
+@pytest.mark.parametrize(
+    "criteria, expected",
+    [
+        (
+            "Exclusion Criteria:\n* Any anti-cancer therapy within 2 weeks; the following exceptions are allowed:\n  * Hormone therapy\n* Pregnancy",
+            ["Any anti-cancer therapy within 2 weeks; the following exceptions are allowed: Hormone therapy", "Pregnancy"],
+        ),
+        (
+            "Inclusion Criteria:\n* Relapsed after at least 2 earlier regimens:\n  * One with a platinum drug",
+            ["Relapsed after at least 2 earlier regimens:", "One with a platinum drug"],
+        ),
+        ("Exclusion Criteria:\n* Heart disease, including:\n  * Angina", ["Heart disease, including:", "Angina"]),
+        (
+            "Inclusion Criteria:\n* Patients must have adequate organ function as defined below (within 30 days):\n  * Normal bilirubin",
+            ["Normal bilirubin"],
+        ),
+        ("* Note that PSA must be below 15\n* Note: other criteria may apply", ["Note that PSA must be below 15"]),
+        ("Inclusion Criteria:\n* Patients must meet all of the following:\n  * Adult", ["Adult"]),
+    ],
+)
+def test_a_list_heading_that_is_itself_a_rule_is_checked(criteria, expected):
+    assert [line.text for line in split_criteria(criteria)[0]] == expected

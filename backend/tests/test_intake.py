@@ -100,3 +100,36 @@ def test_a_later_failure_keeps_the_first_result():
     client, _, _ = model(said(words("b")))
     found = find_trials(PATIENT, client, RegistryClient(FakeSession(trials(2), (403, {}))))
     assert found.result.passed_filters == 2 and len(found.tried) == 1
+
+
+SCAN = "I have colon cancer that has spread to my liver. A brain scan in the spring was clear. I don't have diabetes."
+
+
+def read_one(name, value, said):
+    client, _, _ = model(said_reply({"name": name, "value": value, "said": said}))
+    return read_description(SCAN, client).facts[0].value
+
+
+def said_reply(fact):
+    return said({**READ, "facts": [fact]})
+
+
+def test_a_clear_scan_is_never_shortened_to_a_place_the_illness_has_spread():
+    assert read_one("spread", "brain", "brain scan") == "A brain scan in the spring was clear."
+    assert read_one("other_conditions", "diabetes", "diabetes") == "I don't have diabetes."
+    assert read_one("spread", "No spread to the brain", "brain scan in the spring was clear") == "No spread to the brain"
+    assert read_one("spread", "liver", "spread to my liver") == "liver"
+
+
+def test_a_place_it_has_spread_to_is_not_searched_as_an_illness():
+    client, _, _ = model(said({**READ, "conditions": ["colon cancer", "liver metastasis", "metastatic colon cancer"]}))
+    assert read_description(TEXT, client).conditions == ["colon cancer", "metastatic colon cancer"]
+
+
+def test_the_stage_reaches_the_search_unless_it_is_unclear():
+    def stage(*values):
+        return Profile(
+            location="Chicago, IL", conditions=["x"], facts=[{"name": "stage", "value": v} for v in values]
+        ).as_request().stage
+
+    assert [stage("4"), stage("Stage IIIB"), stage("Stage 2", "Stage 3"), stage("advanced"), stage()] == [4, 3, None, None, None]
