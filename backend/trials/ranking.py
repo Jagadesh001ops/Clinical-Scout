@@ -1,7 +1,7 @@
 """Scores a trial out of 100 and says why, so the order can always be explained.
 
 Condition match counts for up to 45 points, distance 30, stage 15 and preferred phase 10.
-A trial that names other stages loses points instead, so it sinks but can still be seen.
+A trial that names other stages, or tests no treatment, loses points, so it sinks but can still be seen.
 """
 
 import re
@@ -11,6 +11,7 @@ from .stages import trial_stages
 
 
 OTHER_STAGE_PENALTY = 30
+NO_TREATMENT_PENALTY = 30
 
 
 def _words(text: str) -> str:
@@ -46,6 +47,10 @@ def score(trial: Trial, request: SearchRequest, miles: float) -> tuple[int, list
         reasons.append(f"Seems to be for stage {named}, and you are stage {request.stage}")
     elif request.stage is not None:
         points += 5
+
+    if trial.purpose not in (None, "TREATMENT"):
+        points -= NO_TREATMENT_PENALTY
+        reasons.append(f"Does not test a treatment. Its purpose is {trial.purpose.replace('_', ' ').lower()}")
 
     points += round(30 * max(0.0, 1 - miles / request.travel_miles))
     reasons.append("Less than a mile away" if miles < 1 else f"About {miles:.0f} miles away")

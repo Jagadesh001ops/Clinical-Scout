@@ -59,3 +59,10 @@ def test_a_trial_that_excludes_the_stage_says_so():
     request = SearchRequest(conditions=["colon cancer"], location="Chicago, IL", stage=4)
     _, reasons = score(trial("Patients with stage IV disease are excluded", title="Advanced colon cancer"), request, 1)
     assert "Seems to exclude stage 4, which is your stage" in reasons
+
+
+def test_a_study_that_tests_no_treatment_sinks():
+    request = SearchRequest(conditions=["colon cancer"], location="Chicago, IL")
+    other = trial().model_copy(update={"purpose": "HEALTH_SERVICES_RESEARCH"})
+    assert score(other, request, 1)[0] < score(trial(), request, 45)[0]
+    assert "Does not test a treatment. Its purpose is health services research" in score(other, request, 1)[1]

@@ -44,6 +44,7 @@ class Trial(BaseModel):
     title: str
     status: str
     study_type: str | None = None
+    purpose: str | None = Field(default=None, description="The registry's primary purpose, such as TREATMENT")
     phases: list[str] = Field(default_factory=list)
     conditions: list[str] = Field(default_factory=list)
     keywords: list[str] = Field(default_factory=list)

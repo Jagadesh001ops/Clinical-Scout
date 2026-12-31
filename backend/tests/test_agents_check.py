@@ -8,10 +8,10 @@ from backend.tests.fake_registry import study
 from backend.trials.client import parse_study
 
 
-def failed(spread, conditions, reason, requirements):
+def failed(spread, conditions, reason, requirements, purpose="TREATMENT"):
     profile = Profile(facts=[{"name": "stage", "value": "4"}, {"name": "spread", "value": spread}])
     top = RankedTrial(
-        trial=parse_study(study()), nearest_site=Site(), distance_miles=1, score=50, reasons=[reason], url="https://example.com"
+        trial=parse_study(study()).model_copy(update={"purpose": purpose}), nearest_site=Site(), distance_miles=1, score=50, reasons=[reason], url="https://example.com"
     )
     result = TrialCheck(
         nct_id="NCT00000001", status="RECRUITING", fit="possible", counts={}, summary="",
@@ -20,9 +20,9 @@ def failed(spread, conditions, reason, requirements):
     return [text for ok, text in mistakes(profile, conditions, top, result) if not ok]
 
 
-def requirement(quote, verdict, why, fact="spread", facts=({"name": "spread", "value": "liver"},)):
+def requirement(quote, verdict, why, fact="spread", facts=({"name": "spread", "value": "liver"},), plain=None):
     return Requirement(
-        plain="x", quote=quote, kind="must_not_have", verdict=verdict, why=why, fact=fact, patient_facts=list(facts), settles=None
+        plain=plain or quote, quote=quote, kind="must_not_have", verdict=verdict, why=why, fact=fact, patient_facts=list(facts), settles=None
     )
 
 
@@ -60,3 +60,14 @@ def test_the_second_real_run_would_fail():
         ],
     )
     assert len(found) == 4
+
+
+def test_the_third_real_run_would_fail():
+    found = failed(
+        "No spread to the brain",
+        ["colon cancer", "colorectal cancer"],
+        "Takes stage 4",
+        [requirement("Patients with more than one primary tumor are eligible", "unknown", "Not mentioned at all.", plain="Your stage is I to IV")],
+        purpose="HEALTH_SERVICES_RESEARCH",
+    )
+    assert len(found) == 2

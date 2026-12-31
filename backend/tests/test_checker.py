@@ -288,6 +288,8 @@ def test_a_cancer_type_the_patient_did_not_give_is_not_assumed():
     text = "Histologically confirmed colorectal adenocarcinoma"
     assert verdict_on(text, "met", [1], "condition", "Inclusion").verdict == "unknown"
     assert verdict_on("Confirmed colon cancer", "met", [1], "condition", "Inclusion").verdict == "met"
+    gene = "Colon cancer with a mutation of the kirsten rat sarcoma (KRAS) oncogene"
+    assert verdict_on(gene, "met", [1], "condition", "Inclusion").verdict == "met"
     told = Profile(facts=[Fact(name=FactName.condition, value="Colon adenocarcinoma")])
     assert verdict_on(text, "met", [1], "condition", "Inclusion", told).verdict == "met"
 
@@ -295,3 +297,29 @@ def test_a_cancer_type_the_patient_did_not_give_is_not_assumed():
 def test_an_unknown_always_has_an_explanation():
     result, _ = check([{**answer(1, "stage", "unknown"), "why": "unknown"}, *GOOD[1:]])
     assert by_quote(result)["Stage IV colon cancer"].why == "Your description does not cover this yet."
+
+
+# The third real run, on trial NCT07143487, put answers beside the wrong lines.
+
+GROUPS = """* STEP 1 PROBANDS: No patients with stage 0 or in-situ colorectal cancer
+* STEP 1 PROBANDS: Patients with synchronous second malignancies are eligible
+* FDRs: Age >= 18 years"""
+
+
+def test_an_answer_goes_to_the_line_it_copied_not_the_number_it_gave():
+    def said_of(line, copied):
+        return {**answer(line, "stage", "unknown"), "plain": copied, "copied": copied}
+
+    result, groq = check(
+        [
+            said_of(2, "No patients with stage 0 or in-situ colorectal"),
+            said_of(3, "Patients with synchronus second malignancies are eligible"),
+            said_of(1, "Something the trial never says anywhere at all"),
+        ],
+        GROUPS,
+        again=[said_of(3, "Age 18 years")],
+    )
+    assert {item.quote.split(": ")[1][:12]: item.plain[:12] for item in result.requirements} == {
+        "No patients ": "No patients ", "Patients wit": "Patients wit", "Age >= 18 ye": "Age 18 years",
+    }
+    assert "3. FDRs" in groq.asked[1]["messages"][1]["content"]
