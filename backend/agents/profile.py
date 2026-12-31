@@ -6,6 +6,7 @@ from typing import Literal
 from pydantic import BaseModel, Field
 
 from ..trials.models import Phase, SearchRequest, Sex
+from ..trials.stages import stages_in
 
 
 class FactName(str, Enum):
@@ -75,6 +76,11 @@ class Profile(BaseModel):
                 grouped[name] = [Fact(name=name, value=str(value).lower())]
         return grouped
 
+    def stage(self) -> int | None:
+        """The main stage as a number, or None when it is missing, unclear or in conflict."""
+        found = {number for fact in self.values().get(FactName.stage, []) for number in stages_in(fact.value)}
+        return found.pop() if len(found) == 1 else None
+
     def as_request(self) -> SearchRequest:
         return SearchRequest(
             conditions=self.conditions,
@@ -84,4 +90,5 @@ class Profile(BaseModel):
             location=self.location or "",
             travel_miles=self.travel_miles,
             preferred_phases=self.preferred_phases,
+            stage=self.stage(),
         )

@@ -24,7 +24,7 @@ The agents need your own free Groq key in a `.env` file in the project folder. S
 
 - **Tests** use hand-written replies, and need no network and no key.
 - **The live check** searches ClinicalTrials.gov for an invented patient, checks that the API behaves as the code expects, and saves the reply for the tests, without staff contact details.
-- **The agents check** runs both agents once on an invented patient. It uses about 6,000 tokens of the daily allowance.
+- **The agents check** runs both agents once on an invented patient. It fails if a mistake from the first real run comes back, such as reading a clear brain scan as cancer in the brain, and prints the tokens it used.
 - **The API** can be tried at http://localhost:8000/docs.
 
 `POST /api/trials/search` reads up to 300 recruiting US trials near the patient, removes those that fail an exact rule (status, study type, age, sex, distance), and returns the best 20 with a score and reasons. If ClinicalTrials.gov cannot be searched it answers 503 `search_unavailable`, never an empty list.

@@ -18,6 +18,7 @@ class SearchRequest(BaseModel):
     )
     travel_miles: int = Field(default=50, ge=1, le=3000)
     preferred_phases: list[Phase] = Field(default_factory=list)
+    stage: int | None = Field(default=None, ge=0, le=4, description="Only used to order the trials")
 
     @field_validator("conditions", "terms")
     @classmethod

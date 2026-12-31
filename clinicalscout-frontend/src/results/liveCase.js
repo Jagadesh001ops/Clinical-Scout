@@ -2,6 +2,11 @@
 import { factLabel } from "../facts";
 
 const PHASES = { EARLY_PHASE1: "Early phase 1", PHASE1: "1", PHASE2: "2", PHASE3: "3", PHASE4: "4" };
+const LEFT_OUT = {
+  note: "A note, not a rule",
+  repeated: "Already listed above",
+  later_stage: "For a later part of the trial",
+};
 const TYPES = { must_have: "Must have", must_not_have: "Must not have" };
 
 function phaseText(phases) {
@@ -33,7 +38,7 @@ export function toCard({ trial, distance_miles: miles, nearest_site: site, reaso
     place,
     url,
     ranking: [
-      ...reasons.slice(0, 1),
+      ...reasons.filter((reason) => !/miles?/.test(reason)),
       ...unchecked.map((limit) => `Has a limit on ${limit} that could not be compared`),
     ].join(". "),
   };
@@ -47,13 +52,14 @@ export function withCheck(card, check) {
     summary: check.summary,
     questions: check.questions,
     records: check.records,
+    leftOut: check.left_out.map(({ quote, reason }) => ({ quote, reason: LEFT_OUT[reason] })),
     requirements: check.requirements.map((r) => ({
       verdict: r.verdict,
       type: TYPES[r.kind],
       requirement: r.plain,
       quote: r.quote,
       explanation: r.why,
-      patientFact: r.patient_fact ? `${factLabel(r.fact)}: ${r.patient_fact}` : "None found",
+      patientFact: r.patient_facts.map((fact) => `${factLabel(fact.name)}: ${fact.value}`).join("; ") || "None found",
       settles: r.settles,
     })),
   };
