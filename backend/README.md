@@ -25,6 +25,7 @@ The agents need your own free Groq key in a `.env` file in the project folder. S
 - **Tests** use hand-written replies, and need no network and no key.
 - **The live check** searches ClinicalTrials.gov for an invented patient, checks that the API behaves as the code expects, and saves the reply for the tests, without staff contact details.
 - **The agents check** runs both agents once on an invented patient. It fails if a mistake from the first real run comes back, such as reading a clear brain scan as cancer in the brain, and prints the tokens it used.
+- **The Cloudflare check** (`python -m backend.scripts.cloudflare_check`) tests whether Cloudflare Workers AI could stand in for Groq. It needs `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`, and never uses Groq. The app does not use Cloudflare yet.
 - **The quality check** scores the agents' answers for three invented patients. See "Answer quality" below.
 - **The API** can be tried at http://localhost:8000/docs.
 
