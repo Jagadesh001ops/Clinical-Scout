@@ -148,6 +148,14 @@ def test_lines_left_out_the_first_time_are_asked_again():
     assert "3. Creatinine" in second and "1. Stage IV" not in second
 
 
+def test_lines_already_read_are_kept_when_the_second_question_gets_no_usable_reply():
+    rejected = (400, {"error": {"code": "json_validate_failed"}})
+    client, groq, _ = model(reply(GOOD[:2]), *[rejected] * 3)
+    result = check_trial(parse_study(study(eligibilityCriteria=CRITERIA)), PATIENT, client)
+    assert len(groq.asked) == 4
+    assert [item.fact is None for item in result.requirements].count(True) == 2 and len(result.requirements) == 4
+
+
 # The rest replays the mistakes of the first real run, on trial NCT05174169.
 
 SCAN = Profile(

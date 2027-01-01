@@ -77,7 +77,7 @@ To score the three invented patients on the real models, run this, or start **Qu
 backend\.venv\Scripts\python -m backend.scripts.quality_check --bias
 ```
 
-It starts no new step after 80,000 tokens. Change that with `--max-tokens`.
+It starts no new step after 80,000 tokens. Change that with `--max-tokens`. Groq does not report the tokens of replies it rejects, so the real use can be a little higher.
 
 These endpoints have no sign-in yet, so run them only on your own computer.
 

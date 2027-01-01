@@ -110,7 +110,7 @@ def main() -> int:
         print(("PASS  " if ok else "FAIL  ") + text)
     check_tokens = model.tokens_used - intake_tokens - search_tokens
     print(
-        f"\nTokens used: {model.tokens_used} (reading the description {intake_tokens}, searching {search_tokens}, "
+        f"\nTokens used: {model.usage()} (reading the description {intake_tokens}, searching {search_tokens}, "
         f"checking {len(result.requirements)} requirements {check_tokens})"
     )
     return 0 if all(ok for ok, _ in outcomes) else 1

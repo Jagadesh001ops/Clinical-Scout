@@ -60,6 +60,7 @@ const EXPLANATIONS = {
   backend_unreachable: "The ClinicalScout backend is not running. Start it, then try again.",
   allowance_used: "The free daily limit has been reached. Please try again later.",
   model_unavailable: "The AI model is not available right now.",
+  bad_reply: "The AI model gave an answer that could not be used. Please try again.",
   search_unavailable: "ClinicalTrials.gov cannot be searched right now. This does not mean there are no trials.",
 };
 

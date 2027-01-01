@@ -67,7 +67,7 @@ def test_lines_the_model_skipped_are_not_scored_as_its_writing():
 def test_enough_to_act_on_needs_the_basic_facts_and_three_real_options():
     checks = [check(item(), unknown(), nct_id=f"NCT0000000{n}") for n in range(3)]
     assert measure(PATIENT, checks).actionability.rating == "good"
-    assert measure(PATIENT, checks[:2]).actionability.rating == "weak"
+    assert measure(PATIENT, checks[:2]).actionability.rating == "no_data"
     thin = PATIENT.model_copy(update={"facts": PATIENT.facts[:2]})
     assert measure(thin, checks).actionability.missing == ["biomarkers", "prior_treatments"]
 
