@@ -48,6 +48,7 @@ export function toCard({ trial, distance_miles: miles, nearest_site: site, reaso
 export function withCheck(card, check) {
   return {
     ...card,
+    check, // The backend's own reply, kept so the answers can be scored.
     status: check.status,
     fit: check.fit,
     summary: check.summary,

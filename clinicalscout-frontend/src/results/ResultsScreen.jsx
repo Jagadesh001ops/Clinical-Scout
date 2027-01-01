@@ -10,6 +10,7 @@ const TABS = [
   ["shortlist", "Shortlist"],
   ["trial", "Trial"],
   ["chat", "Ask"],
+  ["quality", "Scores and export"],
 ];
 
 function Placeholder({ text, lines = true }) {
@@ -101,7 +102,8 @@ function TrialPanel({ problem, onRetry, trial, state, instant, animate, showAllS
 }
 
 // Shows a run, whether it is the sample or a live one. Without `answers` there is no chat panel.
-function ResultsScreen({ run, stop, check, restart, restartLabel, onEdit, onExit, patient, answers, note }) {
+// `quality` is the panel with the scores and the export. Only a live run has one.
+function ResultsScreen({ run, stop, check, restart, restartLabel, onEdit, onExit, patient, answers, quality, note }) {
   const [runId, setRunId] = useState(0);
   const [openIndex, setOpenIndex] = useState(null);
   const [tab, setTab] = useState("shortlist");
@@ -216,13 +218,13 @@ function ResultsScreen({ run, stop, check, restart, restartLabel, onEdit, onExit
         </div>
       </header>
       <nav className="rs-tabs" aria-label="Panels">
-        {TABS.filter(([id]) => id !== "chat" || answers).map(([id, label]) => (
+        {TABS.filter(([id]) => (id !== "chat" || answers) && (id !== "quality" || quality)).map(([id, label]) => (
           <button key={id} type="button" aria-pressed={tab === id} onClick={() => setTab(id)}>
             {label}
           </button>
         ))}
       </nav>
-      <main className={`rs-main${answers ? "" : " rs-no-chat"}`}>
+      <main className={`rs-main${answers || quality ? "" : " rs-no-chat"}`}>
         <section className={panel("shortlist")} aria-label="Shortlist">
           <Shortlist
             patient={patient}
@@ -259,6 +261,11 @@ function ResultsScreen({ run, stop, check, restart, restartLabel, onEdit, onExit
               animate={animate}
               onBusyChange={setChatState}
             />
+          </section>
+        )}
+        {quality && (
+          <section className={panel("quality")} aria-label="Scores and export">
+            {quality}
           </section>
         )}
       </main>

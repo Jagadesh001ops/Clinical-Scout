@@ -4,8 +4,9 @@
 """
 
 from typing import Annotated
+from uuid import uuid4
 
-from fastapi import APIRouter, Depends, FastAPI, Path
+from fastapi import APIRouter, Depends, FastAPI, Header, Path
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field, ValidationError
 
@@ -14,6 +15,9 @@ from .agents.errors import ModelUnavailable
 from .agents.intake import Shortlist, find_trials, read_description
 from .agents.model import ModelClient
 from .agents.profile import Profile
+from .quality.bias_test import BiasTest, run_bias_test
+from .quality.log import MetricsLog, answer_metrics
+from .quality.measures import QualityReport, measure
 from .trials.client import RegistryClient
 from .trials.errors import SearchUnavailable, UnknownLocation, UnknownTrial
 from .trials.models import SearchRequest, SearchResult
@@ -23,7 +27,7 @@ app = FastAPI(title="ClinicalScout API")
 api = APIRouter(prefix="/api")
 
 _client = RegistryClient()
-_model = ModelClient()
+_log = MetricsLog()
 
 
 def get_client() -> RegistryClient:
@@ -31,11 +35,24 @@ def get_client() -> RegistryClient:
 
 
 def get_model() -> ModelClient:
-    return _model
+    """One for each request, so that its token count belongs to that request alone."""
+    return ModelClient()
+
+
+def get_log() -> MetricsLog:
+    return _log
+
+
+def get_run_id(x_run_id: Annotated[str | None, Header(pattern=r"^[A-Za-z0-9][A-Za-z0-9-]{0,63}$")] = None) -> str:
+    """The website sends the same id with every step of a search, so its rows can be joined."""
+    return x_run_id or uuid4().hex
 
 
 Registry = Annotated[RegistryClient, Depends(get_client)]
 Model = Annotated[ModelClient, Depends(get_model)]
+Log = Annotated[MetricsLog, Depends(get_log)]
+RunId = Annotated[str, Depends(get_run_id)]
+TrialId = Annotated[str, Path(pattern=r"^NCT\d{8}$")]
 
 
 class Description(BaseModel):
@@ -45,6 +62,20 @@ class Description(BaseModel):
 class ProfileRead(BaseModel):
     profile: Profile
     missing: list[str]
+
+
+class Answers(BaseModel):
+    profile: Profile
+    checks: list[TrialCheck] = Field(max_length=20)
+
+
+class Scores(QualityReport):
+    saved: bool = Field(description="False while a metrics file is locked. Its rows are saved with the next ones")
+
+
+class CheckedTrial(BaseModel):
+    profile: Profile
+    check: TrialCheck
 
 
 def problem(status: int, code: str, error: Exception) -> JSONResponse:
@@ -82,14 +113,15 @@ def search(request: SearchRequest, client: Registry) -> SearchResult:
 
 
 @api.post("/profile")
-def profile(description: Description, model: Model) -> ProfileRead:
+def profile(description: Description, model: Model, log: Log, run_id: RunId) -> ProfileRead:
     """Agent 1 reads a description. The patient should confirm the profile before a search."""
-    found = read_description(description.text, model)
+    with log.step("read_description", run_id, model):
+        found = read_description(description.text, model)
     return ProfileRead(profile=found, missing=found.missing())
 
 
 @api.post("/shortlist")
-def shortlist(patient: Profile, model: Model, client: Registry) -> Shortlist:
+def shortlist(patient: Profile, model: Model, client: Registry, log: Log, run_id: RunId) -> Shortlist:
     """Agent 1 searches, adjusting its words up to twice."""
     if not patient.location or not patient.conditions:
         return problem(422, "profile_incomplete", ValueError("A location and at least one condition are needed"))
@@ -97,13 +129,36 @@ def shortlist(patient: Profile, model: Model, client: Registry) -> Shortlist:
         patient.as_request()
     except ValidationError:
         return problem(422, "profile_incomplete", ValueError("The location or a search name is too short or too long"))
-    return find_trials(patient, model, client)
+    with log.step("search", run_id, model):
+        return find_trials(patient, model, client)
 
 
 @api.post("/trials/{nct_id}/check")
-def check(nct_id: Annotated[str, Path(pattern=r"^NCT\d{8}$")], patient: Profile, model: Model, client: Registry) -> TrialCheck:
+def check(nct_id: TrialId, patient: Profile, model: Model, client: Registry, log: Log, run_id: RunId) -> TrialCheck:
     """Agent 2 checks one trial, reading its criteria fresh from the registry."""
-    return check_trial(client.trial(nct_id), patient, model)
+    trial = client.trial(nct_id)
+    with log.step("check_trial", run_id, model, nct_id=nct_id) as row:
+        result = check_trial(trial, patient, model)
+        row |= answer_metrics(patient, result)
+    return result
+
+
+@api.post("/quality")
+def quality(answers: Answers, log: Log, run_id: RunId) -> Scores:
+    """Scores finished checks and logs the scores. It uses none of the model allowance."""
+    report = measure(answers.profile, answers.checks)
+    log.scores(run_id, report)
+    return Scores(**report.model_dump(), saved=log.all_saved())
+
+
+@api.post("/trials/{nct_id}/bias")
+def bias(nct_id: TrialId, checked: CheckedTrial, model: Model, client: Registry, log: Log, run_id: RunId) -> BiasTest:
+    """Checks the trial again with only sex or age changed. It costs up to three more checks."""
+    trial = client.trial(nct_id)
+    with log.step("bias_test", run_id, model, nct_id=nct_id):
+        result = run_bias_test(trial, checked.profile, checked.check, model)
+    log.bias_test(run_id, result)
+    return result
 
 
 app.include_router(api)

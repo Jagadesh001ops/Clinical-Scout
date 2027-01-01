@@ -1,0 +1,45 @@
+# Scores the agents' answers for three invented patients, with the GROQ_API_KEY repository secret.
+# It only starts by hand, because it uses a large part of the free daily allowance.
+name: Quality check
+
+on:
+  workflow_dispatch:
+    inputs:
+      bias:
+        description: Also run the bias test (up to three more trial checks)
+        type: boolean
+        default: false
+      max_tokens:
+        description: Start no new step after this many tokens
+        default: "80000"
+
+permissions:
+  contents: read
+
+jobs:
+  quality-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - name: Install the backend
+        run: python -m pip install -r backend/requirements.txt
+      - name: Score the answers
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          BIAS: ${{ inputs.bias && '--bias' || '' }}
+          MAX_TOKENS: ${{ inputs.max_tokens }}
+        run: python -m backend.scripts.quality_check $BIAS --max-tokens "$MAX_TOKENS"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: quality-results
+          path: |
+            quality-results.json
+            metrics/*.csv
+          if-no-files-found: ignore

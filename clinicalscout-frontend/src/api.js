@@ -6,12 +6,18 @@ export class ApiError extends Error {
   }
 }
 
+// Every step of one search carries the same id, so its rows in the metrics files can be joined.
+let run = { id: crypto.randomUUID(), searched: false };
+const newRun = () => {
+  run = { id: crypto.randomUUID(), searched: false };
+};
+
 async function post(path, body, signal) {
   let response;
   try {
     response = await fetch(`/api${path}`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", "X-Run-Id": run.id },
       body: JSON.stringify(body),
       signal,
     });
@@ -36,9 +42,19 @@ async function post(path, body, signal) {
   throw new ApiError("server_error", "Something went wrong in the backend. Its window shows the details.");
 }
 
-export const readProfile = (text, signal) => post("/profile", { text }, signal);
-export const findTrials = (profile, signal) => post("/shortlist", profile, signal);
+export function readProfile(text, signal) {
+  newRun();
+  return post("/profile", { text }, signal);
+}
+export function findTrials(profile, signal) {
+  // Searching again, for example with edited details, is a run of its own.
+  if (run.searched) newRun();
+  run.searched = true;
+  return post("/shortlist", profile, signal);
+}
 export const checkTrial = (nctId, profile, signal) => post(`/trials/${nctId}/check`, profile, signal);
+export const scoreAnswers = (profile, checks, signal) => post("/quality", { profile, checks }, signal);
+export const testBias = (profile, check, signal) => post(`/trials/${check.nct_id}/bias`, { profile, check }, signal);
 
 const EXPLANATIONS = {
   backend_unreachable: "The ClinicalScout backend is not running. Start it, then try again.",

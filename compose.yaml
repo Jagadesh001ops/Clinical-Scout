@@ -12,6 +12,8 @@ services:
         required: false
     # The API has no sign-in yet, so both ports answer only on this computer.
     ports: ["127.0.0.1:8000:8000"]
+    # The metrics files are written to the metrics folder of the project, so they outlive the container.
+    volumes: ["./metrics:/app/metrics"]
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request as r; r.urlopen('http://127.0.0.1:8000/api/health', timeout=3)"]
       interval: 30s
