@@ -13,7 +13,7 @@ COPY . backend
 CMD ["python", "-m", "pytest", "-p", "no:cacheprovider", "backend"]
 
 FROM packages AS api
-RUN useradd --create-home app
+RUN useradd --create-home app && install -d -o app metrics
 # The app user owns the code, so that Compose can update it while you work.
 COPY --chown=app . backend
 USER app

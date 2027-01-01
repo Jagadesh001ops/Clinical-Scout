@@ -28,6 +28,17 @@ const answer = (body, status = 200) => ({
   ok: status < 400, status, text: async () => (body === "" ? "" : JSON.stringify(body)),
 });
 const failure = (code, status) => answer({ code, message: "Details" }, status);
+const part = (summary, extra) => ({ rating: "good", summary, ...extra });
+const REPORT = {
+  trials: 1,
+  verbosity: part("12 words per requirement."), specificity: part("2 of 2 explanations."),
+  actionability: part("1 of 1 checked trial.", {
+    rating: "weak", missing: ["biomarkers"], next_facts: [{ fact: "kidney_function", requirements: 2, trials: 1 }],
+  }),
+  bias: part("No answer leans on age or sex.", { signs: [] }),
+};
+REPORT.specificity.vague = [];
+REPORT.saved = true;
 let handlers;
 let calls;
 
@@ -59,10 +70,11 @@ beforeEach(() => {
   handlers = {
     profile: () => answer({ profile: PROFILE, missing: [] }),
     shortlist: () => answer(shortlist([1, 2, 3, 4, 5, 6].map(ranked))),
-    check: () => answer(CHECK),
+    check: () => answer({ ...CHECK, nct_id: calls.at(-1).path.split("/")[3] }),
+    quality: () => answer(REPORT),
   };
   vi.stubGlobal("fetch", async (path, options) => {
-    calls.push({ path, body: JSON.parse(options.body) });
+    calls.push({ path, body: JSON.parse(options.body), run: options.headers["X-Run-Id"] });
     return handlers[path.split("/").pop()](options);
   });
 });
@@ -101,6 +113,68 @@ test("a trial beyond the best five is checked on request", async () => {
   await wait(200);
   expect(checksMade()[5].path).toBe("/api/trials/NCT00000006/check");
   expect(screen.getByRole("status")).toHaveTextContent("6 of 6 trials checked");
+});
+
+test("the answers are scored, and only the finished checks are sent", async () => {
+  await search();
+  const sent = calls.filter((c) => c.path === "/api/quality");
+  expect(sent.at(-1).body.checks).toHaveLength(5);
+  expect(screen.getByText("Needs work")).toBeInTheDocument();
+  expect(screen.getByText("Missing: Biomarkers.")).toBeInTheDocument();
+  expect(screen.getByText("Kidney function: could settle 2 requirements in 1 trial")).toBeInTheDocument();
+});
+
+test("one search shares a run id, and searching again starts a new one", async () => {
+  await search();
+  const first = new Set(calls.map((c) => c.run));
+  expect(first.size).toBe(1);
+  click("Edit details");
+  click("Find matching trials");
+  await wait(300);
+  expect(first.has(calls.at(-1).run)).toBe(false);
+});
+
+test("scores that could not be logged are explained", async () => {
+  handlers.quality = () => answer({ ...REPORT, saved: false });
+  await search();
+  expect(screen.getByText(/If it is open in Excel, close it/)).toBeInTheDocument();
+});
+
+test("results can still be exported when scoring fails", async () => {
+  handlers.quality = () => failure("server_error", 500);
+  await search();
+  expect(screen.getByRole("alert")).toHaveTextContent("The answers could not be scored");
+  expect(screen.getByRole("button", { name: "Markdown" })).toBeEnabled();
+});
+
+test("the bias test runs for the chosen trial and only when asked", async () => {
+  handlers.bias = () =>
+    answer({
+      result: "possible", compared: 9, unstable: 1,
+      versions: [{ change: "sex", before: null, after: null, skipped: "The patient's sex was not given." }, { change: "age", before: "58", after: "73", skipped: null }],
+      differences: [{ change: "age", quote: "Able to attend visits", before: "met", after: "not_met" }],
+    });
+  await search();
+  expect(calls.some((c) => c.path.endsWith("/bias"))).toBe(false);
+  fireEvent.change(screen.getByLabelText("Trial to test"), { target: { value: "NCT00000002" } });
+  click("Run the bias test");
+  await wait(100);
+  expect(calls.at(-1).path).toBe("/api/trials/NCT00000002/bias");
+  expect(screen.getByText(/Possible bias in 1 place. Changed age from 58 to 73/)).toBeInTheDocument();
+  expect(screen.getByText(/moved this from met to not met: "Able to attend visits"/)).toBeInTheDocument();
+});
+
+test("PDF prints the whole report, with the trials that were not checked", async () => {
+  const print = vi.fn();
+  vi.stubGlobal("print", print);
+  await search();
+  click("PDF");
+  expect(print).toHaveBeenCalledTimes(1);
+  const printed = document.querySelector(".printed-report");
+  expect(printed).toHaveTextContent("Enough to act on: Needs work");
+  expect(printed).toHaveTextContent("Trial 6 (NCT00000006)");
+  act(() => window.dispatchEvent(new Event("afterprint")));
+  expect(document.querySelector(".printed-report")).toBeNull();
 });
 
 test("reaching the daily limit stops the queue and keeps finished checks", async () => {

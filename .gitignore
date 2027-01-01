@@ -13,6 +13,10 @@ __pycache__/
 .venv/
 venv/
 
+# Metrics and saved checks from your own runs
+metrics/
+quality-results.json
+
 # Editor and system files
 .idea/
 .DS_Store

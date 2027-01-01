@@ -20,6 +20,8 @@ Seriously ill patients who look for a trial face three problems at once:
 4. **Agent 2** reads each trial's requirements and marks every one as met, not met or unknown.
 5. Code adds the trial's exact words as proof and works out the overall result from those verdicts.
 
+6. Code scores the answers for length, specificity, whether there is enough to act on, and signs of age or sex bias. Results and scores can be saved as PDF or Markdown.
+
 The best five trials are checked automatically. The others are checked on request, because the free model plan allows about two checks a minute.
 
 ## Tech stack
@@ -46,6 +48,8 @@ docker compose up --build --watch
 The website is at http://localhost:3000 and the API at http://localhost:8000/docs. Saved code changes are picked up while it runs; reload the page to see them. Packages are downloaded the first time, and again only when `backend/requirements.txt`, `package.json` or `package-lock.json` changes. After changing `.env`, run the command again.
 
 **Open the sample case** needs no key and no API.
+
+Every run adds rows to two files in the `metrics` folder: `llm_metrics.csv` and `scores.csv`. They hold measurements only, never what the patient wrote. See [backend/README.md](backend/README.md).
 
 The API has no sign-in yet, so run it only on your own computer. Compose keeps both addresses private to it.
 
@@ -95,7 +99,7 @@ compose.yaml              Runs both parts, and their tests, with Docker
 
 ## Planned
 
-A question loop that settles unknowns, second looks at close calls, saved cases with sign-in, follow-up chat on real cases, a doctor's summary, PDF and Markdown exports, a research log, and alerts for new trials.
+A question loop that settles unknowns, second looks at close calls, saved cases with sign-in, follow-up chat on real cases, a doctor's summary, a research log, and alerts for new trials.
 
 ## Team
 
