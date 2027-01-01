@@ -101,6 +101,11 @@ def main() -> int:
                 print(f"  {label}: {part.rating}. {part.summary}")
             if report.actionability.missing:
                 print(f"    Missing: {', '.join(report.actionability.missing)}")
+            for fact in profile.facts:
+                print(f"    Fact, {fact.name.value}: {fact.value}")
+            for check in checks:
+                for item in check.requirements:
+                    print(f"    [{item.verdict}] {item.quote[:120]} | {item.why}")
             for sign in report.bias.signs:
                 print(f"    {sign.reason}: {sign.quote}")
 

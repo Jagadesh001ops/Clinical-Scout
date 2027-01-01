@@ -1,5 +1,6 @@
 """The one place that talks to a language model. Changing provider means changing this file."""
 
+import json
 import logging
 import os
 import time
@@ -23,7 +24,7 @@ MAX_WAITS = 3
 RETRY_STATUSES = {500, 502, 503, 504}
 # At 0 a repeated request tends to get the same unusable reply, so each retry varies more.
 TEMPERATURES = (0, 0.3, 0.6)
-CUT_OFF = "it was cut off at the length limit"
+CUT_OFF = "it was cut off before its end"
 
 logger = logging.getLogger(__name__)
 
@@ -63,9 +64,15 @@ class ModelClient:
         self._sleep = sleep
         self.tokens_used = 0
         self.rejected = 0
+        self.requests = 0
 
-    def ask(self, model: str, instructions: str, content: str, reply: type[Reply], max_tokens: int) -> Reply:
-        """Asks once, and up to twice more if the reply does not fit. Never logs what the patient wrote."""
+    def ask(
+        self, model: str, instructions: str, content: str, reply: type[Reply], max_tokens: int, repeat_cut_off: bool = True
+    ) -> Reply:
+        """Asks once, and up to twice more if the reply does not fit. Never logs what the patient wrote.
+
+        A caller that can ask for less at a time sets repeat_cut_off to False, because a repeat costs the full length.
+        """
         body = {
             "model": model,
             # The instructions never change, so they come first: Groq does not count cached tokens.
@@ -86,15 +93,18 @@ class ModelClient:
                 except ValidationError:
                     problem = "it does not match the schema"
             logger.warning("%s, %s, try %s: reply not used, %s", model, reply.__name__, attempt, problem)
-            if problem == CUT_OFF and attempt > 1:
-                break  # Each of these can cost the full length, and another try would seldom be shorter.
+            if problem.startswith(CUT_OFF) and (attempt > 1 or not repeat_cut_off):
+                break  # Another try would seldom be shorter.
         raise BadReply("The model's reply did not have the expected form")
 
     def usage(self) -> str:
-        """The tokens used, for printing."""
+        """The tokens and requests used, for printing. Groq limits both."""
         if not self.rejected:
-            return str(self.tokens_used)
-        return f"at least {self.tokens_used} (Groq does not report them for rejected replies, and there were {self.rejected})"
+            return f"{self.tokens_used} in {self.requests} requests"
+        return (
+            f"at least {self.tokens_used} in {self.requests} requests "
+            f"(Groq does not report the tokens of rejected replies, and there were {self.rejected})"
+        )
 
     def _send(self, body: dict) -> tuple[str | None, str]:
         """Returns the reply's text, or None and the reason if it is unusable and worth asking for again."""
@@ -106,6 +116,7 @@ class ModelClient:
             )
         waits = failures = 0
         while True:
+            self.requests += 1
             try:
                 response = self._session.post(
                     API_URL, json=body, headers={"Authorization": f"Bearer {key}"}, timeout=TIMEOUT_SECONDS
@@ -131,7 +142,7 @@ class ModelClient:
                 self._sleep(1)
             elif status == 400 and self._error_code(response) == "json_validate_failed":
                 self.rejected += 1
-                return None, f"Groq rejected it after {self._rejected_length(response)} characters"
+                return None, self._why_rejected(response)
             elif status == 401:
                 raise ModelUnavailable("Groq did not accept GROQ_API_KEY")
             else:
@@ -154,12 +165,24 @@ class ModelClient:
             return None, "it is empty"
 
     @staticmethod
-    def _rejected_length(response: requests.Response) -> int:
-        """Only the length, because the text can repeat what the patient wrote."""
+    def _why_rejected(response: requests.Response) -> str:
+        """What is wrong with a rejected reply. Never its text, which can repeat what the patient wrote."""
         try:
-            return len(response.json()["error"].get("failed_generation") or "")
+            text = (response.json()["error"].get("failed_generation") or "").strip()
         except (ValueError, KeyError, TypeError, AttributeError):
-            return 0
+            text = ""
+        if not text:
+            return "Groq rejected it and did not give its text"
+        if text.startswith("max completion tokens"):
+            return CUT_OFF
+        try:
+            json.loads(text)
+        except json.JSONDecodeError as error:
+            unfinished = error.pos >= len(text) - 1 or error.msg.startswith("Unterminated string")
+            if unfinished:
+                return f"{CUT_OFF}, after {len(text)} characters"
+            return f"Groq rejected it, as its JSON breaks at character {error.pos} of {len(text)}"
+        return f"Groq rejected it, as its JSON does not match the schema, at {len(text)} characters"
 
     @staticmethod
     def _seconds_to_wait(response: requests.Response) -> float:

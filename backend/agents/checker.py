@@ -12,13 +12,15 @@ from typing import Literal
 from pydantic import BaseModel, Field
 
 from ..trials.models import Trial
-from .errors import ModelUnavailable
+from .errors import BadReply, ModelUnavailable
 from .model import AGENT_2_MODEL, ModelClient
 from .profile import CORE_FACTS, Fact, FactName, Profile
 from .words import says_absent
 
-MAX_LINES_PER_CALL = 20  # With longer lists the model stops early and leaves lines out.
-MAX_CHARS_PER_CALL = 8000
+# One line can hold several requirements. With 20 lines the reply could outgrow MAX_REPLY_TOKENS and be lost.
+MAX_LINES_PER_CALL = 12
+MAX_CHARS_PER_CALL = 5000
+MAX_REPLY_TOKENS = 4000
 SAME_LINE = 0.75  # Allows for a word or two copied wrongly.
 
 HEADING = re.compile(r"\b(inclusion|exclusion)\b.*\bcriteria\b|^(inclusion|exclusion)s?$")
@@ -382,7 +384,10 @@ def check_trial(trial: Trial, profile: Profile, model: ModelClient) -> TrialChec
     replies: list[CheckReply] = []
 
     def ask(batch: list[Line]) -> dict[int, list[RequirementReply]]:
-        reply = model.ask(AGENT_2_MODEL, INSTRUCTIONS, _prompt(trial, batch, profile), CheckReply, max_tokens=4000)
+        reply = model.ask(
+            AGENT_2_MODEL, INSTRUCTIONS, _prompt(trial, batch, profile), CheckReply,
+            max_tokens=MAX_REPLY_TOKENS, repeat_cut_off=len(batch) == 1,
+        )
         replies.append(reply)
         found: dict[int, list[RequirementReply]] = {}
         for item in reply.requirements:
@@ -392,9 +397,25 @@ def check_trial(trial: Trial, profile: Profile, model: ModelClient) -> TrialChec
         return found
 
     answers: dict[int, list[RequirementReply]] = {}
+    unread: set[int] = set()  # Lines that got no usable reply, also in a smaller batch.
+    problem: BadReply | None = None
     for batch in _batches(lines) if lines else []:
-        answers |= ask(batch)
-    missed = [line for line in lines if line.number not in answers]
+        try:
+            answers |= ask(batch)
+            continue
+        except BadReply as error:
+            problem = error
+        middle = len(batch) // 2  # Half the lines need about half the reply.
+        for half in (batch[:middle], batch[middle:]) if middle else ():
+            try:
+                answers |= ask(half)
+            except BadReply:
+                unread |= {line.number for line in half}
+        if not middle:
+            unread.add(batch[0].number)
+    if problem and not answers:
+        raise problem
+    missed = [line for line in lines if line.number not in answers and line.number not in unread]
     if missed and answers:
         try:
             answers |= ask(_batches(missed)[0])
