@@ -34,6 +34,19 @@ def stages_in(text: str) -> set[int]:
     return found
 
 
+def cancer_stage(text: str) -> str | None:
+    """The stage named in an illness such as "stage 4 colon cancer", if there is exactly one and it is a cancer's."""
+    found = list(_STAGES.finditer(text))
+    if len(found) != 1 or len(stages_in(text)) != 1 or _NEGATIVE.search(text) or _OTHER_ILLNESS.search(text):
+        return None
+    return found[0][0]
+
+
+def without_stage(text: str) -> str:
+    """An illness without its stage, which a registry search does not need."""
+    return " ".join(_STAGES.sub(" ", text).split()).strip(" ,;-")
+
+
 def trial_stages(trial: Trial) -> tuple[set[int], set[int]]:
     """The stages a trial says it takes, and the ones it says it refuses."""
     parts = re.split(r"(?im)^\W*(?:key\s+)?(?:exclusion|non-inclusion|ineligibility)\b", trial.criteria, maxsplit=1)

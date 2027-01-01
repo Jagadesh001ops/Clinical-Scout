@@ -127,11 +127,10 @@ def test_one_line_can_hold_two_requirements():
 def test_long_criteria_are_checked_in_parts():
     criteria = "\n".join(f"* Rule {n}" for n in range(1, 31))
     client, groq, _ = model(
-        reply([answer(n, "stage", "met", uses=[1]) for n in range(1, 21)]),
-        reply([answer(n, "stage", "met", uses=[1]) for n in range(21, 31)]),
+        *[reply([answer(n, "stage", "met", uses=[1]) for n in part]) for part in (range(1, 13), range(13, 25), range(25, 31))]
     )
     result = check_trial(parse_study(study(eligibilityCriteria=criteria)), PATIENT, client)
-    assert len(groq.asked) == 2 and result.counts["met"] == 30
+    assert len(groq.asked) == 3 and result.counts["met"] == 30
 
 
 def test_no_criteria_is_not_a_likely_fit():
@@ -146,6 +145,24 @@ def test_lines_left_out_the_first_time_are_asked_again():
     assert result.fit == "likely" and len(groq.asked) == 2
     second = groq.asked[1]["messages"][1]["content"]
     assert "3. Creatinine" in second and "1. Stage IV" not in second
+
+
+def test_a_batch_without_a_usable_reply_is_asked_in_two_halves():
+    rejected = (400, {"error": {"code": "json_validate_failed"}})
+    client, groq, _ = model(*[rejected] * 3, reply(GOOD[:2]), reply(GOOD[2:]))
+    result = check_trial(parse_study(study(eligibilityCriteria=CRITERIA)), PATIENT, client)
+    assert result.fit == "likely" and len(result.requirements) == 4
+    half = groq.asked[3]["messages"][1]["content"]
+    assert "1. Stage IV" in half and "3. Creatinine" not in half
+
+
+def test_a_half_that_still_fails_is_shown_as_unread_and_not_sent_again():
+    cut = said("{", finish="length")
+    client, groq, _ = model(cut, cut, reply(GOOD[2:]))
+    result = check_trial(parse_study(study(eligibilityCriteria=CRITERIA)), PATIENT, client)
+    assert len(groq.asked) == 3
+    unread = {item.quote for item in result.requirements if item.fact is None}
+    assert unread == {"Stage IV colon cancer", "ECOG performance status 0-1"}
 
 
 def test_lines_already_read_are_kept_when_the_second_question_gets_no_usable_reply():

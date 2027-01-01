@@ -8,6 +8,7 @@ from ..trials.client import RegistryClient
 from ..trials.errors import SearchUnavailable
 from ..trials.models import Phase, SearchRequest, SearchResult, Sex
 from ..trials.search import search_trials
+from ..trials.stages import cancer_stage, without_stage
 from .errors import ModelUnavailable
 from .model import AGENT_1_MODEL, ModelClient
 from .profile import Conflict, Fact, FactName, Profile
@@ -88,7 +89,7 @@ def _phrases(phrases: list[str], most: int) -> list[str]:
 
 def _illnesses(phrases: list[str]) -> list[str]:
     """Search names, without places the illness has spread to unless nothing else is left."""
-    names = _phrases(phrases, 3)
+    names = _phrases([without_stage(phrase) for phrase in phrases], 3) or _phrases(phrases, 3)
     return [name for name in names if not re.search(r"\bmetastas[ie]s\b", name, re.IGNORECASE)] or names
 
 
@@ -120,6 +121,13 @@ def read_description(description: str, model: ModelClient) -> Profile:
         for fact in reply.facts
         if fact.value.strip() and fact.name not in (FactName.age, FactName.sex)
     ]
+    if not any(item.name == FactName.stage for item in [*facts, *reply.conflicts]):
+        # The model sometimes leaves the stage inside the illness, where nothing looks for it.
+        illnesses = [fact for fact in facts if fact.name == FactName.condition]
+        stage = cancer_stage("; ".join(fact.value for fact in illnesses))
+        if stage:
+            source = next(fact.source for fact in illnesses if stage in fact.value)
+            facts.append(Fact(name=FactName.stage, value=stage, source=source))
     miles = reply.travel_miles
     return Profile(
         age=reply.age if reply.age is not None and 0 <= reply.age <= 120 else None,

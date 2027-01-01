@@ -62,11 +62,35 @@ def test_a_reply_that_is_cut_off_is_asked_for_only_twice():
     assert len(groq.asked) == 2
 
 
+def test_a_caller_that_can_ask_for_less_gets_no_repeat_of_a_cut_off_reply():
+    client, groq, _ = model(CUT)
+    with pytest.raises(BadReply):
+        client.ask("a-model", "Rules", "Question", Answer, max_tokens=100, repeat_cut_off=False)
+    assert len(groq.asked) == 1
+
+
 def test_rejected_replies_are_reported_without_their_text(caplog):
     client, _, _ = model(REJECTED, said({"number": 1}))
     ask(client)
-    assert "try 1: reply not used, Groq rejected it after 7 characters" in caplog.text and "67" not in caplog.text
+    assert "try 1: reply not used, Groq rejected it, as its JSON breaks at character 0" in caplog.text and "67" not in caplog.text
     assert client.usage().startswith("at least ")
+
+
+@pytest.mark.parametrize(
+    "text, reason",
+    [
+        ('{"number": 1, "why": "You are 58 and', "cut off before its end, after"),
+        ('{"number": 1, ', "cut off before its end"),
+        ('{"number": 1} and {"more', "breaks at character 14"),
+        ('{"number": 0}', "does not match the schema"),
+        ("max completion tokens reached before generating a valid document", "cut off before its end"),
+        (None, "did not give its text"),
+    ],
+)
+def test_the_reason_for_a_rejected_reply_is_logged(text, reason, caplog):
+    client, _, _ = model((400, {"error": {"code": "json_validate_failed", "failed_generation": text}}), said({"number": 1}))
+    ask(client)
+    assert reason in caplog.text and "58" not in caplog.text
 
 
 def test_waits_out_a_minute_limit():

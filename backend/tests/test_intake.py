@@ -1,3 +1,5 @@
+import pytest
+
 from backend.agents.intake import find_trials, read_description
 from backend.agents.profile import FactName, Profile
 from backend.tests.fake_model import model, said
@@ -44,6 +46,42 @@ def test_a_fact_the_patient_did_not_say_is_marked_inferred():
     client, _, _ = model(said(READ))
     sources = {fact.name: fact.source for fact in read_description(TEXT, client).facts}
     assert sources == {FactName.condition: "stated", FactName.stage: "stated", FactName.biomarkers: "inferred"}
+
+
+@pytest.mark.parametrize(
+    "condition, stage",
+    [
+        ("stage 4 colon cancer", 4), ("Colon cancer, stage IIIB", 3), ("colon cancer", None),
+        ("stage 3 or 4 colon cancer", None), ("stage 3 kidney disease", None),
+    ],
+)
+def test_a_stage_inside_the_illness_is_kept_as_a_fact_and_not_searched(condition, stage):
+    facts = [{"name": "condition", "value": condition, "said": "colon cancer"}]
+    client, _, _ = model(said({**READ, "facts": facts, "conditions": [condition, "colorectal cancer"]}))
+    profile = read_description(TEXT, client)
+    assert profile.stage() == stage
+    assert not any("stage" in name.lower() for name in profile.conditions) and len(profile.conditions) == 2
+
+
+def test_the_stage_keeps_its_letter_and_the_source_of_the_illness():
+    facts = [{"name": "condition", "value": "stage IIIB colon cancer", "said": "not in the text"}]
+    client, _, _ = model(said({**READ, "facts": facts}))
+    found = [fact for fact in read_description(TEXT, client).facts if fact.name == FactName.stage]
+    assert [(fact.value, fact.source) for fact in found] == [("stage IIIB", "inferred")]
+
+
+def test_no_stage_is_added_when_the_illnesses_or_a_conflict_name_two():
+    two = [{"name": "condition", "value": f"stage {n} cancer", "said": ""} for n in (2, 4)]
+    conflict = {"name": "stage", "first": "Stage 4", "second": "Stage 2"}
+    for change in ({"facts": two}, {"facts": two[:1], "conflicts": [conflict]}):
+        client, _, _ = model(said({**READ, **change}))
+        assert not [fact for fact in read_description(TEXT, client).facts if fact.name == FactName.stage]
+
+
+@pytest.mark.parametrize("name", ["end-stage renal disease", "extensive-stage small cell lung cancer", "metastatic colon cancer", "stage 4"])
+def test_other_names_are_searched_as_they_are(name):
+    client, _, _ = model(said({**READ, "conditions": [name]}))
+    assert read_description(TEXT, client).conditions == [name]
 
 
 def test_conflicting_facts_are_kept_but_not_used():
