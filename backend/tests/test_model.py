@@ -3,7 +3,7 @@ import requests
 from pydantic import BaseModel, Field
 
 from backend.agents.checker import CheckReply
-from backend.agents.errors import AllowanceUsed, ModelUnavailable
+from backend.agents.errors import AllowanceUsed, BadReply, ModelUnavailable
 from backend.agents.intake import AdjustReply, IntakeReply
 from backend.agents.model import ModelClient, strict_schema
 from backend.tests.fake_model import limited, model, said
@@ -41,23 +41,32 @@ def test_sends_strict_structured_request():
     assert sent["messages"][0] == {"role": "system", "content": "Rules"}
 
 
-@pytest.mark.parametrize(
-    "bad",
-    [
-        said("not json"),
-        said({"number": 0}),
-        said({"number": 1}, finish="length"),
-        {"choices": []},
-        (400, {"error": {"code": "json_validate_failed"}}),
-    ],
-)
-def test_one_retry_for_an_unusable_reply(bad):
-    client, _, _ = model(bad, said({"number": 1}))
+REJECTED = (400, {"error": {"code": "json_validate_failed", "failed_generation": "I am 67"}})
+CUT = said({"number": 1}, finish="length")
+
+
+@pytest.mark.parametrize("bad", [said("not json"), said({"number": 0}), {"choices": []}, REJECTED])
+def test_an_unusable_reply_is_asked_for_again_with_more_variation(bad):
+    client, _, _ = model(bad, bad, said({"number": 1}))
     assert ask(client).number == 1
-    client, groq, _ = model(bad, bad)
-    with pytest.raises(ModelUnavailable):
+    client, groq, _ = model(bad, bad, bad)
+    with pytest.raises(BadReply):
+        ask(client)
+    assert [sent["temperature"] for sent in groq.asked] == [0, 0.3, 0.6]
+
+
+def test_a_reply_that_is_cut_off_is_asked_for_only_twice():
+    client, groq, _ = model(CUT, CUT)
+    with pytest.raises(BadReply):
         ask(client)
     assert len(groq.asked) == 2
+
+
+def test_rejected_replies_are_reported_without_their_text(caplog):
+    client, _, _ = model(REJECTED, said({"number": 1}))
+    ask(client)
+    assert "try 1: reply not used, Groq rejected it after 7 characters" in caplog.text and "67" not in caplog.text
+    assert client.usage().startswith("at least ")
 
 
 def test_waits_out_a_minute_limit():

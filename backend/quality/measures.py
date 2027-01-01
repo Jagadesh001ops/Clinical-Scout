@@ -186,9 +186,12 @@ def _actionability(profile: Profile, checks: list[TrialCheck]) -> Actionability:
         rating, summary = "no_data", "No trials have been checked yet."
     else:
         rating = "good" if not missing and len(viable) >= VIABLE_WANTED else "weak"
+        too_few = not missing and len(viable) == len(checks) < VIABLE_WANTED
         summary = f"{len(viable)} of {_count(len(checks), 'checked trial', 'checked trials')} worth discussing with a doctor. " + (
             _count(len(missing), "basic fact is missing.", "basic facts are missing.") if missing else "All the basic facts were given."
         )
+        if too_few:  # Nothing is wrong so far, so this is not a weak result.
+            rating, summary = "no_data", f"{summary} Check at least {VIABLE_WANTED} trials to score this."
     return Actionability(
         rating=rating, missing=missing, viable=viable, trials=len(checks), next_facts=_next_facts(checks), summary=summary
     )

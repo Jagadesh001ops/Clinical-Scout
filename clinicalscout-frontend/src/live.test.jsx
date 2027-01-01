@@ -185,8 +185,8 @@ test("reaching the daily limit stops the queue and keeps finished checks", async
   expect(screen.getByRole("status")).toHaveTextContent("1 of 6 trials checked");
 });
 
-test("one trial that fails does not stop the others", async () => {
-  handlers.check = () => (checksMade().length === 1 ? failure("unknown_trial", 404) : answer(CHECK));
+test.each([["unknown_trial", 404], ["bad_reply", 503]])("one trial that fails with %s does not stop the others", async (code, status) => {
+  handlers.check = () => (checksMade().length === 1 ? failure(code, status) : answer(CHECK));
   await search();
   expect(checksMade()).toHaveLength(5);
   expect(screen.getByRole("button", { name: "Try again" })).toBeInTheDocument();

@@ -1,5 +1,6 @@
 """The one place that talks to a language model. Changing provider means changing this file."""
 
+import logging
 import os
 import time
 from pathlib import Path
@@ -9,7 +10,7 @@ import requests
 from dotenv import load_dotenv
 from pydantic import BaseModel, ValidationError
 
-from .errors import AllowanceUsed, ModelUnavailable
+from .errors import AllowanceUsed, BadReply, ModelUnavailable
 
 load_dotenv(Path(__file__).parents[2] / ".env")
 
@@ -20,6 +21,11 @@ TIMEOUT_SECONDS = 60
 LONGEST_WAIT_SECONDS = 65  # A per-minute limit clears within this; a daily one does not.
 MAX_WAITS = 3
 RETRY_STATUSES = {500, 502, 503, 504}
+# At 0 a repeated request tends to get the same unusable reply, so each retry varies more.
+TEMPERATURES = (0, 0.3, 0.6)
+CUT_OFF = "it was cut off at the length limit"
+
+logger = logging.getLogger(__name__)
 
 Reply = TypeVar("Reply", bound=BaseModel)
 
@@ -56,9 +62,10 @@ class ModelClient:
         self._api_key = api_key
         self._sleep = sleep
         self.tokens_used = 0
+        self.rejected = 0
 
     def ask(self, model: str, instructions: str, content: str, reply: type[Reply], max_tokens: int) -> Reply:
-        """Asks once, and once more if the reply does not fit. Never logs what the patient wrote."""
+        """Asks once, and up to twice more if the reply does not fit. Never logs what the patient wrote."""
         body = {
             "model": model,
             # The instructions never change, so they come first: Groq does not count cached tokens.
@@ -67,23 +74,30 @@ class ModelClient:
                 "type": "json_schema",
                 "json_schema": {"name": reply.__name__, "strict": True, "schema": strict_schema(reply)},
             },
-            "temperature": 0,
             "reasoning_effort": "low",
             "include_reasoning": False,
             "max_completion_tokens": max_tokens,
         }
-        for _ in range(2):
-            text = self._send(body)
-            if text is None:
-                continue
-            try:
-                return reply.model_validate_json(text)
-            except ValidationError:
-                continue
-        raise ModelUnavailable("The model's reply did not have the expected form")
+        for attempt, temperature in enumerate(TEMPERATURES, 1):
+            text, problem = self._send(body | {"temperature": temperature})
+            if text is not None:
+                try:
+                    return reply.model_validate_json(text)
+                except ValidationError:
+                    problem = "it does not match the schema"
+            logger.warning("%s, %s, try %s: reply not used, %s", model, reply.__name__, attempt, problem)
+            if problem == CUT_OFF and attempt > 1:
+                break  # Each of these can cost the full length, and another try would seldom be shorter.
+        raise BadReply("The model's reply did not have the expected form")
 
-    def _send(self, body: dict) -> str | None:
-        """Returns the reply's text, or None if it is unusable and worth asking for again."""
+    def usage(self) -> str:
+        """The tokens used, for printing."""
+        if not self.rejected:
+            return str(self.tokens_used)
+        return f"at least {self.tokens_used} (Groq does not report them for rejected replies, and there were {self.rejected})"
+
+    def _send(self, body: dict) -> tuple[str | None, str]:
+        """Returns the reply's text, or None and the reason if it is unusable and worth asking for again."""
         key = self._api_key or os.getenv("GROQ_API_KEY")
         if not key:
             raise ModelUnavailable(
@@ -116,7 +130,8 @@ class ModelClient:
                 failures += 1
                 self._sleep(1)
             elif status == 400 and self._error_code(response) == "json_validate_failed":
-                return None
+                self.rejected += 1
+                return None, f"Groq rejected it after {self._rejected_length(response)} characters"
             elif status == 401:
                 raise ModelUnavailable("Groq did not accept GROQ_API_KEY")
             else:
@@ -129,12 +144,22 @@ class ModelClient:
             pass
 
     @staticmethod
-    def _text(response: requests.Response) -> str | None:
+    def _text(response: requests.Response) -> tuple[str | None, str]:
         try:
             choice = response.json()["choices"][0]
-            return choice["message"]["content"] if choice["finish_reason"] == "stop" else None
+            if choice["finish_reason"] == "length":
+                return None, CUT_OFF
+            return (choice["message"]["content"] if choice["finish_reason"] == "stop" else None), "it is empty"
         except (ValueError, KeyError, IndexError, TypeError):
-            return None
+            return None, "it is empty"
+
+    @staticmethod
+    def _rejected_length(response: requests.Response) -> int:
+        """Only the length, because the text can repeat what the patient wrote."""
+        try:
+            return len(response.json()["error"].get("failed_generation") or "")
+        except (ValueError, KeyError, TypeError, AttributeError):
+            return 0
 
     @staticmethod
     def _seconds_to_wait(response: requests.Response) -> float:
