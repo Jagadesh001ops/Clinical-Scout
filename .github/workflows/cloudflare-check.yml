@@ -1,0 +1,33 @@
+# Tests Cloudflare Workers AI as a backup for Groq, on an invented patient and an invented trial.
+# It needs the CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN repository secrets, and only starts by hand.
+# It never uses Groq, so it is safe to run while another check is using the Groq allowance.
+name: Cloudflare check
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cloudflare-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@v4
+      # The same image as on your computer. Its packages come from GitHub's cache until requirements.txt changes.
+      - name: Build the API image
+        uses: docker/build-push-action@v7
+        with:
+          context: backend
+          target: api
+          load: true
+          tags: clinicalscout-api
+          cache-from: type=gha
+          cache-to: type=gha
+      - name: Run both agents on Cloudflare
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: docker run --rm -e CLOUDFLARE_ACCOUNT_ID -e CLOUDFLARE_API_TOKEN clinicalscout-api python -m backend.scripts.cloudflare_check
