@@ -4,6 +4,7 @@ import json
 import logging
 import os
 import time
+from collections import Counter
 from pathlib import Path
 from typing import Any, TypeVar
 
@@ -57,6 +58,19 @@ def strict_schema(reply: type[BaseModel]) -> dict[str, Any]:
     return tidy(reply.model_json_schema())
 
 
+def _misfits(text: str, reply: type[Reply]) -> str:
+    """Which fields of a reply do not fit, and how. Only names from our own schema, never what the reply says."""
+    try:
+        reply.model_validate_json(text)
+    except ValidationError as error:
+        found = Counter(
+            f"{'.'.join(part for part in problem['loc'] if isinstance(part, str)) or 'the whole reply'}: {problem['type']}"
+            for problem in error.errors(include_input=False, include_url=False)
+        )
+        return ", ".join(f"{what} x{times}" for what, times in found.most_common(5))
+    return "the app could have read it"
+
+
 class ModelClient:
     def __init__(self, session: requests.Session | None = None, api_key: str | None = None, sleep=time.sleep):
         self._session = session or requests.Session()
@@ -65,6 +79,7 @@ class ModelClient:
         self.tokens_used = 0
         self.rejected = 0
         self.requests = 0
+        self.spent = Counter()  # Where the tokens went, as Groq reports them.
 
     def ask(
         self, model: str, instructions: str, content: str, reply: type[Reply], max_tokens: int, repeat_cut_off: bool = True
@@ -86,12 +101,15 @@ class ModelClient:
             "max_completion_tokens": max_tokens,
         }
         for attempt, temperature in enumerate(TEMPERATURES, 1):
-            text, problem = self._send(body | {"temperature": temperature})
+            output = self.spent["output_tokens"]
+            text, problem = self._send(body | {"temperature": temperature}, reply)
             if text is not None:
                 try:
                     return reply.model_validate_json(text)
                 except ValidationError:
                     problem = "it does not match the schema"
+            self.spent["unusable_replies"] += 1
+            self.spent["unusable_output_tokens"] += self.spent["output_tokens"] - output
             logger.warning("%s, %s, try %s: reply not used, %s", model, reply.__name__, attempt, problem)
             if problem.startswith(CUT_OFF) and (attempt > 1 or not repeat_cut_off):
                 break  # Another try would seldom be shorter.
@@ -99,14 +117,18 @@ class ModelClient:
 
     def usage(self) -> str:
         """The tokens and requests used, for printing. Groq limits both."""
+        split = (
+            f"{self.tokens_used} in {self.requests} requests: {self.spent['input_tokens']} input, of which "
+            f"{self.spent['cached_tokens']} cached, and {self.spent['output_tokens']} output, of which {self.spent['reasoning_tokens']} reasoning"
+        )
         if not self.rejected:
-            return f"{self.tokens_used} in {self.requests} requests"
+            return split
         return (
-            f"at least {self.tokens_used} in {self.requests} requests "
+            f"at least {split} "
             f"(Groq does not report the tokens of rejected replies, and there were {self.rejected})"
         )
 
-    def _send(self, body: dict) -> tuple[str | None, str]:
+    def _send(self, body: dict, reply: type[Reply]) -> tuple[str | None, str]:
         """Returns the reply's text, or None and the reason if it is unusable and worth asking for again."""
         key = self._api_key or os.getenv("GROQ_API_KEY")
         if not key:
@@ -142,7 +164,7 @@ class ModelClient:
                 self._sleep(1)
             elif status == 400 and self._error_code(response) == "json_validate_failed":
                 self.rejected += 1
-                return None, self._why_rejected(response)
+                return None, self._why_rejected(response, reply)
             elif status == 401:
                 raise ModelUnavailable("Groq did not accept GROQ_API_KEY")
             else:
@@ -150,9 +172,16 @@ class ModelClient:
 
     def _count(self, response: requests.Response) -> None:
         try:
-            self.tokens_used += response.json()["usage"]["total_tokens"]
+            usage = response.json()["usage"]
+            self.tokens_used += usage["total_tokens"]
         except (ValueError, KeyError, TypeError):
-            pass
+            return
+        prompt, completion = usage.get("prompt_tokens_details") or {}, usage.get("completion_tokens_details") or {}
+        for name, count in (
+            ("input_tokens", usage.get("prompt_tokens")), ("cached_tokens", prompt.get("cached_tokens")),
+            ("output_tokens", usage.get("completion_tokens")), ("reasoning_tokens", completion.get("reasoning_tokens")),
+        ):
+            self.spent[name] += count or 0
 
     @staticmethod
     def _text(response: requests.Response) -> tuple[str | None, str]:
@@ -165,7 +194,7 @@ class ModelClient:
             return None, "it is empty"
 
     @staticmethod
-    def _why_rejected(response: requests.Response) -> str:
+    def _why_rejected(response: requests.Response, reply: type[Reply]) -> str:
         """What is wrong with a rejected reply. Never its text, which can repeat what the patient wrote."""
         try:
             text = (response.json()["error"].get("failed_generation") or "").strip()
@@ -182,7 +211,7 @@ class ModelClient:
             if unfinished:
                 return f"{CUT_OFF}, after {len(text)} characters"
             return f"Groq rejected it, as its JSON breaks at character {error.pos} of {len(text)}"
-        return f"Groq rejected it, as its JSON does not match the schema, at {len(text)} characters"
+        return f"Groq rejected it, as its JSON does not match the schema, at {len(text)} characters ({_misfits(text, reply)})"
 
     @staticmethod
     def _seconds_to_wait(response: requests.Response) -> float:

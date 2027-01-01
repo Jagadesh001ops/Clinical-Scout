@@ -58,6 +58,8 @@ The limits are choices, kept at the top of `quality/measures.py`. The scores jud
 The app adds to these by itself, in the `metrics` folder of the project. Set `METRICS_DIR` to use another folder. Git ignores them. They hold measurements and ids, never what the patient or the model wrote.
 
 - **`llm_metrics.csv`** has one row for each AI step: `read_description`, `search`, `check_trial` and `bias_test`. It records the model, the outcome, the seconds (including any wait for Groq's limits), the tokens, and for `check_trial` the measurements of the answer. `prompt` changes whenever that step's instructions do, so versions can be compared.
+  - `input_tokens` and `output_tokens` add up to `tokens`. `cached_tokens` is the part of the input that Groq does not count towards its limits, and `reasoning_tokens` is the part of the output that is never shown.
+  - `unusable_replies` counts the replies that were thrown away, and `unusable_output_tokens` what they cost. Groq reports no tokens for the ones it rejects itself, so that cost is a minimum.
 - **`scores.csv`** has one row for each score of a run, ready to chart: `value` out of `out_of`. Checking more trials in the same run updates its rows.
 
 | `measure` | `value` | `out_of` |
@@ -78,6 +80,57 @@ backend\.venv\Scripts\python -m backend.scripts.quality_check --bias
 ```
 
 It starts no new step after 80,000 tokens. Change that with `--max-tokens`. Groq does not report the tokens of replies it rejects, so the real use can be a little higher.
+
+## Are the answers right?
+
+### Against physicians
+
+`backend/evaluation/doctor_answers` holds the criterion annotations of the TrialGPT study: 105 pairs of a short patient case and a trial, with a verdict for each rule that three physicians agreed on. The first sample is 25 pairs, one trial for each of 25 patients, picked at random.
+
+```powershell
+backend\.venv\Scripts\python -m backend.scripts.doctors_check --pairs 3
+backend\.venv\Scripts\python -m backend.scripts.doctors_check
+```
+
+Or start **Doctors check** under Actions on GitHub. The first command runs three pairs, to see how many tokens they take. The second goes on to 25. A run stops after 80,000 tokens or at Groq's daily limit, and the next one carries on from there. If the agents have changed since, it starts again. A pair that gets no usable reply is tried once more in the next run, and then counts as not answered.
+
+| `measure` in `scores.csv` | Rules it covers |
+| --- | --- |
+| `doctors_main` | Rules the doctors tied to a sentence of the case, or marked as not enough information |
+| `doctors_all_rules` | All rules |
+
+- **Why there are two.** For 381 of the 959 rules, the doctors gave a verdict without pointing to anything in the case, mostly by taking an unmentioned problem as absent. This app says "unknown" there on purpose, so with every other rule right it would still get only about 60% of all rules.
+- When you quote the main score, say which rules it covers, how many there were, and the 95% range.
+- A score is `partial` until all 25 pairs are done. After that it is `good` if it is at least as high as TrialGPT's own on the same rules.
+- Few rules exclude a patient (9 in the first sample), so harmful mistakes are listed one by one and have no rate.
+- The cases are invented and cover general medicine, not mainly cancer. Rules the doctors marked "not applicable" are left out.
+
+The annotations are a US Government work in the public domain ([dataset](https://huggingface.co/datasets/ncbi/TrialGPT-Criterion-Annotations), [notice](evaluation/doctor_answers/LICENSE.txt)). Please cite Jin et al., [Matching patients to clinical trials with large language models](https://pmc.ncbi.nlm.nih.gov/articles/PMC11574183), Nature Communications, 2024.
+
+### Against the draft key
+
+`backend/evaluation` holds an answer key: five invented patients, a fixed copy of two real trials for each, and the right answer for every line of those trials.
+
+```powershell
+backend\.venv\Scripts\python -m backend.scripts.accuracy_check --patients colon lung
+```
+
+Or start **Accuracy check** under Actions on GitHub. It runs both agents on real Groq. Leave out `--patients` to run all five.
+
+| `measure` in `scores.csv` | `value` | `out_of` | Good when |
+| --- | --- | --- | --- |
+| `verdict_accuracy` | Verdicts that agree with the key | Lines scored | At least 90% |
+| `wrong_rule_outs` | Trials wrongly called "not a fit" | Trials the patient might join | 0 |
+| `missed_exclusions` | Excluding rules not called "not met" | Rules that exclude the patient | 0 |
+| `invented_facts` | Profile facts the patient did not say | Facts in the profiles | 0, and no explanation claims something the patient denied |
+| `honest_unknowns` | Called unknown | Lines the description cannot settle | At least 90% |
+
+- **The key starts as a draft written by AI.** The `checked` column of `answer_key.csv` says which answers a person has checked. Until all the answers in a run are checked, its rating is `draft`.
+- `not_scored` marks lines with no fair single answer, such as signing consent or a doctor's judgement.
+- Facts are compared with the patterns in `patients.json`. A new wording can be reported as invented by mistake, so read the ones it prints.
+- Five patients and ten trials are a small sample. Say so when you quote the result.
+
+The trials come from public copies of ClinicalTrials.gov records on GitHub. Each file gives the date the record was last updated when it was copied. The trials may have changed or closed since, so they are for testing only.
 
 These endpoints have no sign-in yet, so run them only on your own computer.
 

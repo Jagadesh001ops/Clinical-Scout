@@ -88,6 +88,8 @@ npm test
 
 These tests use no network and no key. To try the real services, open **Actions > Live check > Run workflow** on GitHub. It reads the key from a repository secret named `GROQ_API_KEY`. The same checks can be run locally, as described in [backend/README.md](backend/README.md).
 
+**Actions > Doctors check > Run workflow** compares the app's verdicts with answers that three physicians agreed on. **Actions > Accuracy check > Run workflow** compares the app's answers with an answer key. The key is a draft until someone has checked it, and so are its scores.
+
 ## Folders
 
 ```

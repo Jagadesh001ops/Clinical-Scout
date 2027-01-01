@@ -1,0 +1,43 @@
+{
+  "protocolSection": {
+    "identificationModule": {
+      "nctId": "NCT03784755",
+      "briefTitle": "Local Ablative Therapy For Hormone Sensitive Oligometastatic Prostate Cancer"
+    },
+    "statusModule": {
+      "overallStatus": "ACTIVE_NOT_RECRUITING",
+      "lastUpdatePostDateStruct": {
+        "date": "2024-10-21",
+        "type": "ACTUAL"
+      }
+    },
+    "descriptionModule": {
+      "briefSummary": "The purpose of this study is to compare the effects of ablative therapy (radiation or surgery) to all sites of disease combined with standard treatments on prostate cancer, compared to the standard or usual treatments used to treat this disease."
+    },
+    "conditionsModule": {
+      "conditions": [
+        "Prostate Cancer Metastatic"
+      ],
+      "keywords": [
+        "Oligometastatic Hormone"
+      ]
+    },
+    "designModule": {
+      "studyType": "INTERVENTIONAL",
+      "phases": [
+        "NA"
+      ]
+    },
+    "eligibilityModule": {
+      "eligibilityCriteria": "Inclusion Criteria:\n\n* Histologic diagnosis/confirmation of prostate adenocarcinoma and no evidence of small cell cancer.\n* Stage IV at presentation or relapse after curative intent therapy, classification per AJCC 8th edition: M1 disease with ≤ 5 metastases\n* ≤ 3 metastases in any non-bone organ system\n* Zoladex must commence within 12 weeks prior to randomization or within 12 weeks after randomization.\n* Radiology (CT/MRI chest/abdomen/pelvis) within 42 days of randomization\n* Bone scan within 42 days of randomization\n* All tumours (Primary prostate and metastases) must be amenable to local ablative therapy (radiation and/or surgery).\n* Age ≥ 18\n* ECOG performance 0-2\n* Patient is able (i.e. sufficiently fluent) and willing to complete the quality of life and economics questionnaires in either English or French\n* Patient consent must be appropriately obtained in accordance with applicable local and regulatory requirements. Each patient must sign a consent form prior to enrollment in the trial to document their willingness to participate\n* Patients must be medically suitable for study treatments as assessed by the appropriate specialties: medical, radiation, and surgical\n* Patients with a prior or concurrent malignancy whose natural history or treatment does not have the potential to interfere with the safety or efficacy assessment of the investigational regimen\n* Patients must be accessible for treatment and follow-up. Investigators must assure themselves the patients randomized on this trial will be available for complete documentation of the treatment, adverse events, and follow-up\n* In accordance with CCTG policy, ablative therapy to metastases is to begin within 6 weeks after patient randomization\n* Men of childbearing potential must have agreed to use a highly effective contraceptive method to prevent pregnancy while on study\n* Patient must consent to provision of, and Investigator must confirm location of and commit to obtain a representative formalin fixed paraffin block of tumour tissue in order that the specific correlative studies described in the protocol may be conducted. Where tissue exists but local centre regulations prohibit submission of blocks of tumour tissue, the approval of the CCTG must be sought prior to randomization of the first patient to allow cores (two 2 mm cores of tumour from the block) and slides (20 x 5 micron thick unstained slides) of representative tumour tissue to be substituted\n* Patient must consent to provision of samples of whole blood (for cfDNA) in order that the specific correlative studies described in the protocol may be conducted.\n\nExclusion Criteria:\n\n* Prior treatment with ADT in the neoadjuvant or adjuvant setting, unless treatment was discontinued ≥ 12 months prior to randomization AND total duration of treatment was ≤ 36 months (including expiry of last depot injection).\n* Previously diagnosed recurrent/metastatic disease which has been already treated with any systemic therapy or radiotherapy with palliative intent.\n* Castration resistant prostate cancer, defined as rising PSA (per PCWG3) or radiographic progression in the setting of castrate levels of serum testosterone (\\< 1.7 nmol/L).\n* Patients who present with de novo stage IV disease with pelvic lymphadenopathy as their only site of metastases (N1 M0), where the primary prostate has never been treated with curative intent prostate surgery or radiotherapy in the past.\n* Inability to treat all sites of disease with local ablative therapy\n* Patients with parenchymal brain metastases",
+      "healthyVolunteers": false,
+      "sex": "MALE",
+      "genderBased": true,
+      "minimumAge": "18 Years",
+      "stdAges": [
+        "ADULT",
+        "OLDER_ADULT"
+      ]
+    }
+  }
+}

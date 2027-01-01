@@ -29,8 +29,12 @@ DEFAULT_FOLDER = Path(__file__).parents[2] / "metrics"
 Step = Literal["read_description", "search", "check_trial", "bias_test"]
 
 METRICS = "llm_metrics.csv"
+TOKEN_COLUMNS = [
+    "input_tokens", "cached_tokens", "output_tokens", "reasoning_tokens", "unusable_replies", "unusable_output_tokens",
+]
 METRICS_COLUMNS = [
     "time", "run_id", "source", "step", "model", "prompt", "outcome", "seconds", "tokens",
+    *TOKEN_COLUMNS,
     "nct_id", "fit", "met", "unknown", "not_met", "unread", "left_out",
     "words", "words_per_requirement", "too_long", "specific", "scored", "bias_signs",
 ]
@@ -85,7 +89,7 @@ class MetricsLog:
         """Times one AI step and saves its row, also when it fails. More values can be added to the row."""
         name, prompt = STEPS[step]
         row = {"run_id": run_id, "source": source, "step": step, "model": name, "prompt": prompt, "nct_id": nct_id}
-        started, tokens = time.monotonic(), model.tokens_used
+        started, tokens, spent = time.monotonic(), model.tokens_used, model.spent.copy()
         outcome = "ok"
         try:
             yield row
@@ -96,6 +100,7 @@ class MetricsLog:
             row |= {
                 "time": _now(), "outcome": outcome,
                 "seconds": round(time.monotonic() - started, 1), "tokens": model.tokens_used - tokens,
+                **{name: model.spent[name] - spent[name] for name in TOKEN_COLUMNS},
             }
             self._save(METRICS, [row])
 
@@ -114,6 +119,14 @@ class MetricsLog:
             {"time": _now(), "run_id": run_id, "source": source, "trials": report.trials, "measure": name,
              "nct_id": "", "rating": rating, "value": value, "out_of": out_of}
             for name, (rating, value, out_of) in counted.items()
+        ])
+
+    def measures(self, run_id: str, trials: int, found: dict, source: str) -> bool:
+        """Saves other scores of a run. Each needs a rating, a value and what it is out of."""
+        return self._save(SCORES, [
+            {"time": _now(), "run_id": run_id, "source": source, "trials": trials, "measure": name,
+             "nct_id": "", "rating": part.rating, "value": part.value, "out_of": part.out_of}
+            for name, part in found.items()
         ])
 
     def bias_test(self, run_id: str, test: BiasTest, source: str = "app") -> bool:

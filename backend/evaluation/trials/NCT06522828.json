@@ -1,0 +1,40 @@
+{
+  "protocolSection": {
+    "identificationModule": {
+      "nctId": "NCT06522828",
+      "briefTitle": "A Study to Evaluate SSGJ-707 in Advanced Gynecologic Cancer Patients"
+    },
+    "statusModule": {
+      "overallStatus": "RECRUITING",
+      "lastUpdatePostDateStruct": {
+        "date": "2024-10-21",
+        "type": "ACTUAL"
+      }
+    },
+    "descriptionModule": {
+      "briefSummary": "This is an open, multicenter Phase II clinical study of SSGJ-707 combined with chemotherapy in the treatment of advanced/recurrent endometrial cancer and platinum-resistant ovarian cancer. The objective is to evaluate the safety, tolerability and antitumor activity of SSGJ-707 in the treatment of advanced/recurrent endometrial cancer and platinum-resistant ovarian cancer."
+    },
+    "conditionsModule": {
+      "conditions": [
+        "Advanced/recurrent Endometrial Cancer and Platinum-resistant Ovarian Cancer"
+      ]
+    },
+    "designModule": {
+      "studyType": "INTERVENTIONAL",
+      "phases": [
+        "PHASE2"
+      ]
+    },
+    "eligibilityModule": {
+      "eligibilityCriteria": "Inclusion Criteria:\n\n1. Age:18-75 years old\n2. Advanced endometrial cancer and platinum-resistant ovarian cancer\n3. Eastern Cooperative Oncology Group (ECOG) performance status of 0-1.\n4. Expected survival \\>=12 weeks.\n5. Signed informed consent form.\n\nExclusion Criteria:\n\n1. Known uncontrolled or symptomatic central nervous system metastatic disease.\n2. Adverse events (with exception of alopecia and fatigue) from any prior anticancer therapy of grade \\>1 (National Cancer Institute Common terminology Criteria \\[NCI CTCAE\\] v.5.0).\n3. Inadequate organ or bone marrow function.\n4. Pregnant or breast-feeding woman.\n5. Known allergies, hypersensitivity, or intolerance to SSGJ-707 The above information was not intended to contain all considerations relevant to a participant's potential participation in a clinical trial.",
+      "healthyVolunteers": false,
+      "sex": "ALL",
+      "minimumAge": "18 Years",
+      "maximumAge": "75 Years",
+      "stdAges": [
+        "ADULT",
+        "OLDER_ADULT"
+      ]
+    }
+  }
+}

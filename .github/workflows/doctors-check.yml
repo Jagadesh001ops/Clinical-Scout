@@ -1,0 +1,63 @@
+# Compares the app's verdicts with physicians' answers, with the GROQ_API_KEY repository secret.
+# It only starts by hand, because it uses a large part of the free daily allowance.
+name: Doctors check
+
+on:
+  workflow_dispatch:
+    inputs:
+      pairs:
+        description: How many pairs to finish in all. Start with 3, then 25
+        default: "3"
+      max_tokens:
+        description: Start no new pair after this many tokens
+        default: "80000"
+
+permissions:
+  contents: read
+
+concurrency: doctors-check
+
+jobs:
+  doctors-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - name: Install the backend
+        run: python -m pip install -r backend/requirements.txt
+      - name: Fetch the pairs that earlier runs finished
+        uses: actions/cache/restore@v5
+        with:
+          path: |
+            doctors-results.json
+            metrics
+          key: doctors-results-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: doctors-results-
+      - name: Compare with the doctors
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          PAIRS: ${{ inputs.pairs }}
+          MAX_TOKENS: ${{ inputs.max_tokens }}
+          PYTHONUNBUFFERED: "1"
+        run: python -m backend.scripts.doctors_check --pairs "$PAIRS" --max-tokens "$MAX_TOKENS"
+      - name: Keep the finished pairs for the next run
+        if: always()
+        uses: actions/cache/save@v5
+        with:
+          path: |
+            doctors-results.json
+            metrics
+          key: doctors-results-${{ github.run_id }}-${{ github.run_attempt }}
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: doctors-results
+          path: |
+            doctors-results*.json
+            metrics/*.csv
+          if-no-files-found: ignore

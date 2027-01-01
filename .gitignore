@@ -16,6 +16,8 @@ venv/
 # Metrics and saved checks from your own runs
 metrics/
 quality-results.json
+accuracy-results.json
+doctors-results*.json
 
 # Editor and system files
 .idea/

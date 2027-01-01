@@ -5,8 +5,9 @@ import pytest
 from fastapi.testclient import TestClient
 
 from backend.agents.errors import AllowanceUsed
+from backend.agents.intake import read_description
 from backend.main import app, get_client, get_log, get_model
-from backend.quality.log import METRICS, METRICS_COLUMNS, SCORES
+from backend.quality.log import METRICS, METRICS_COLUMNS, SCORES, TOKEN_COLUMNS
 from backend.quality.measures import measure
 from backend.tests.fake_model import limited, model, said
 from backend.tests.fake_registry import FakeSession, study
@@ -103,3 +104,20 @@ def test_the_api_says_when_scores_could_not_be_saved(log, monkeypatch):
 def test_a_run_id_cannot_carry_a_formula():
     body = {"profile": PATIENT.model_dump(mode="json"), "checks": []}
     assert TestClient(app).post("/api/quality", json=body, headers={"X-Run-Id": "=1+1"}).status_code == 422
+
+
+def test_a_row_says_where_the_tokens_went(log):
+    def used(reply, **usage):
+        return {**reply, "usage": usage}
+
+    client, _, _ = model(
+        used(said({}, finish="length"), total_tokens=900, prompt_tokens=500, completion_tokens=400),
+        (400, {"error": {"code": "json_validate_failed"}}),
+        used(said(READ), total_tokens=700, prompt_tokens=500, completion_tokens=200,
+             prompt_tokens_details={"cached_tokens": 300}, completion_tokens_details={"reasoning_tokens": 50}),
+    )
+    client.tokens_used = 5000  # From an earlier step.
+    with log.step("read_description", "run-1", client):
+        read_description(TEXT, client)
+    row = rows(log, METRICS)[0]
+    assert [int(row[name]) for name in ("tokens", *TOKEN_COLUMNS)] == [1600, 1000, 300, 600, 50, 2, 400]
