@@ -1,0 +1,1015 @@
+order,patient,nct_id,kind,trial_words,doctors,tied_to_notes,trialgpt
+1,sigir-20144,NCT00841789,must have,Male Age 2 months to 20 years of age,met,yes,met
+1,sigir-20144,NCT00841789,must have,Provision of Parental Consent,met,yes,met
+1,sigir-20144,NCT00841789,must have,Kawasaki Disease Presentation,met,yes,met
+1,sigir-20144,NCT00841789,must not have,"Laboratory Criteria: Any laboratory toxicity, at the time of the screening visit or at any time during the study that in the opinion of the Investigator would preclude participation in the study or:",unknown,yes,unknown
+1,sigir-20144,NCT00841789,must not have,"Platelet count < 100,000/mm3",met,no,met
+1,sigir-20144,NCT00841789,must not have,"WBC count < 3,000 cells/mm3",met,yes,met
+1,sigir-20144,NCT00841789,must not have,"Hemoglobin, hematocrit, or red blood cell count outside 30% of the upper or lower limits of normal for the Lab",unknown,yes,unknown
+1,sigir-20144,NCT00841789,must not have,"Subject is currently enrolled in another investigational device or drug trial(s), or subject has received other investigational agent(s) within 28 days of baseline visit.",met,no,met
+1,sigir-20144,NCT00841789,must not have,Female subjects diagnosed with KD 12 years of age and older.,not_applicable,yes,not_applicable
+1,sigir-20144,NCT00841789,must not have,Subjects who have known hypersensitivity to Enbrel or any of its components or who is known to have antibodies to etanercept,met,no,met
+1,sigir-20144,NCT00841789,must not have,Prior or concurrent cyclophosphamide therapy,met,no,met
+1,sigir-20144,NCT00841789,must not have,Prior treatment with any TNF alpha antagonist or steroid within 48 hours prior to initiation of IVIG,met,no,met
+1,sigir-20144,NCT00841789,must not have,Concurrent sulfasalazine therapy,met,no,met
+1,sigir-20144,NCT00841789,must not have,"Active severe infections within 4 weeks before screening visit, or between the screening and baseline visits.",met,yes,unknown
+1,sigir-20144,NCT00841789,must not have,"SLE, history of multiple sclerosis, transverse myelitis, optic neuritis, or chronic seizure disorder",met,no,met
+1,sigir-20144,NCT00841789,must not have,Known HIV-positive status or known history of any other immuno-suppressing disease.,met,no,met
+1,sigir-20144,NCT00841789,must not have,"Any mycobacterial disease or high risk factors for tuberculosis, such as family member with TB or taking INH",met,no,met
+1,sigir-20144,NCT00841789,must not have,Untreated Lyme disease,met,no,met
+1,sigir-20144,NCT00841789,must not have,"Severe comorbidities (diabetes mellitus requiring insulin, CHF of any severity, MI, CVA or TIA within 3 months of screening visit, unstable angina pectoris, uncontrolled hypertension (sitting systolic BP > 160 or diastolic BP > 100 mm Hg), oxygen-dependent severe pulmonary disease, history of cancer within 5 years [other than resected cutaneous basal or squamous cell carcinoma or in situ cervical cancer])",met,no,met
+1,sigir-20144,NCT00841789,must not have,"Exposure to hepatitis B or hepatitis C or high risk factors such as intravenous drug abuse in patient's mother, or history of jaundice (other than neonatal jaundice). SLE, history of multiple sclerosis, transverse myelitis, optic neuritis or chronic seizure disorder.",met,no,met
+1,sigir-20144,NCT00841789,must not have,Use of a live vaccine (Measles Mumps Rubella or Varicella) 30 days prior to or during this study.,met,no,met
+1,sigir-20144,NCT00841789,must not have,Any condition judged by the patient's physician to cause this clinical trial to be detrimental to the patient,met,no,met
+1,sigir-20144,NCT00841789,must not have,History of non-compliance with other therapies,met,no,met
+1,sigir-20144,NCT00841789,must not have,Must not have received immunosuppressive agents for at least three months prior to enrollment.,met,no,met
+2,sigir-201412,NCT01551498,must have,adults 18-70 years of age,met,yes,met
+2,sigir-201412,NCT01551498,must have,having positive antibodies against thyroid peroxidase,unknown,no,not_met
+2,sigir-201412,NCT01551498,must have,having sonographic evidence consistent with a diagnosis of Hashimoto's thyroiditis,unknown,yes,unknown
+2,sigir-201412,NCT01551498,must not have,having evidence of end-stage thyroiditis,unknown,yes,unknown
+2,sigir-201412,NCT01551498,must not have,being a current smoker or smokeless tobacco user,met,no,met
+2,sigir-201412,NCT01551498,must not have,"be taking systemic glucocorticoids, interferon-alpha, anti-CD20 antibody, or anti-CTLA-4 antibody",met,no,met
+2,sigir-201412,NCT01551498,must not have,be taking any medication for treatment of autoimmune thyroiditis other than L-thyroxine or equivalent,met,no,met
+3,sigir-201510,NCT02340533,must have,"females complaining of pelvic congestion: dysmenorrhea, dyspareunia, chronic pelvic pain, menorrhagia, metrorrhagia",met,yes,unknown
+3,sigir-201510,NCT02340533,must not have,refusal of the patient to get enrolled in the study,met,yes,met
+4,sigir-201418,NCT00557219,must have,cardiac surgery,unknown,no,unknown
+4,sigir-201418,NCT00557219,must have,at least one risk factor for acute renal failure: oliguria < 0.5 ml/kg/hour for over 3 hours despite adequate blood volume and furosemide intravenously,unknown,yes,unknown
+4,sigir-201418,NCT00557219,must have,at least 60 mg furosemide/12 hours iv to maintain diuresis > 1 ml/kg/hour,unknown,no,unknown
+4,sigir-201418,NCT00557219,must not have,refused or none consent,met,yes,not_applicable
+4,sigir-201418,NCT00557219,must not have,chronic renal failure with chronic renal replacement therapy,met,no,met
+4,sigir-201418,NCT00557219,must not have,chronic increase of serum creatinine > 2 mg/dl,met,yes,met
+5,sigir-20156,NCT02375451,must have,Patients who have been treated with radioiodine therapy,not_met,no,not_met
+5,sigir-20156,NCT02375451,must have,Patients who have never received radioiodine therapy (negative control group),met,no,met
+5,sigir-20156,NCT02375451,must not have,"Non-English speaking subjects will be excluded due to our lack of translation support resources at this time. Of note, participation in our study cannot benefit participants in any way.",unknown,no,met
+6,sigir-201514,NCT01308112,must have,Women aged 15-45 years resident in the predefined study area,unknown,yes,unknown
+6,sigir-201514,NCT01308112,must have,"Pregnant, with gestational age <23 weeks",met,yes,met
+6,sigir-201514,NCT01308112,must not have,Failure to provide a blood sample,not_applicable,no,not_applicable
+6,sigir-201514,NCT01308112,must not have,Initial haemoglobin concentration <90 g/L,met,yes,met
+6,sigir-201514,NCT01308112,must not have,"Reported medical history suggestive of sickle cell anaemia, epilepsy, diabetes",met,no,met
+6,sigir-201514,NCT01308112,must not have,Obstetric history suggestive of eclampsia or pre-eclampsia,met,no,met
+6,sigir-201514,NCT01308112,must not have,Obvious mental retardation or metabolic disorder,met,no,met
+6,sigir-201514,NCT01308112,must not have,No written consent,met,yes,met
+6,sigir-201514,NCT01308112,must not have,Carrying multiples,met,no,met
+6,sigir-201514,NCT01308112,must not have,Woman planning to leave the homestead or to be absent for prolonged periods in the course of the pregnancy or within a 1-month period thereafter,unknown,no,unknown
+6,sigir-201514,NCT01308112,must not have,Woman planning to deliver outside the research clinic,unknown,no,unknown
+7,sigir-20151,NCT01142245,must have,Age ≥ 18,met,yes,met
+7,sigir-20151,NCT01142245,must have,"Confirmed ulcer bleeding with Forrest Ia, Ib, IIa, IIb",unknown,yes,unknown
+7,sigir-20151,NCT01142245,must have,Endoscopic hemostasis achieved,unknown,yes,unknown
+7,sigir-20151,NCT01142245,must have,Informed consent obtained,met,yes,met
+7,sigir-20151,NCT01142245,must not have,No consent,met,yes,met
+7,sigir-20151,NCT01142245,must not have,"Forrest II c, III (clear ulcer base/flat spot and no active bleeding, i.e., minimal risk for rebleeding)",unknown,no,unknown
+7,sigir-20151,NCT01142245,must not have,"Unsuccessful endoscopic treatment (i.e., injection and/or thermal coagulation for the initial bleeding) or severe bleeding that immediate surgery is indicated",unknown,yes,unknown
+7,sigir-20151,NCT01142245,must not have,Moribund patients in whom active treatment of any form is not considered.,met,yes,unknown
+7,sigir-20151,NCT01142245,must not have,"Polytrauma, severe injury, unconsciousness, burns, or need for continuous artificial ventilation",unknown,no,unknown
+7,sigir-20151,NCT01142245,must not have,Upper GI malignancy or disseminated malignant disease,unknown,no,unknown
+7,sigir-20151,NCT01142245,must not have,Esophageal varices,unknown,no,unknown
+7,sigir-20151,NCT01142245,must not have,A Mallory-Weiss lesion,unknown,no,unknown
+7,sigir-20151,NCT01142245,must not have,Phenytoin or theophylline treatment,unknown,no,unknown
+7,sigir-20151,NCT01142245,must not have,"Uses of PPI or H2RAs within 3 days of admission, including uses at Emergency Department N.B. Usage of aspirin or NSAID is not an",unknown,no,unknown
+8,sigir-201524,NCT00711399,must have,Patient and/or parents/guardian signed informed consent,met,yes,met
+8,sigir-201524,NCT00711399,must have,Patients with cough or shortness of breath,met,yes,met
+8,sigir-201524,NCT00711399,must not have,Chest tubes,met,no,not_applicable
+8,sigir-201524,NCT00711399,must not have,Skin lesions precluding attachment of sensors,met,no,met
+8,sigir-201524,NCT00711399,must not have,Respiratory distress,unknown,yes,unknown
+8,sigir-201524,NCT00711399,must not have,Pregnant women,not_applicable,no,not_applicable
+9,sigir-201425,NCT02378311,must have,Children 0-15 years inclusive,met,yes,met
+9,sigir-201425,NCT02378311,must have,Presenting to either of the study hospitals for assessment or treatment,unknown,no,unknown
+9,sigir-201425,NCT02378311,must have,Sustained an injury or suspected to have sustained an injury (i.e. AIS >=0),met,yes,met
+9,sigir-201425,NCT02378311,must have,"Due to an incident involving any non-motorized bicycle, tricycle or kick scooter",met,yes,met
+9,sigir-201425,NCT02378311,must not have,Incidents where the injured child was involved in a motor vehicle collision,met,no,not_applicable
+9,sigir-201425,NCT02378311,must not have,Incidents where the injured child was injured by another rider (e.g. injured child run over by a cyclist),met,no,not_applicable
+9,sigir-201425,NCT02378311,must not have,Incidents involving a bicycle fitted with 'bull bars',unknown,no,met
+9,sigir-201425,NCT02378311,must not have,"Patients for whom neither parent / guardian is fluent in English (if the history is clear from a parent, the patient will be eligible for inclusion)",met,no,met
+9,sigir-201425,NCT02378311,must not have,"If an eligible patient is dead on arrival the family will not be invited to participate, and they will not subsequently be contacted",not_applicable,no,not_applicable
+9,sigir-201425,NCT02378311,must not have,"If an eligible patient dies during their admission, they will be withdrawn from further involvement in the study and the family will not be contacted",unknown,no,unknown
+10,sigir-201513,NCT01255670,must have,referring doctor suspects peritonsillar abscess,unknown,yes,unknown
+10,sigir-201513,NCT01255670,must have,patient is voluntary,met,yes,met
+10,sigir-201513,NCT01255670,must have,patient has daily access to his/her e-mail,unknown,yes,unknown
+10,sigir-201513,NCT01255670,must have,patient speaks and understands Finnish or Swedish,unknown,no,unknown
+10,sigir-201513,NCT01255670,must have,female patients have adequate birth-control method,not_applicable,no,not_applicable
+10,sigir-201513,NCT01255670,must have,patient has peritonsillar abscess,unknown,yes,unknown
+10,sigir-201513,NCT01255670,must not have,allergy to penicillin,met,no,met
+10,sigir-201513,NCT01255670,must not have,allergy to metronidazole,met,no,met
+10,sigir-201513,NCT01255670,must not have,use of metronidazole in preceding one month,met,no,met
+10,sigir-201513,NCT01255670,must not have,pregnancy,not_applicable,no,not_applicable
+10,sigir-201513,NCT01255670,must not have,breast-feeding,not_applicable,no,not_applicable
+10,sigir-201513,NCT01255670,must not have,renal insufficiency,met,no,met
+10,sigir-201513,NCT01255670,must not have,liver insufficiency,met,no,met
+10,sigir-201513,NCT01255670,must not have,alcoholism (drunk at least once a week),not_applicable,no,not_applicable
+10,sigir-201513,NCT01255670,must not have,participant in another clinical trial at the moment,met,no,met
+10,sigir-201513,NCT01255670,must not have,treatment of peritonsillar abscess requires in-patient care,unknown,no,unknown
+10,sigir-201513,NCT01255670,must not have,tonsillectomy during the next 30 days,met,no,met
+10,sigir-201513,NCT01255670,must not have,army recruit,not_applicable,no,not_applicable
+11,sigir-201427,NCT01187901,must have,Patients who are 18 years or older with a clinical or genetic diagnosis of FAP or attenuated FAP.,met,yes,met
+11,sigir-201427,NCT01187901,must have,Presence of duodenal polyps with a sum of diameters ≥ 5mm.,unknown,no,unknown
+11,sigir-201427,NCT01187901,must have,Minimum of two weeks since any major surgery,met,no,met
+11,sigir-201427,NCT01187901,must have,WHO performance status ≤1,unknown,no,unknown
+11,sigir-201427,NCT01187901,must have,"Adequate bone marrow function as show by: normal leukocyte count, platelet count ≥ 120 x 109/L, Hgb > 12 g/dL",unknown,no,unknown
+11,sigir-201427,NCT01187901,must have,Adequate liver function as shown by: normal serum bilirubin(≤ 1.5 Upper Limit Normal {ULN}) and serum transaminases (≤ 2.0 ULN),unknown,no,unknown
+11,sigir-201427,NCT01187901,must have,Patient must discontinue taking any Nonsteroidal anti-inflammatory drugs (NSAIDS) within one month of treatment initiation.,met,no,met
+11,sigir-201427,NCT01187901,must have,Patients must be able to provide written informed consent.,met,yes,met
+11,sigir-201427,NCT01187901,must not have,Prior treatment with any investigational drug within the preceding 4 weeks.,met,no,met
+11,sigir-201427,NCT01187901,must not have,Malignancies within the past 3 years except for adequately treated carcinoma of the cervix or basal or squamous cell carcinomas of the skins.,met,no,met
+11,sigir-201427,NCT01187901,must not have,"Patients who have any severe and/or uncontrolled medical conditions or other conditions that could affect their participation in the study as determined by the Principal Investigator such as: Unstable angina pectoris, symptomatic congestive heart failure, myocardial infarction ≤ 6 months prior to first study treatment, serious uncontrolled cardiac arrhythmia Severely impaired lung function Any active (acute or chronic) or uncontrolled infection/ disorders. Nonmalignant medical illnesses that are uncontrolled or whose control may be jeopardized by the treatment with the study therapy Liver disease such as cirrhosis, chronic active hepatitis or chronic persistent hepatitis",met,no,met
+11,sigir-201427,NCT01187901,must not have,"Screening clinical laboratory values that indicate any of the following: anemia thrombocytopenia leucopenia elevations of transaminases greater than 2X ULN elevation of bilirubin > 1.5 X ULN alkaline phosphatase elevation > 1.5 X ULN increased creatinine, urinary protein, or urinary casts outside the clinically normal range.",unknown,no,unknown
+11,sigir-201427,NCT01187901,must not have,"Gastrointestinal bleeding (symptoms including dyspnea, fatigue, angina, weakness, malaise, melena, hematochezia, hematemesis, anemia or abdominal pain will require clinical assessment to rule out gastrointestinal bleeding).",met,no,met
+11,sigir-201427,NCT01187901,must not have,Patient who is currently taking any anti-coagulation medication.,met,no,met
+11,sigir-201427,NCT01187901,must not have,Women who are pregnant or breast feeding.,not_applicable,no,not_applicable
+11,sigir-201427,NCT01187901,must not have,Patients with a known hypersensitivity to sulindac or erlotinib or to their excipients,met,no,met
+12,sigir-201413,NCT00163709,must have,all patients presenting to the ED with shortness of breath that are over 40 years old and present with an emergency department triage category of 3 or higher,not_met,yes,not_met
+12,sigir-201413,NCT00163709,must not have,Patients presenting with a traumatic cause of dyspnea,met,no,not_applicable
+12,sigir-201413,NCT00163709,must not have,patients with severe renal disease (serum creatinine level of more than 250 micro mmol/L,met,no,unknown
+12,sigir-201413,NCT00163709,must not have,patients with cardiogenic shock,met,no,met
+12,sigir-201413,NCT00163709,must not have,patients who have an early transfer to another hospital (within 24 hrs),met,no,met
+13,sigir-201421,NCT00997100,must have,Age > 18 years at the time of signing the informed consent form,met,yes,met
+13,sigir-201421,NCT00997100,must have,Fulfil at least 4 criteria for SLE as defined by the American College of Rheumatology (ACR),met,yes,met
+13,sigir-201421,NCT00997100,must have,"Present with active SLE disease with at least one of the following symptoms: i) Arthritis - > 2 joints with pain and signs of inflammation (i.e. tenderness, swelling, or effusion) ii) Inflammatory-type skin rash iii) Oral ulcers",met,yes,met
+13,sigir-201421,NCT00997100,must have,Laboratory values as follows Hemoglobin ≥ 100 g/L Absolute neutrophil count ≥ 1.0 x 109/L Total bilirubin ≤ 1.5 x upper limit of normal (ULN) AST (SGOT) / ALT (SGPT) ≤ 2.5 x ULN,unknown,no,unknown
+13,sigir-201421,NCT00997100,must have,Ability to take and retain oral medication,met,yes,unknown
+13,sigir-201421,NCT00997100,must have,Ability to sign and date a written informed consent prior to entering the study,met,yes,met
+13,sigir-201421,NCT00997100,must have,Willingness and ability to comply with the protocol for the duration of the study,met,yes,met
+13,sigir-201421,NCT00997100,must not have,"Active severe SLE flare with central nervous system (CNS) manifestations, active renal lupus, systemic vasculitis, active pericarditis, active pleuritis, active peritonitis or other SLE manifestations requiring treatment not allowed by the study protocol.",met,yes,met
+13,sigir-201421,NCT00997100,must not have,Severe renal impairment (estimated or measured GFR <50%),unknown,no,unknown
+13,sigir-201421,NCT00997100,must not have,"Oral treatment with corticosteroids (>15 mg/day prednisolone or equivalent) or changes in corticosteroid dosing within 30 days prior to the first dose of study medication. This also includes intraarticular steroid injections or topical treatment for SLE symptoms. Inhaled or topical steroids may be given for reasons other than SLE disease activity (such as asthma, contact dermatitis) as clinically indicated.",unknown,no,unknown
+13,sigir-201421,NCT00997100,must not have,Intravenous corticosteroids within 3 months prior to the first dose of study medication.,unknown,no,unknown
+13,sigir-201421,NCT00997100,must not have,Intravenous cyclophosphamide within 6 months prior to the first dose of study medication.,unknown,no,unknown
+13,sigir-201421,NCT00997100,must not have,"Treatment with anti-rheumatic/immunosuppressive drugs within 3 months prior to first dose of study medication, other than the following medications at stable doses: methotrexate (≤25 mg/week), azathioprine (≤2.5 mg/kg/day), hydroxychloroquine and mycophenolate mofetil (≤3000 mg/day).",unknown,no,unknown
+13,sigir-201421,NCT00997100,must not have,B-cell depletion therapy (such as treatment with Rituximab) within 12 months prior to the first dose of study medication.,unknown,no,unknown
+13,sigir-201421,NCT00997100,must not have,Potent inhibitors or inducers of CYP3A4 intravenously or orally within 14 days prior to first dose of study medication.,unknown,no,unknown
+13,sigir-201421,NCT00997100,must not have,"History of myocardial infarction or current uncontrolled angina, severe uncontrolled ventricular arrhythmias, symptomatic congestive heart failure, unstable angina pectoris, or electrocardiographic evidence of acute ischemia.",met,no,unknown
+13,sigir-201421,NCT00997100,must not have,"Marked baseline prolongation of QT/QTc interval (eg, repeated demonstration of a QTc interval >450 milliseconds",met,no,unknown
+13,sigir-201421,NCT00997100,must not have,"History of additional risk factors for torsade de pointes (eg, heart failure, hypokalemia, family history of long QT syndrome)",unknown,no,unknown
+13,sigir-201421,NCT00997100,must not have,Treatment with concomitant medications that prolong the QT interval.,unknown,no,unknown
+13,sigir-201421,NCT00997100,must not have,"History of, or current, ischemic CNS disease.",met,no,unknown
+13,sigir-201421,NCT00997100,must not have,Current malignancy. A 5-year cancer-free period is required with the exception of skin basal or squamous cell carcinoma or cervical cancer in situ that has been excised.,met,no,unknown
+13,sigir-201421,NCT00997100,must not have,Current severe infection,met,no,unknown
+13,sigir-201421,NCT00997100,must not have,"Positive result on screening for hepatitis B surface antigen, hepatitis C antibodies or human immunodeficiency virus (HIV) antibodies.",unknown,no,unknown
+13,sigir-201421,NCT00997100,must not have,Drug abuse.,unknown,no,unknown
+13,sigir-201421,NCT00997100,must not have,Major surgery within 3 weeks prior to study entry.,unknown,no,unknown
+13,sigir-201421,NCT00997100,must not have,Known or suspected hypersensitivity to ABR-215757 or excipients.,unknown,no,unknown
+13,sigir-201421,NCT00997100,must not have,"Female subject of child-bearing potential who is not using a medically accepted safe method of contraception. All female subjects of child-bearing potential must have a negative urine pregnancy test at the Screening and Baseline Visits. As interaction studies between ABR-215757 and oral contraceptives have not yet been performed, women using the contraceptive pill must also use a complementary contraceptive device, i.e. barrier method, during the treatment period and for at least 1 month thereafter.",unknown,no,unknown
+13,sigir-201421,NCT00997100,must not have,Female subject of child-bearing potential who is pregnant or lactating.,unknown,no,unknown
+13,sigir-201421,NCT00997100,must not have,Simultaneous participation or participation within 4 months or 5 half lives (whichever is longer) prior to study entry in any other study involving investigational drugs or other experimental therapy.,unknown,no,unknown
+13,sigir-201421,NCT00997100,must not have,"Other significant, unstable medical disease not related to SLE that in the investigator's opinion would confound the study result or put the patient at risk.",unknown,no,unknown
+13,sigir-201421,NCT00997100,must not have,"Patients likely to receive oral or intravenous steroids or immunosuppressant for other non-SLE condition during the study duration, as this will confound the study result.",unknown,no,unknown
+13,sigir-201421,NCT00997100,must not have,Vaccination within 4 weeks prior to the first dose of study medication.,unknown,no,unknown
+14,sigir-20146,NCT00015626,must have,"Obese patients (wt > 95th percentile for age, for adults increased BMI > 27) greater than 5 years of age",met,yes,met
+14,sigir-20146,NCT00015626,must have,"And/or presence of complications of insulin resistance such as acanthosis nigricans, dyslipidemia, elevated blood pressure, hyperandrogenism",unknown,yes,unknown
+14,sigir-20146,NCT00015626,must have,Siblings and parents of patients with insulin resistance. Siblings and parents will be included only in the case of documented insulin resistance in the index subject. Insulin resistance will be documented by OGTT and/or IVGTT.,unknown,yes,not_applicable
+14,sigir-20146,NCT00015626,must have,Family history of type II diabetes.,unknown,yes,unknown
+14,sigir-20146,NCT00015626,must not have,"Critically ill patients, patients will congestive heart failure, renal or liver insufficiency",met,no,met
+14,sigir-20146,NCT00015626,must not have,Inability to give consent,met,yes,met
+14,sigir-20146,NCT00015626,must not have,History of poor compliance with physician's recommendations,not_met,yes,not_met
+15,sigir-201410,NCT02097186,must have,Age greater than 18 years,met,yes,met
+15,sigir-201410,NCT02097186,must have,Patient willing to give full informed consent for participation,met,yes,met
+15,sigir-201410,NCT02097186,must have,Patients undergoing elective carotid endarterectomy,not_met,no,not_met
+15,sigir-201410,NCT02097186,must have,Patients undergoing open abdominal aortic aneurysm repair,not_met,no,not_met
+15,sigir-201410,NCT02097186,must have,Patients undergoing endovascular abdominal aneurysm repair,not_met,no,not_met
+15,sigir-201410,NCT02097186,must have,Patients undergoing surgical lower limb revascularisation (suprainguinal or infrainguinal),not_met,no,not_met
+15,sigir-201410,NCT02097186,must not have,Pregnancy,not_applicable,no,not_applicable
+15,sigir-201410,NCT02097186,must not have,Significant upper limb peripheral arterial disease,met,no,met
+15,sigir-201410,NCT02097186,must not have,Previous history of upper limb deep vein thrombosis,met,no,met
+15,sigir-201410,NCT02097186,must not have,Patients on glibenclamide or nicorandil (these medications may interfere with RIPC),met,no,met
+15,sigir-201410,NCT02097186,must not have,Patients with an estimated pre-operative glomerular filtration rate < 30mls/min/1.73m2,unknown,no,unknown
+15,sigir-201410,NCT02097186,must not have,"Patients with a known history of myocarditis, pericarditis or amyloidosis",met,no,met
+15,sigir-201410,NCT02097186,must not have,Patients with severe hepatic disease defined as an international normalised ratio >2 in the absence of systemic anticoagulation,met,no,unknown
+15,sigir-201410,NCT02097186,must not have,"Patients with severe respiratory disease (for the trial, defined as patients requiring home oxygen therapy)",met,no,met
+15,sigir-201410,NCT02097186,must not have,Patients previously enrolled in the trial representing for a further procedure,met,no,met
+15,sigir-201410,NCT02097186,must not have,Patients with previous axillary surgery,unknown,no,met
+16,sigir-20145,NCT01935141,must have,Patients referred for CT pulmonary angiogram to exclude pulmonary embolus,unknown,yes,unknown
+16,sigir-20145,NCT01935141,must not have,Class 3 or 4 Congestive Heart Failure,met,no,met
+16,sigir-20145,NCT01935141,must not have,Supraventricular tachycardia,met,no,met
+16,sigir-20145,NCT01935141,must not have,History of contrast allergy,met,no,met
+16,sigir-20145,NCT01935141,must not have,Unable to give informed consent,met,yes,met
+16,sigir-20145,NCT01935141,must not have,Patients with serum creatinine >1.28 mg/dl without referring physician approval,unknown,no,unknown
+17,sigir-201411,NCT01723137,must have,Reported pain greater than or equal to 3 out of 10,met,yes,met
+17,sigir-201411,NCT01723137,must not have,Less than 18 years of age,met,yes,not_applicable
+17,sigir-201411,NCT01723137,must not have,Decreased level of consciousness,met,yes,met
+17,sigir-201411,NCT01723137,must not have,Inability to answer questions,met,yes,met
+17,sigir-201411,NCT01723137,must not have,Prisoner,met,no,met
+18,sigir-201424,NCT01771861,must have,all patients admitted with the trauma team,met,yes,met
+18,sigir-201424,NCT01771861,must have,all patients admitted with Injury Severity Score >15,met,yes,met
+18,sigir-201424,NCT01771861,must not have,secondary admittance(transfers)>24 post injury,unknown,yes,unknown
+19,sigir-201430,NCT02273232,must have,Known moderate PVD,unknown,yes,unknown
+19,sigir-201430,NCT02273232,must have,New claudication patient with Rutherford stage 2 and Fontaine stage 2a symptoms,unknown,yes,unknown
+19,sigir-201430,NCT02273232,must not have,Known upper limb PVD,met,no,met
+19,sigir-201430,NCT02273232,must not have,Severe cardiac condition,met,yes,not_met
+19,sigir-201430,NCT02273232,must not have,Risk classification for exercise training: class C and above,unknown,no,unknown
+19,sigir-201430,NCT02273232,must not have,Severe respiratory condition,met,no,met
+19,sigir-201430,NCT02273232,must not have,Previous history of upper limb deep vein thrombosis,met,no,met
+19,sigir-201430,NCT02273232,must not have,Patients on glibenclamide or nicorandil- May affect RIPC,met,yes,met
+19,sigir-201430,NCT02273232,must not have,Raynaud's Disease,met,no,met
+19,sigir-201430,NCT02273232,must not have,Contra indications for MRA,unknown,no,unknown
+19,sigir-201430,NCT02273232,must not have,Pregnancy,not_applicable,no,not_applicable
+19,sigir-201430,NCT02273232,must not have,Previous major limb amputation affect ability to exercise,met,no,met
+20,sigir-20158,NCT00393913,must have,"Experiences symptoms of OSA, including snoring and sleepiness",met,yes,met
+20,sigir-20158,NCT00393913,must have,Stable medical history with no change in medications that could affect sleepiness,unknown,no,unknown
+20,sigir-20158,NCT00393913,must not have,"Suspected diagnosis of a sleep disorder other than OSA (i.e., periodic leg movements, narcolepsy, insomnia, central sleep apnea, sleep hypoventilation syndrome)",not_applicable,no,not_applicable
+20,sigir-20158,NCT00393913,must not have,"Medically unstable health conditions (e.g., heart attack, congestive heart failure)",met,no,met
+20,sigir-20158,NCT00393913,must not have,Use of psychotropic medications that cause sedation in the 3 months prior to study entry,met,no,met
+20,sigir-20158,NCT00393913,must not have,Recent or confirmed history of recreational drug use or alcohol abuse,met,no,met
+20,sigir-20158,NCT00393913,must not have,Pregnant,not_applicable,no,not_applicable
+20,sigir-20158,NCT00393913,must not have,"Inability to communicate verbally, write, or read",met,yes,met
+20,sigir-20158,NCT00393913,must not have,"Visual, hearing, or cognitive impairment",met,no,met
+21,sigir-20142,NCT00711399,must have,Patient and/or parents/guardian signed informed consent,met,yes,met
+21,sigir-20142,NCT00711399,must have,Patients with cough or shortness of breath,met,yes,met
+21,sigir-20142,NCT00711399,must not have,Chest tubes,met,no,met
+21,sigir-20142,NCT00711399,must not have,Skin lesions precluding attachment of sensors,met,no,met
+21,sigir-20142,NCT00711399,must not have,Respiratory distress,not_met,yes,not_met
+21,sigir-20142,NCT00711399,must not have,Pregnant women,not_applicable,yes,not_applicable
+22,sigir-201417,NCT02556359,must have,Immune Deficiency and early BMF in childhood,unknown,yes,unknown
+22,sigir-201417,NCT02556359,must have,Common Variable Immunodeficiency (CVID),met,yes,met
+22,sigir-201417,NCT02556359,must have,Genetic patients,unknown,no,unknown
+22,sigir-201417,NCT02556359,must not have,Refusal to consent.,met,yes,met
+23,sigir-201420,NCT02255487,must have,"Is male or female, 18 years of age or older",met,yes,met
+23,sigir-201420,NCT02255487,must have,Has provided written informed consent or has surrogate consent provided by a Legally Authorized Representative (LAR),met,yes,met
+23,sigir-201420,NCT02255487,must have,"Has experienced abdominal trauma, blunt or penetrating, requiring open abdominal laparotomy with primary closure",met,yes,unknown
+23,sigir-201420,NCT02255487,must have,Has experienced acute surgical abdomen requiring open abdominal laparotomy with primary closure,met,yes,unknown
+23,sigir-201420,NCT02255487,must not have,Known allergy to Chlorhexidine Gluconate (CHG),met,no,met
+23,sigir-201420,NCT02255487,must not have,"Estimated Abbreviated Injury Scale (AIS) score of six (6) at the time of surgery, for all trauma patients",met,yes,met
+23,sigir-201420,NCT02255487,must not have,"American Society of Anesthesiologists Physical Status Classification (ASA) score of five (5) or greater (As ASA scoring is a subjective measure, if the PI finds the patient stable enough for study participation despite a score of 5, enrollment may continue.)",met,yes,met
+23,sigir-201420,NCT02255487,must not have,Female volunteers who are pregnant and/or breast feeding,met,no,met
+23,sigir-201420,NCT02255487,must not have,Damage control laparotomy,met,no,met
+23,sigir-201420,NCT02255487,must not have,Abdominal incision created prior to operating room (i.e. incision made in trauma bay to cross clamp the aorta),met,no,met
+23,sigir-201420,NCT02255487,must not have,"Currently enrolled in an ongoing, interventional, randomized clinical trial",met,no,met
+24,sigir-201523,NCT02334514,must have,"clinical presentation that suggest influenza virus infection, including sudden onset of high fever, cough, headache, muscle and joint pain, severe malaise, sore throat and runny nose",not_met,yes,not_met
+24,sigir-201523,NCT02334514,must have,positive to influenza virus by PCR test,unknown,no,unknown
+24,sigir-201523,NCT02334514,must have,anti viral treatment was indicated,unknown,no,unknown
+24,sigir-201523,NCT02334514,must not have,"Immune compromised patients: patients after solid organ transplant, post bone marrow transplantation, with inherited or acquired immune deficiency, or patients treated chronically with immunosuppressive drugs.",met,no,met
+24,sigir-201523,NCT02334514,must not have,Pregnant women.,not_applicable,no,not_applicable
+24,sigir-201523,NCT02334514,must not have,Patients who were treated with oseltamivir in the previous 6 months,met,no,met
+25,sigir-201419,NCT02509286,must have,Histologically verified adenocarcinoma of the esophagus according to the UICC definition (TNM7),unknown,no,unknown
+25,sigir-201419,NCT02509286,must have,"Pre-treatment stage cT1N+, M0 or cT2-4a, N0/+, M0",unknown,no,unknown
+25,sigir-201419,NCT02509286,must have,Age ≥18 years,met,yes,met
+25,sigir-201419,NCT02509286,must have,No prior abdominal or thoracic radiotherapy,unknown,no,unknown
+25,sigir-201419,NCT02509286,must have,ECOG Performance status 0-2,unknown,no,unknown
+25,sigir-201419,NCT02509286,must have,"Adequate cardiac function ( Patients with a cardiac history (e.g. myocardial infarction, heart failure, coronary artery disease) should have a cardiology review)",unknown,no,unknown
+25,sigir-201419,NCT02509286,must have,Adequate bone marrow function (WBC>3x10^9/l; Hb>9g/dl; platelets >100x10^9/l),unknown,no,unknown
+25,sigir-201419,NCT02509286,must have,Adequate respiratory function. Symptomatic Patients should have pulmonary function tests with FEV1 >65% of predicted),unknown,no,unknown
+25,sigir-201419,NCT02509286,must have,Adequate renal function (GFR >60ml/min),unknown,no,unknown
+25,sigir-201419,NCT02509286,must have,Adequate liver function (serum bilirubin <1.5x Upper level of Normal (ULN); AST <2.5x ULN and ALT <3x ULN (ULN as per institutional standard),unknown,no,unknown
+25,sigir-201419,NCT02509286,must have,written informed consent,met,yes,met
+25,sigir-201419,NCT02509286,must not have,Tumors of squamous or other non-adenocarcinoma histology,unknown,no,unknown
+25,sigir-201419,NCT02509286,must not have,Patients with advanced inoperable or metastatic esophageal adenocarcinoma,unknown,no,unknown
+25,sigir-201419,NCT02509286,must not have,Stage cT1N0 and cT4b,unknown,no,unknown
+25,sigir-201419,NCT02509286,must not have,Gastric carcinoma,met,no,not_applicable
+25,sigir-201419,NCT02509286,must not have,Prior chemotherapy for cancer,met,no,met
+25,sigir-201419,NCT02509286,must not have,Clinically significant (i.e. active) cardiac disease (e.g. symptomatic coronary artery disease or myocardial infarction within last 12 months),met,no,met
+25,sigir-201419,NCT02509286,must not have,Clinical significant lung disease (FEV1 <65% of predicted),met,no,met
+25,sigir-201419,NCT02509286,must not have,Peripheral neuropathy Grade >1,met,no,met
+26,sigir-201418,NCT01260883,must have,"Non-prematurely-born infants admitted to hospital following surgery ages 2-18 months, studied by age group 12-18 months, 6-12 months, < 6 months",unknown,yes,unknown
+26,sigir-201418,NCT01260883,must not have,Bleeding history in infant or family,met,no,not_applicable
+26,sigir-201418,NCT01260883,must not have,Coagulopathy,unknown,no,not_applicable
+26,sigir-201418,NCT01260883,must not have,Gastrointestinal bleeding history,met,no,not_applicable
+26,sigir-201418,NCT01260883,must not have,Renal or hepatic disease assessed by history and by pre-drug blood tests,not_met,yes,not_met
+26,sigir-201418,NCT01260883,must not have,Premature birth (<36 weeks gestation),unknown,no,not_applicable
+27,sigir-201514,NCT00827463,must have,Every patient followed at the HME at the beginnig of the pregnancy,unknown,no,unknown
+27,sigir-201514,NCT00827463,must not have,pregnency women who don't speak french,unknown,no,not_applicable
+27,sigir-201514,NCT00827463,must not have,pregnancy women affected by béta thalassemia,met,yes,met
+27,sigir-201514,NCT00827463,must not have,pregnancy woman having had a périconceptionnel treatment against the anaemia,unknown,yes,unknown
+28,sigir-201517,NCT01446198,must have,the sample had an aliquot with a valid positive or negative APTIMA HPV Assay TIGRIS System result (from testing under protocol 2007HPVASCUS30),unknown,no,not_applicable
+28,sigir-201517,NCT01446198,must have,an aliquot is available and suitable for testing,unknown,yes,met
+28,sigir-201517,NCT01446198,must have,the sample was randomly selected for inclusion,not_applicable,no,not_applicable
+28,sigir-201517,NCT01446198,must not have,"sample integrity was compromised (eg, stored under unacceptable conditions)",met,no,met
+29,sigir-201511,NCT01197183,must have,"Recently diagnosed hypothyroid subject (either during the inclusion period, or within the 6 previous months) for whom, data related to the diagnosis is available if the diagnosis was not carried out initially by the investigating doctor",unknown,yes,unknown
+29,sigir-201511,NCT01197183,must have,"Subject, who has given his/her oral consent for participation",met,yes,met
+29,sigir-201511,NCT01197183,must not have,Subject included in clinical trial or having participated in a clinical trial during the last 3 months,met,no,met
+29,sigir-201511,NCT01197183,must not have,"Subject presenting a major and objectifiable risk of not being able to follow-up until the next TSH level (moving, problems encountered during another study, pathology affecting the vital prognosis in the short-term)",met,yes,met
+29,sigir-201511,NCT01197183,must not have,All contraindications to Lévothyrox,met,no,met
+30,sigir-201426,NCT00373048,must have,Permanent residents of the Luanshya district,unknown,yes,not_met
+30,sigir-201426,NCT00373048,must have,Males and non pregnant adults between 18 and 50 years old.,unknown,no,unknown
+30,sigir-201426,NCT00373048,must have,Having a CD4 cell count of least 350 perµL at enrolment,unknown,no,unknown
+30,sigir-201426,NCT00373048,must have,HIV sero-status determined at the VCT of the health center.,unknown,no,unknown
+30,sigir-201426,NCT00373048,must have,No obvious underlying disease at time of enrolment,unknown,no,unknown
+30,sigir-201426,NCT00373048,must have,Signed informed consent,met,yes,met
+30,sigir-201426,NCT00373048,must not have,HIV stage III or IV following the WHO classification (see attached documents regarding policy in Zambia),met,no,met
+30,sigir-201426,NCT00373048,must not have,"Evidence of underlying chronic diseases (cardiac, renal, hepatic, malnutrition, TB).",met,no,met
+30,sigir-201426,NCT00373048,must not have,Intent to move out of the study catchment area during the study period,not_met,yes,not_met
+30,sigir-201426,NCT00373048,must not have,History of allergy to MQ (or related drugs) or sulfa drugs,met,no,met
+30,sigir-201426,NCT00373048,must not have,Chorionic gonadotrophic hormone in urine or obvious pregnancy,unknown,yes,unknown
+31,sigir-20154,NCT00844987,must have,typical chest pain,met,yes,unknown
+31,sigir-20154,NCT00844987,must have,ST segment elevation or depression in ECG,met,yes,met
+31,sigir-20154,NCT00844987,must have,indication for coronary angiography,met,yes,met
+31,sigir-20154,NCT00844987,must have,signed inform consent,met,yes,met
+31,sigir-20154,NCT00844987,must not have,known past history of a myocardial infarction,met,no,met
+31,sigir-20154,NCT00844987,must not have,not signed informed consent,met,yes,met
+32,sigir-20148,NCT01628315,must have,"Enrolled into the 2-year, double-blind, placebo-controlled ASA study and entered 3 year extension study",unknown,no,not_applicable
+32,sigir-20148,NCT01628315,must have,MRI was performed on all patients using a 1.5 T magnet,unknown,yes,unknown
+32,sigir-20148,NCT01628315,must not have,MRI images unable to be processed,not_applicable,no,not_applicable
+32,sigir-20148,NCT01628315,must not have,All 5 MRI time points not collected,not_applicable,no,not_applicable
+33,sigir-201521,NCT01959048,must have,Both genders are eligible for study,met,yes,met
+33,sigir-201521,NCT01959048,must have,Age 18 years and older,met,yes,met
+33,sigir-201521,NCT01959048,must have,"Able to provide written, informed consent",met,yes,met
+33,sigir-201521,NCT01959048,must have,Confirmed diagnosis of severe CDAD as defined above,not_met,yes,unknown
+33,sigir-201521,NCT01959048,must not have,Pregnant or lactating women,not_applicable,no,not_applicable
+33,sigir-201521,NCT01959048,must not have,Need for prolonged antibiotics for other cause,met,no,met
+33,sigir-201521,NCT01959048,must not have,"Other known etiology for diarrhea, or clinical infection with other known enteric pathogens",not_met,yes,not_met
+33,sigir-201521,NCT01959048,must not have,"Active, chronic conditions such as: Inflammatory bowel disease, Crohn's disease, Short bowel syndrome, Ulcerative or ischemic colitis",met,no,met
+33,sigir-201521,NCT01959048,must not have,Laxatives or motility-altering drugs within 12 hours of enrolment,met,no,met
+33,sigir-201521,NCT01959048,must not have,Clinically unstable. Hemodynamic instability defined as hypotension (mean arterial pressure < 60) not responsive to fluids.,met,no,met
+33,sigir-201521,NCT01959048,must not have,"Any condition that, in the opinion of the investigator, would preclude safe participation in the trial or compromise the quality of the data obtained.",unknown,no,unknown
+33,sigir-201521,NCT01959048,must not have,"Immune suppression, HIV, hematological or solid malignancy (chemotherapy in the past 3 months).",met,no,met
+33,sigir-201521,NCT01959048,must not have,Prior colon surgery,met,no,met
+34,sigir-201423,NCT02219360,must have,Hospitalized patients with acute exacerbation of chronic obstructive pulmonary disease,met,yes,met
+34,sigir-201423,NCT02219360,must have,Age≥ 40years old,met,yes,met
+34,sigir-201423,NCT02219360,must not have,The first diagnosis which caused hospitalization is not acute exacerbation of chronic obstructive pulmonary disease,met,yes,met
+34,sigir-201423,NCT02219360,must not have,Chest radiography shows congestive heart failure,met,yes,met
+34,sigir-201423,NCT02219360,must not have,"Chest CT shows lung cancer, active pulmonary tuberculosis, pulmonary thromboembolism or interstitial lung diseases",unknown,no,met
+34,sigir-201423,NCT02219360,must not have,"Serious cardiac failure, renal insufficiency or hepatic dysfunction",met,yes,met
+35,sigir-20142,NCT02618655,must have,patients have fever more than one week,not_met,yes,not_met
+35,sigir-20142,NCT02618655,must have,temperature is higher than 38℃ Celsius degree,met,yes,met
+35,sigir-20142,NCT02618655,must have,full of physical examination and laboratory examination have been carried out after one week，but still cannot make a definite diagnosis,not_applicable,no,not_applicable
+35,sigir-20142,NCT02618655,must not have,fever for non-infectious diseases such as rheumatic autoimmune disease or with tumor,met,no,not_applicable
+35,sigir-20142,NCT02618655,must not have,we find that the patient selected does not meet the selection criteria within the observation period,unknown,no,unknown
+35,sigir-20142,NCT02618655,must not have,patients leave with automatic discharge,unknown,no,not_applicable
+36,sigir-201415,NCT00277680,must have,Menorrhagia and/or bulk symptoms associated with uterine fibroids,unknown,yes,met
+36,sigir-201415,NCT00277680,must not have,Malignancy,met,yes,met
+36,sigir-201415,NCT00277680,must not have,Current or planned pregnancy,met,yes,met
+36,sigir-201415,NCT00277680,must not have,Small submucous fibroids suitable for hysteroscopic resection,met,yes,met
+36,sigir-201415,NCT00277680,must not have,Postmenopausal women,met,yes,not_applicable
+36,sigir-201415,NCT00277680,must not have,Suspected or known adenomyosis,met,no,met
+36,sigir-201415,NCT00277680,must not have,Uterus size exceeding the umbilical level,met,yes,met
+36,sigir-201415,NCT00277680,must not have,Contraindications against laparoscopic surgery,met,no,met
+37,sigir-201416,NCT02238756,must have,Compliant with protocol procedures and available for clinical F/U until the protocol-defined end of the trial,met,yes,met
+37,sigir-201416,NCT02238756,must have,Physical examination and laboratory results without clinically significant findings,unknown,yes,unknown
+37,sigir-201416,NCT02238756,must have,Body Mass Index (BMI) ≥ 18.0 and ≤ 32.0 kg/m2,unknown,no,unknown
+37,sigir-201416,NCT02238756,must have,Subjects must use reliable forms of contraception (barrier method with spermicidal agent or true abstinence) and must refrain from sperm donation during treatment and the 4-week F/U period after the last treatment.,unknown,no,unknown
+37,sigir-201416,NCT02238756,must not have,"Use of any investigational or non-registered product (adjuvant, drug) other than CV8102 within 4 weeks preceding the administration of the CV8102, or planned use of any such agent during the trial period",met,no,met
+37,sigir-201416,NCT02238756,must not have,Subject has received any licensed or non-licensed vaccines within 4 weeks prior to the administration of CV8102 alone or in combination with the licensed rabies vaccine or planned vaccinations during the trial period,met,no,met
+37,sigir-201416,NCT02238756,must not have,"Any treatment with immunosuppressants or other immune-modifying drugs within 6 months prior to the administration of CV8102 alone or in combination with the licensed rabies vaccine. The use of inhaled and nasal steroids, as well as topical steroids outside the vaccination area, will be permitted",met,yes,met
+37,sigir-201416,NCT02238756,must not have,Any medically diagnosed or suspected immune deficient condition based on medical history and physical examination,met,no,met
+37,sigir-201416,NCT02238756,must not have,History of autoimmune disease or suspected autoimmune disease based on medical history and physical examination that cannot be ruled out based on further examinations,met,no,met
+37,sigir-201416,NCT02238756,must not have,Administration of immunoglobulins (Igs) and/or any blood products within the 3 months preceding the administration of CV8102 or licensed rabies vaccine,met,no,met
+37,sigir-201416,NCT02238756,must not have,"Acute disease at the time of enrolment. Acute disease is defined as the presence of any acute condition including but not limited to non-febrile or febrile common colds, urinary tract infections, inflammatory, allergic or traumatic conditions that may interfere with safety assessment of the investigational products",not_met,yes,not_met
+37,sigir-201416,NCT02238756,must not have,"Presence or evidence of significant acute or chronic disease, in particular heart disease including coronary artery disease and chronic pulmonary diseases (e.g., chronic obstructive pulmonary disease [COPD]); uncontrolled medical or psychiatric illness (subjects with uncomplicated chronic diagnoses stable and treated for ≥ 3 months e.g., mild hypertension well-controlled with medication, may be enrolled - provided the condition and its therapy are known not to be associated with an immunocompromised state or an autoimmune disease)",met,yes,met
+37,sigir-201416,NCT02238756,must not have,Major congenital defects,met,no,met
+37,sigir-201416,NCT02238756,must not have,Known allergy to any component (or closely related substance) of the licensed rabies vaccine product,met,no,met
+37,sigir-201416,NCT02238756,must not have,Known type I allergy to beta-lactam antibiotics,met,no,met
+37,sigir-201416,NCT02238756,must not have,Evidence of current alcohol or drug abuse,met,no,met
+37,sigir-201416,NCT02238756,must not have,History of any neurological disorders or seizures,met,no,met
+37,sigir-201416,NCT02238756,must not have,"Known seropositivity for human immunodeficiency virus (HIV), hepatitis B virus (HBV) (except in subjects previously vaccinated against HBV) or hepatitis C virus (HCV)",met,no,met
+37,sigir-201416,NCT02238756,must not have,Foreseeable non-compliance with protocol as judged by the Investigator,met,yes,met
+37,sigir-201416,NCT02238756,must not have,History of any life-threatening anaphylactic reactions,met,no,met
+37,sigir-201416,NCT02238756,must not have,Subjects with impaired coagulation in whom an IM injection is contraindicated.,met,no,met
+38,sigir-201413,NCT02264769,must have,Elective cesarean delivery under spinal anesthesia,not_met,no,not_met
+38,sigir-201413,NCT02264769,must have,Written informed consent to participate in this study,met,yes,met
+38,sigir-201413,NCT02264769,must have,Term pregnancy,not_met,yes,not_met
+38,sigir-201413,NCT02264769,must not have,Refusal to give written informed consent.,met,yes,not_applicable
+38,sigir-201413,NCT02264769,must not have,Allergy or hypersensitivity to carbetocin or oxytocin.,met,no,met
+38,sigir-201413,NCT02264769,must not have,"Conditions that predispose to uterine atony and postpartum hemorrhage, such as placenta previa, multiple gestation, preeclampsia, eclampsia, macrosomia, polyhydramnios, uterine fibroids, previous history of uterine atony and postpartum bleeding, or bleeding diathesis.",met,no,met
+38,sigir-201413,NCT02264769,must not have,"Hepatic, renal, and vascular disease.",met,no,met
+39,sigir-201518,NCT00534066,must have,age 18 or older,met,yes,met
+39,sigir-201518,NCT00534066,must have,primary diagnosis of CHF in the Emergency Department,unknown,yes,unknown
+39,sigir-201518,NCT00534066,must have,admission to the hospital or transfer to the Observation Unit,unknown,no,not_met
+39,sigir-201518,NCT00534066,must not have,"minors, prisoners,pregnant women,unable to provide consent",not_applicable,no,not_applicable
+39,sigir-201518,NCT00534066,must not have,unstable angina or acute myocardial infarction in the ED,met,no,met
+39,sigir-201518,NCT00534066,must not have,dialysis dependent patients,met,no,met
+39,sigir-201518,NCT00534066,must not have,use of nesiritide as a therapy in the ED,met,no,met
+40,sigir-201424,NCT02229695,must have,Adults male or female over 18 year old undergoing emergency laparotomy.,met,yes,unknown
+40,sigir-201424,NCT02229695,must have,Patients that have their abdominal wall closed at the end of surgery by a temporary closure technique.,unknown,yes,unknown
+40,sigir-201424,NCT02229695,must not have,Patients that according to the surgeon estimates will not survive 24 hours.,unknown,yes,unknown
+41,sigir-20149,NCT02615912,must have,"Healthy Subjects with Fitzpatrick Skin Types I, II or III",unknown,no,not_met
+41,sigir-20149,NCT02615912,must have,"Subjects with visible skin disease, tattoos, skin condition, or abnormal skin color",met,yes,not_met
+41,sigir-20149,NCT02615912,must not have,"Subjects with visible skin disease, tattoos, skin condition, or abnormal skin color",not_met,yes,not_met
+42,sigir-201415,NCT00180739,must have,"1. Subject with uterine fibroids, who desire pregnancy within 12 months and has the one of the following criteria: Women 20-40 age. Women age < 46 years old who plan to have egg donation. Women above 38 should test for normal ovarian function as judged by endocrinological evaluation. If the couple has failed to conceive for more that 1 year, the woman should test for normal ovarian function as judged by endocrinological evaluation, and the male must have adequate sperm test. Women undergoing fertility treatment or plan to have sperm donation.",unknown,yes,unknown
+42,sigir-201415,NCT00180739,must have,2. Use or non use of non-steroidal treatments for excessive vaginal bleeding such as antifibrinolytic agents (e.g. Tranexamic acid) or non-steroidal anti-inflammatory drugs (e.g. Mefanamic Acid) has been maintained for the three months prior to the planned date of the study procedure and the patient has agreed to maintain this use or non-use through the 6-month follow-up period.,unknown,no,unknown
+42,sigir-201415,NCT00180739,must have,3. Clinically normal PAP smear within timing of National Guidelines in the country of the clinical site.,unknown,no,unknown
+42,sigir-201415,NCT00180739,must have,4. Able and willing to give consent and able to attend all study visits,met,yes,met
+42,sigir-201415,NCT00180739,must have,5. Able to communicate sensations during the MRgFUS procedure,unknown,yes,unknown
+42,sigir-201415,NCT00180739,must have,"6. Having uterine fibroids that are device accessible (i.e., positioned in the uterus such that they can be accessed without being shielded by bowel or bone).",unknown,yes,unknown
+42,sigir-201415,NCT00180739,must have,7. Tumor(s) are clearly visible on non-contrast MRI.,unknown,no,unknown
+42,sigir-201415,NCT00180739,must have,8. Largest fibroid 8 cm in diameter or 12 cm if receiving GnRH,unknown,yes,unknown
+42,sigir-201415,NCT00180739,must not have,1. Patient is pregnant as confirmed by pregnancy test at time of screening,met,yes,met
+42,sigir-201415,NCT00180739,must not have,2. Uterine size >20 weeks as evaluated by US or MR.,met,yes,met
+42,sigir-201415,NCT00180739,must not have,"3. Patients who are considered high risk pregnancy due to uterine factors (e.g. abnormal uterus, uterine scars, cerclage) except fibroids.",unknown,yes,unknown
+42,sigir-201415,NCT00180739,must not have,4. Patients with fibroid that is more than 50% sub-mucosal or with hysteroscopically resectable,unknown,no,unknown
+42,sigir-201415,NCT00180739,must not have,5. Patients with adenomyosis,unknown,no,unknown
+42,sigir-201415,NCT00180739,must not have,6. Patient is on dialysis,met,no,met
+42,sigir-201415,NCT00180739,must not have,7. Hematocrit is < 25,met,yes,met
+42,sigir-201415,NCT00180739,must not have,8. Patient has hemolytic anemia,met,no,met
+42,sigir-201415,NCT00180739,must not have,9. Patient has unstable cardiac status including: § Unstable angina pectoris on medication§ Documented myocardial infarction within 6 months of protocol entry§ Congestive heart failure requiring medication (other than diuretic)§ Currently taking anti-arrhythmic drugs§ Severe hypertension (diastolic BP>100 on medication)§ Presence of cardiac pacemaker,met,no,met
+42,sigir-201415,NCT00180739,must not have,10. Patient has an ASA score of >2,unknown,no,unknown
+42,sigir-201415,NCT00180739,must not have,11. Patient has severe cerebrovascular disease (multiple CVA or CVA within 6 months),met,no,met
+42,sigir-201415,NCT00180739,must not have,12. Patient is on anti-coagulation therapy or has an underlying bleeding disorder,met,no,met
+42,sigir-201415,NCT00180739,must not have,13. Evidence of uterine pathology other than leiomyoma,not_met,yes,not_met
+42,sigir-201415,NCT00180739,must not have,14. Patient has an active pelvic infection or history of pelvic inflammatory disease,met,no,met
+42,sigir-201415,NCT00180739,must not have,15. Patient has an undiagnosed pelvic mass outside the uterus.,met,no,met
+42,sigir-201415,NCT00180739,must not have,16. Patient weight >110 kg,unknown,no,unknown
+42,sigir-201415,NCT00180739,must not have,17. Subject with extensive abdominal scarring in an area of the abdomen directly anterior to the treatment area.,met,no,met
+42,sigir-201415,NCT00180739,must not have,18. Subject with standard contraindications for MR imaging such as non-MRI compatable implanted metallic devices.,met,no,met
+42,sigir-201415,NCT00180739,must not have,19. Known intolerance to the MRI contrast agent (e.g. Gadolinium or Magnevist).,met,no,met
+42,sigir-201415,NCT00180739,must not have,20. Individuals who are not able or willing to tolerate the required prolonged stationary prone position during treatment (approximately 3 hours.),met,yes,met
+42,sigir-201415,NCT00180739,must not have,21. Patient with an intrauterine contraceptive device anywhere in the treatment beam path.,met,no,met
+42,sigir-201415,NCT00180739,must not have,22. Women who are breast feeding.,met,no,met
+42,sigir-201415,NCT00180739,must not have,"23. Five or more fibroids, bigger then 3cm diameter, each",unknown,no,unknown
+43,sigir-20158,NCT02562040,must have,"Diagnosis of mild sleep-disordered breathing (MSDB) defined as meeting all of the following criteria: Caregiver report of habitual snoring that occurs most of the night on at least three nights per week, and has been present for at least three months (on average occurring > 3 nights per week or more half of sleep time)",unknown,yes,unknown
+43,sigir-20158,NCT02562040,must have,"Centrally-scored polysomnogram (PSG) confirming an obstructive apnea index (OAI) <1/hour and apnea-hypopnea index (AHI) ≤3/hour and no oxygen saturation (SpO2) desaturation < 90% in conjunction with obstructive events, confirmed on PSG.",unknown,no,unknown
+43,sigir-20158,NCT02562040,must have,Tonsillar hypertrophy ≥2 based on a standardized scale of 0-4.,unknown,no,unknown
+43,sigir-20158,NCT02562040,must have,"Deemed to be a candidate for AT by otolaryngologist (ENT) evaluation (i.e., no technical issues that would be a contraindication for surgery such as submucous cleft palate.)",unknown,no,unknown
+43,sigir-20158,NCT02562040,must have,"Primary indication for AT is nocturnal obstructive symptoms (i.e., not recurrent infections or other indications).",met,yes,met
+43,sigir-20158,NCT02562040,must not have,"Previous tonsillectomy, including partial tonsillectomy",not_applicable,no,not_applicable
+43,sigir-20158,NCT02562040,must not have,"Recurrent tonsillitis that merits prompt adenotonsillectomy (AT) per the American Academy of Otolaryngology-Head and Neck Surgery Clinical Practice Guidelines (i.e., ≥7 episodes/yr in the past year; ≥5 episodes/year over the past 2 years or ≥3 episodes/yr over the past 3 years.)",met,no,met
+43,sigir-20158,NCT02562040,must not have,Severe obesity (body mass index (BMI) z-score ≥3).,met,no,met
+43,sigir-20158,NCT02562040,must not have,"Failure to thrive, defined as either height or weight being below the 5th percentile for age and gender.",met,no,met
+43,sigir-20158,NCT02562040,must not have,"Severe chronic health conditions that might hamper participation or confound key variables under study, including but not limited to: Severe cardiopulmonary disorders such as cystic fibrosis, and congenital heart disease. Bleeding disorders Sickle Cell Disease Epilepsy requiring medication Significant cardiac arrhythmia noted on PSG including: non-sustained ventricular tachycardia, atrial fibrillation, second degree atrioventricular block, sustained bradycardia, or sustained tachycardia. Other severe chronic health problems such as diabetes, narcolepsy, and poorly controlled asthma. Known genetic, craniofacial, neurological or psychiatric conditions likely to affect the airway, cognition or behavior; Current use of psychotropic medication (other than medications for attention deficit hyperactivity disorder, hypnotics, antihypertensives, hypoglycemic agents including insulin, anticonvulsants, anticoagulants, or growth hormone. Diagnosis of autism spectrum disorder. Intellectual deficit or assigned to a self-contained classroom for all academic subjects. History of severe developmental disability or Adaptive Behavior Assessment System (ABAS-3) score ≤60.",met,no,met
+43,sigir-20158,NCT02562040,must not have,Children/caregivers planning to move out of the area within the year.,met,no,met
+43,sigir-20158,NCT02562040,must not have,Children in foster care.,met,no,met
+43,sigir-20158,NCT02562040,must not have,Children/caregivers who do not speak English or Spanish well enough to complete the neurobehavioral measures.,met,no,met
+44,sigir-201411,NCT01526382,must have,"Patients were included if they were diagnosed with Shock, Acute respiratory distress syndrome (ARDS), or both.",met,yes,unknown
+44,sigir-201411,NCT01526382,must have,Heart rate of at least 90/min;,met,yes,unknown
+44,sigir-201411,NCT01526382,must have,A respiratory rate of at least 20/min or a PaCO2 of 32mmHg or lower or the use of mechanical ventilation;,met,yes,unknown
+44,sigir-201411,NCT01526382,must have,"The use of vasopressors to maintain a systolic blood pressure of at least 90mmHg despite fluid resuscitation, low dose of dopamine (≤ 5 μg/kg per minute), or dobutamine;",not_met,yes,not_met
+44,sigir-201411,NCT01526382,must have,"at least 1 of 3 signs of hypoperfusion (urine output < 0.5mL/kg of body weight per hour for 1 hour or more; neurologic dysfunction defined by confusion, psychosis, or a Glasgow coma scale score of ≤ 6; plasma lactate higher than the upper limit of the normal value).",unknown,no,unknown
+44,sigir-201411,NCT01526382,must have,"the presence of acute decrease in PaO2/FIO2 to 200mmHg or lower,",unknown,no,unknown
+44,sigir-201411,NCT01526382,must have,bilateral pulmonary infiltrates or a chest radiograph consistent with edema;,unknown,no,unknown
+44,sigir-201411,NCT01526382,must have,no clinical evidence of left atrial hypertension; and requirement for positive pressure ventilation.,unknown,no,unknown
+44,sigir-201411,NCT01526382,must not have,Patients were moribund.,unknown,yes,unknown
+44,sigir-201411,NCT01526382,must not have,signed do-not-resuscitation odor.,met,no,met
+45,sigir-201414,NCT01869855,must have,Patient at least 18 years of age presenting with a symptomatic chronic subdural hematoma,unknown,yes,not_met
+45,sigir-201414,NCT01869855,must have,Chronic subdural hematoma verified on cranial CT or MRI,unknown,yes,not_met
+45,sigir-201414,NCT01869855,must not have,The surgeon decides based on intraoperative conditions to perform a craniotomy (e.g. acute hematoma indicating a craniotomy),unknown,no,not_applicable
+45,sigir-201414,NCT01869855,must not have,Chronic subdural hematoma caused by another underlying illness (e.g. caused by over-drainage of a vp-shunt),met,no,not_applicable
+45,sigir-201414,NCT01869855,must not have,no informed consent,met,yes,met
+46,sigir-20145,NCT00163709,must have,all patients presenting to the ED with shortness of breath that are over 40 years old and present with an emergency department triage category of 3 or higher,unknown,yes,unknown
+46,sigir-20145,NCT00163709,must not have,Patients presenting with a traumatic cause of dyspnea,met,yes,met
+46,sigir-20145,NCT00163709,must not have,Patients with severe renal disease (serum creatinine level of more than 250 micro mmol/L,met,no,met
+46,sigir-20145,NCT00163709,must not have,Patients with cardiogenic shock,met,no,met
+46,sigir-20145,NCT00163709,must not have,Patients who have an early transfer to another hospital (within 24 hrs),met,no,met
+47,sigir-201524,NCT00540072,must have,Provide signed and dated informed consent.,met,yes,met
+47,sigir-201524,NCT00540072,must have,"Adults, 18 years of age or older of either gender and of any race weighing up to 150 kg.",met,yes,met
+47,sigir-201524,NCT00540072,must have,Have a new pulmonary infiltrate on chest radiograph.,unknown,yes,unknown
+47,sigir-201524,NCT00540072,must have,"Exhibit at least two of the following clinical symptoms of pneumonia on history or physical: Cough, Production of purulent sputum or change in character of sputum, Auscultatory findings on pulmonary examination of rales and/or evidence of pulmonary consolidation (dullness to percussion, bronchial breath sounds, or egophony), Dyspnea or tachypnea, Documented fever, defined as body temperature >38.0 ºC (100.4 ºF) taken orally; >38.5 ºC (101.2 ºF) tympanically; or >39.0 ºC (102.2 ºF) rectally or hypothermia, defined as core body temperature of <35.0 ºC (95.0 ºF)",met,yes,met
+47,sigir-201524,NCT00540072,must have,"An elevated total peripheral white blood cell count (WBC >10,000/mm3); or >15% immature neutrophils (bands), regardless of total peripheral white count; or leukopenia with total WBC <4500/mm3.",unknown,no,unknown
+47,sigir-201524,NCT00540072,must have,Hypoxemia with a PO2 < 60 mmHg (on room air) or O2 saturation <90% on room air,unknown,no,unknown
+47,sigir-201524,NCT00540072,must have,Pneumonia which requires hospitalization and intravenous therapy for at least 5 days.,unknown,no,unknown
+47,sigir-201524,NCT00540072,must have,Willingness to participate in this study and to complete all follow-up assessments.,met,yes,met
+47,sigir-201524,NCT00540072,must not have,Patients with Grade V pneumonia (based on Fine Score; Attachment 8).,met,no,met
+47,sigir-201524,NCT00540072,must not have,Patients in respiratory failure or incipient respiratory failure if the patient is not a candidate for mechanical ventilation (for any reason).,met,no,met
+47,sigir-201524,NCT00540072,must not have,Any of the following pulmonary conditions that may preclude interpretation of study results: Cystic fibrosis Primary lung cancer or another malignancy metastatic to the lungs Known bronchial obstruction or a history of post-obstructive pneumonia Known or suspected active tuberculosis.,met,no,met
+47,sigir-201524,NCT00540072,must not have,Severe shock (systolic blood pressure <90 mm Hg for >30 minutes not corrected by fluid bolus).,met,yes,met
+47,sigir-201524,NCT00540072,must not have,Clinical evidence of bacterial meningitis (based on lumbar puncture results).,met,no,met
+47,sigir-201524,NCT00540072,must not have,Severe renal impairment (calculated creatinine clearance <30 mL/min).,met,no,met
+47,sigir-201524,NCT00540072,must not have,Moribund clinical condition: high likelihood of death during the first 48 hours.,met,no,met
+47,sigir-201524,NCT00540072,must not have,"If HIV positive, known CD4 counts <200/mm3 or evidence of Pneumocystis carinii pneumonia.",met,no,met
+47,sigir-201524,NCT00540072,must not have,Inability to tolerate ceftriaxone or history of allergy to beta-lactam antibiotics (history of rash alone will not exclude a patient).,met,no,met
+47,sigir-201524,NCT00540072,must not have,"Any individual previously treated with a potentially effective anti-infective agent for > 24 hours (or one dosing day) within 72 hours of enrollment, or prior treatment with any investigational drug (including experimental biologic agents) in previous 30 days or prior therapy with daptomycin.",met,no,met
+47,sigir-201524,NCT00540072,must not have,"Patients who must continue HMG-CoA reductase inhibitor therapy (e.g., simvastatin, lovastatin, etc.) during the study treatment period.",met,no,met
+47,sigir-201524,NCT00540072,must not have,Anticipation that a second non-protocol systemic antibiotic will be required.,met,no,met
+47,sigir-201524,NCT00540072,must not have,"Induction chemotherapy within 2 weeks prior to enrollment (or exogenous therapies which are anticipated to result in PMN counts of <200 mm3 during Treatment Phase), or patients with severe neutropenia (<200 PMN cells/mm3).",met,no,met
+47,sigir-201524,NCT00540072,must not have,Patients considered unreliable to return for visits or to comply with study procedures.,met,yes,met
+47,sigir-201524,NCT00540072,must not have,Progressive neoplastic disease (Note: patients with malignancies in remission are eligible).,met,no,met
+47,sigir-201524,NCT00540072,must not have,Women who are pregnant or nursing/lactating.,not_applicable,no,not_applicable
+47,sigir-201524,NCT00540072,must not have,"Patients presenting with nosocomial pneumonia (i.e., <14 days after discharge from a skilled nursing facility or hospital with an initial hospitalization of >=3 days duration).",met,no,met
+47,sigir-201524,NCT00540072,must not have,Clinical suspicion of Legionella pneumonia.,met,no,met
+48,sigir-20159,NCT01766830,must have,fever for ≥ 1 week,unknown,yes,unknown
+48,sigir-20159,NCT01766830,must have,≥ 5 years old (18 years onward in Cambodia),met,yes,met
+48,sigir-20159,NCT01766830,must not have,unwilling or unable to give written informed consent,met,yes,met
+48,sigir-20159,NCT01766830,must not have,unable in the study physician's opinion to comply with the study requirements,met,yes,met
+48,sigir-20159,NCT01766830,must not have,existing laboratory confirmed diagnosis,met,no,met
+48,sigir-20159,NCT01766830,must not have,need of immediate intensive care due to shock or respiratory distress,met,yes,met
+49,sigir-20147,NCT01863628,must have,have at least one biological parent diagnosed as bipolar disorder (bipolar I or II),unknown,no,unknown
+49,sigir-20147,NCT01863628,must have,"have at least one of the following syndromes i) two or more DSM-IV defined hypomania/mania symptoms, lasting for at least 4 days; ii) two or more DSM defined major depressive symptoms, lasting for 1 week; iii) at least one of the psychotic symptoms, lasting at least 10 min for each manifestation, and 2-7 manifestations a week for at least 3 months, including: ideas of reference; odd ideas, odd belief, unusual perceptual experiences, bizarre thought or speech, Grandiosity, suspicious ideas, paranoid idea, odd mannerisms, hallucination, disorganized/catatonic behavior; iv)two or more of the DSM-IV defined Attention deficit hyperactivity disorder (ADHD)symptoms; and there must be clear evidence of clinically significant impairment in social, academic, or occupational functioning due to ADHD symptoms",unknown,yes,unknown
+49,sigir-20147,NCT01863628,must not have,DSM-IV defined Axis I disorders,not_met,yes,not_met
+49,sigir-20147,NCT01863628,must not have,Serious general medical illness,met,no,met
+49,sigir-20147,NCT01863628,must not have,mental retardation,met,no,met
+49,sigir-20147,NCT01863628,must not have,was/is treated with antipsychotic drugs,met,yes,not_met
+49,sigir-20147,NCT01863628,must not have,unable to complete neuropsychological tests due to physical conditions,met,no,met
+49,sigir-20147,NCT01863628,must not have,in pregnancy and lactation,unknown,no,met
+49,sigir-20147,NCT01863628,must not have,was taking thyroxine therapy in the last three months or is taking hormone therapy,met,no,met
+50,sigir-201519,NCT00806091,must have,"COPD, smoker",met,yes,met
+50,sigir-201519,NCT00806091,must have,"COPD, non smoker",not_met,yes,not_met
+50,sigir-201519,NCT00806091,must not have,none,met,no,met
+51,sigir-201513,NCT00315042,must have,Age 6 months to less than 13 years of age (<13),met,yes,met
+51,sigir-201513,NCT00315042,must have,Clinical diagnosis of acute tonsillitis/pharyngitis caused by Streptococcus pyogenes based on:,unknown,yes,unknown
+51,sigir-201513,NCT00315042,must have,"A positive result from a rapid detection throat swab test for Group A streptococcal antigen and submission of a throat swab specimen for bacterial culture, identification, and antibiotic-susceptibility testing; and",unknown,no,unknown
+51,sigir-201513,NCT00315042,must have,A sore and scratchy throat and/or pain on swallowing (odynophagia) together with at least 2 of the following clinical signs:,unknown,yes,unknown
+51,sigir-201513,NCT00315042,must have,Tonsil and/or pharyngeal erythema and/or exudate;,unknown,no,unknown
+51,sigir-201513,NCT00315042,must have,Cervical adenopathy;,unknown,no,unknown
+51,sigir-201513,NCT00315042,must have,Uvular edema;,unknown,no,unknown
+51,sigir-201513,NCT00315042,must have,Fever,met,yes,met
+51,sigir-201513,NCT00315042,must not have,"Symptoms that collectively suggest nonstreptococcal T/P (eg, laryngitis, coryza, conjunctivitis, diarrhea, cough)",not_applicable,yes,not_applicable
+51,sigir-201513,NCT00315042,must not have,History of positive throat culture for Streptococcus pyogenes in the absence of clinical signs and symptoms of T/P,met,no,met
+51,sigir-201513,NCT00315042,must not have,"Infection of the deep tissues of the upper respiratory tract (eg, epiglottitis, retropharyngeal or buccal cellulitis, or abscess of the retropharynx, tonsil, or peritonsillar area) or of the suprapharyngeal respiratory tract and its connecting structures (eg, sinusitis, otitis media, or orbital/periorbital cellulitis)",met,no,met
+51,sigir-201513,NCT00315042,must not have,History of rheumatic heart disease,met,no,met
+51,sigir-201513,NCT00315042,must not have,"Females of childbearing potential (ie, have reached menarche)",not_applicable,yes,not_applicable
+51,sigir-201513,NCT00315042,must not have,Known congenital prolonged QT syndrome,met,no,met
+51,sigir-201513,NCT00315042,must not have,"Known or suspected uncorrected hypokalemia (≤3 mmol/L [mEq/L]), or hypomagnesemia or bradycardia (<50 bpm)",met,no,met
+51,sigir-201513,NCT00315042,must not have,Myasthenia gravis,met,no,met
+51,sigir-201513,NCT00315042,must not have,"Known impaired renal function, as shown by creatinine clearance ≤25 mL/min",met,no,met
+51,sigir-201513,NCT00315042,must not have,"Is being treated with drugs not permitted by the study protocol ie, cisapride, pimozide, astemizole, terfenadine, ergotamine, dihydroergotamine, Class IA (eg, quinidine and procainamide) or Class III (eg, dofetilide) antiarrhythmic agents, simvastatin, lovastatin and atorvastatin",met,no,met
+51,sigir-201513,NCT00315042,must not have,Is currently being treated with systemic antibacterials or has been treated with systemic antibacterials within 14 days prior to enrollment,met,no,met
+51,sigir-201513,NCT00315042,must not have,Has been treated with any investigational medication within the last 30 days,met,no,met
+51,sigir-201513,NCT00315042,must not have,"Has been treated with rifampicin, phenytoin, carbamazepine, or St. John's wort within the last 2 weeks",met,no,met
+51,sigir-201513,NCT00315042,must not have,"History of hypersensitivity or intolerance to macrolides, penicillins, or cephalosporins",met,no,met
+51,sigir-201513,NCT00315042,must not have,Previous enrollment in this study or previous treatment with telithromycin,met,no,met
+51,sigir-201513,NCT00315042,must not have,"Children of the investigator or subinvestigator, research assistant, pharmacist, study coordinator, other staff, or relative thereof directly involved in the conduct of the protocol",unknown,no,unknown
+52,sigir-20151,NCT00843063,must have,upper GIB or dyspepsia due to peptic ulcers / erosions while receiving low-dose aspirin with a daily dose ranging from 80 mg to 320 mg,unknown,no,unknown
+52,sigir-20151,NCT00843063,must have,"endoscopy revealed a gastric or duodenal ulcers of 3 mm or more in diameter with unequivocal depth, or more than 5 erosions in the stomach or duodenum",unknown,yes,unknown
+52,sigir-20151,NCT00843063,must have,"they required continuous low-dose aspirin for the secondary prevention of coronary heart disease, peripheral vascular disease and ischemic stroke or transient ischemic attacks",unknown,no,unknown
+52,sigir-20151,NCT00843063,must have,18 years old or older.,met,yes,met
+52,sigir-20151,NCT00843063,must not have,concurrent erosive or ulcerative esophagitis,met,no,met
+52,sigir-20151,NCT00843063,must not have,pyloric stenosis,met,no,met
+52,sigir-20151,NCT00843063,must not have,previous gastric or duodenal surgery other than oversewing of a perforation,met,no,met
+52,sigir-20151,NCT00843063,must not have,thrombocytopenia,met,no,met
+52,sigir-20151,NCT00843063,must not have,renal failure with estimated creatinine clearance less than 10 ml / min,met,no,met
+52,sigir-20151,NCT00843063,must not have,active cancer,met,no,met
+52,sigir-20151,NCT00843063,must not have,"known allergic to aspirin, famotidine or pantoprazole",met,no,met
+52,sigir-20151,NCT00843063,must not have,"pregnancy, lactation, child-bearing potential in the absence of contraception",not_applicable,no,not_applicable
+52,sigir-20151,NCT00843063,must not have,psychosomatic disorder,met,no,met
+52,sigir-20151,NCT00843063,must not have,"planned co-prescription of nonsteriodal anti-inflammatory drugs corticosteriod, or anticoagulant",met,no,met
+52,sigir-20151,NCT00843063,must not have,disorders that might modify the absorption of study drugs,met,no,met
+53,sigir-201515,NCT01550588,must have,"Subjects who have had a cryptogenic stroke within the previous 3 months, radiologically verified",met,yes,met
+53,sigir-201515,NCT01550588,must have,"Subjects who have been diagnosed with a high-risk* Patent Foramen Ovale (PFO), echocardiographically verified (*PFO size ≥ 2 mm or atrial septal aneurysm or hypermobility by TEE)",unknown,no,unknown
+53,sigir-201515,NCT01550588,must have,Subjects willing to participate in follow-up visits,met,yes,met
+53,sigir-201515,NCT01550588,must have,Absence of other potential causes of stroke,unknown,yes,unknown
+53,sigir-201515,NCT01550588,must not have,Any identifiable cause of thromboembolic cause other than PFO,met,yes,met
+53,sigir-201515,NCT01550588,must not have,"Subjects with intracardiac thrombus or tumor, dilated cardiomyopathy, prosthetic heart valve or mitral stenosis, endocarditis",met,no,met
+53,sigir-201515,NCT01550588,must not have,"Subjects with significant atherosclerosis or dissection of the aorta, collagen vascular disease, arteritis, vasculitis and coagulopathy",met,no,met
+53,sigir-201515,NCT01550588,must not have,Subjects who have an acute or recent (within 6 months) myocardial infarction or unstable angina,met,no,met
+53,sigir-201515,NCT01550588,must not have,Subjects who have a non-vascular origin of the neurological symptoms after brain imaging (CT scan or MRI),not_applicable,yes,not_applicable
+53,sigir-201515,NCT01550588,must not have,"History of intracranial bleeding, confirmed arterio-venous malformation,aneurysm or uncontrolled coagulopathy",met,no,met
+53,sigir-201515,NCT01550588,must not have,"Pre-existing neurological disorders or intracranial disease, e.g. multiple sclerosis",met,no,met
+53,sigir-201515,NCT01550588,must not have,Subjects with left ventricular aneurysm or akinesis,met,no,met
+53,sigir-201515,NCT01550588,must not have,Subjects with atrial fibrillation/atrial flutter (chronic or intermittent),met,yes,met
+53,sigir-201515,NCT01550588,must not have,"Subjects with another source of right to left shunt identified at baseline, including an atrial septal defect and/or fenestrated septum",met,no,met
+53,sigir-201515,NCT01550588,must not have,Subjects who could not undergo the TEE examination,met,yes,met
+53,sigir-201515,NCT01550588,must not have,Subjects with contraindication to aspirin or Clopidogrel therapy,met,no,met
+53,sigir-201515,NCT01550588,must not have,Pregnant or desire to become pregnant within the next year,met,yes,met
+53,sigir-201515,NCT01550588,must not have,Subjects who have a underlying malignancy,met,no,met
+54,sigir-20141,NCT00149227,must have,Clinical diagnosis of hypertension,met,yes,met
+54,sigir-20141,NCT00149227,must have,"Clinical diagnosis of one or more risk factors, such as diabetes, smoking habit, lipid metabolism abnormality, history of ischemic heart disease (IHD) or cerebrovascular disease, obesity (BMI>25), chronic heart failure (NYHA II-III), and electrocardiogram (ECG) abnormality (LVH)",met,yes,met
+54,sigir-20141,NCT00149227,must not have,Patients who have already been administered ARB,met,yes,met
+54,sigir-20141,NCT00149227,must not have,"Patients with IHD within 6 months after percutaneous coronary intervention(PCI), and who are stable but are going to implement PCI or coronary artery bypass grafting(CABG)",not_applicable,no,not_applicable
+54,sigir-20141,NCT00149227,must not have,Severe/malignant/secondary hypertensive patients,met,yes,unknown
+54,sigir-20141,NCT00149227,must not have,Pregnant women and women of childbearing potential,unknown,yes,met
+54,sigir-20141,NCT00149227,must not have,"History of heart failure, unstable angina, myocardial infarction, PTCA, or CABG within the preceding 6 months",met,no,met
+54,sigir-20141,NCT00149227,must not have,"Arrhythmia needed to be treated or accompanied with symptoms, second or third degree AV block",met,no,met
+54,sigir-20141,NCT00149227,must not have,Severe renal impairment (Serum creatinine >3.0 mg/dl),met,no,unknown
+54,sigir-20141,NCT00149227,must not have,"Severe hepatic impairment (Hepatic failure, Cirrhosis, etc.)",met,no,met
+55,sigir-201419,NCT00256529,must have,Patients aged 18-90 presenting with dysphagia or food impaction,met,yes,met
+55,sigir-201419,NCT00256529,must have,Ability to undergo esophagogastroduodenoscopy and biopsies,met,yes,met
+55,sigir-201419,NCT00256529,must have,"No significant cardiopulmonary disease, or other contraindication to EGD",met,no,met
+55,sigir-201419,NCT00256529,must not have,"Contradiction to EGD and/or biopsies such as Boerhaave's syndrome, or history or bleeding disorder or elevated INR",met,no,met
+55,sigir-201419,NCT00256529,must not have,Inability to provide informed consent,met,yes,met
+55,sigir-201419,NCT00256529,must not have,Esophageal varices,met,no,met
+56,sigir-20154,NCT01243255,must have,Patients on lipid lowering drug treatment,unknown,yes,unknown
+56,sigir-20154,NCT01243255,must have,Lipid lowering drug treatment lasting at least 3 months,unknown,yes,not_applicable
+56,sigir-20154,NCT01243255,must have,No lipid lowering drug/dose change for a minimum 6 weeks prior to enrolment to the study,unknown,yes,not_applicable
+56,sigir-20154,NCT01243255,must not have,Lack of patient's signed informed consent form,met,yes,met
+56,sigir-20154,NCT01243255,must not have,Lack of the blood sample taken for lipid profile and glucose within 10 days before or after assessment of the patient,unknown,no,unknown
+57,sigir-201427,NCT01713881,must have,"Any adenoma found on screening/surveillance colonoscopy (ICD9-211.3, Procedure code 45385 or 45380)",met,yes,met
+57,sigir-201427,NCT01713881,must have,Greater than 18 years old,met,yes,met
+57,sigir-201427,NCT01713881,must not have,Less than 18 years old,met,no,not_applicable
+57,sigir-201427,NCT01713881,must not have,Diagnosis of IBD,met,no,met
+58,sigir-201417,NCT01745731,must have,Patients of both sexes aged ≥ 18 years.,met,yes,met
+58,sigir-201417,NCT01745731,must have,"Standard analytical parameters, defined by: Leukocytes ≥ 3000 Neutrophils ≥ 1500 Platelets ≥ 100,000 Aspartate aminotransferase (AST) / Alanine aminotransferase (ALT) ≤ 1.5 standard range institution creatinine ≤ 1.5 mg / dl",unknown,no,unknown
+58,sigir-201417,NCT01745731,must have,Patients with liver space occupying lesion (LOE) that require extended hepatic resection.,unknown,yes,unknown
+58,sigir-201417,NCT01745731,must have,"Patient selection should be cautious, covering basically 5 types of liver damage which must be submitted prior to liver volumetry: Metastatic Disease subsidiary right hepatectomy extended to segment IV Metastatic Disease subsidiary right hepatectomy with suspected diseased liver (neoadjuvant chemotherapy) (in cases of doubt may be used liver function test indocyanine green) Bilobar liver metastases with multiple nodules in the right lobe and more than 3 nodules greater than 30 mm in the left hepatic lobe (LHI) will perform lumpectomies the LHI + right portal branch ligation (or postoperative percutaneous embolization) in order to make right hepatectomy 4-6 weeks (two stage surgery) Subsidiary Hepatocarcinoma extended right hepatectomy Liver Injury benign / malignant (Hemangiomas, hydatid cysts or liver tumors / primary bile hepatoblastoma), which by extension threatens the viability of the remaining liver tissue.",unknown,yes,unknown
+58,sigir-201417,NCT01745731,must have,Patients give their written informed consent for participation in the study and provide sufficient guarantees adherence to protocol according to the opinion of the investigator in charge of the patient care.,met,yes,met
+58,sigir-201417,NCT01745731,must not have,Different tumor records current disease or any disease hematologic.,met,no,met
+58,sigir-201417,NCT01745731,must not have,Patients with uncontrolled hypertension.,met,no,met
+58,sigir-201417,NCT01745731,must not have,Severe heart failure (NYHA IV).,met,no,met
+58,sigir-201417,NCT01745731,must not have,Patients with malignant ventricular arrhythmias or unstable angina.,met,no,met
+58,sigir-201417,NCT01745731,must not have,Diagnosis of deep vein thrombosis in the previous 3 months.,met,no,met
+58,sigir-201417,NCT01745731,must not have,"Adjunctive therapy including hyperbaric oxygen, vasoactive substances, agents or angiogenesis inhibitors against Cox-II.",met,no,met
+58,sigir-201417,NCT01745731,must not have,BMI> 40 kg/m2.,unknown,no,unknown
+58,sigir-201417,NCT01745731,must not have,Patients with alcoholic with active alcoholism.,met,no,met
+58,sigir-201417,NCT01745731,must not have,Proliferative retinopathy.,met,no,met
+58,sigir-201417,NCT01745731,must not have,Concomitant disease that reduces life expectancy to less than a year.,met,no,met
+58,sigir-201417,NCT01745731,must not have,Difficulty in monitoring.,met,yes,met
+58,sigir-201417,NCT01745731,must not have,Heart failure or ejection fraction (EF) <30%.,met,no,met
+58,sigir-201417,NCT01745731,must not have,Stroke or myocardial infarction within the last 3 months.,met,no,met
+58,sigir-201417,NCT01745731,must not have,Pregnant women or women of childbearing age who do not have adequate contraception.,met,yes,not_applicable
+59,sigir-20157,NCT02633449,must have,unipolar major depressive disorder,met,yes,unknown
+59,sigir-20157,NCT02633449,must not have,neurological diseases or relevant psychiatric diseases other than major depressive disorder,met,no,met
+59,sigir-20157,NCT02633449,must not have,current medication other than SSRI or Mirtazapine,met,no,met
+59,sigir-20157,NCT02633449,must not have,manic episodes (lifetime),met,no,met
+59,sigir-20157,NCT02633449,must not have,psychotic symptoms (lifetime),met,no,met
+59,sigir-20157,NCT02633449,must not have,treatment with psychotherapy within the past 2 years,met,no,met
+59,sigir-20157,NCT02633449,must not have,treatment with electroconvulsive therapy (lifetime),met,no,met
+60,sigir-201425,NCT00282269,must have,"have a severe traumatic brain injury as defined by either a GCS ≤ 8 and an abnormal CT scan (intracranial hemorrhage, cerebral edema or diffuse axonal injury) or a motor score ≤ 3 and normal CT scan",not_met,yes,not_met
+60,sigir-201425,NCT00282269,must have,are aged between 1 and 16 years,met,yes,met
+60,sigir-201425,NCT00282269,must have,are mechanically ventilated,not_met,no,not_met
+60,sigir-201425,NCT00282269,must not have,are not randomized by 6 hours after injury,unknown,no,unknown
+60,sigir-201425,NCT00282269,must not have,have penetrating brain injuries,met,no,met
+60,sigir-201425,NCT00282269,must not have,have fixed dilated pupils and GCS = 3,met,yes,met
+60,sigir-201425,NCT00282269,must not have,have proven cervical spinal cord injury,met,yes,met
+60,sigir-201425,NCT00282269,must not have,have more than mild neurodevelopmental disability prior to injury,met,no,unknown
+60,sigir-201425,NCT00282269,must not have,have an acute isolated epidural hematoma and are expected to recover rapidly after surgical removal,unknown,yes,met
+60,sigir-201425,NCT00282269,must not have,have had a post-traumatic seizure with a normal CT scan,met,no,met
+60,sigir-201425,NCT00282269,must not have,"have refractory shock, defined as systolic blood pressure more than 2 standard deviations (SD) below the mean for age despite 80ml/kg intravenous fluid resuscitation",met,yes,met
+61,sigir-20155,NCT02407106,must have,Rheumatic heart disease with recommended strep prophylaxis,unknown,no,unknown
+61,sigir-20155,NCT02407106,must not have,less than one year from first diagnosis,unknown,no,unknown
+61,sigir-20155,NCT02407106,must not have,refusal to take the tablets,met,yes,met
+62,sigir-201421,NCT01520155,must have,Patients with systemic Lupus erythematosus,met,yes,met
+62,sigir-201421,NCT01520155,must not have,Patients without systemic Lupus erythematosus,met,yes,not_applicable
+63,sigir-20153,NCT01139632,must have,Patients at intermediate risk for significant CAD was admitted to the hospital with the diagnosis of chest pain or undergoing elective CT coronarography due to suspection of coronary artery disease.,unknown,yes,unknown
+63,sigir-20153,NCT01139632,must have,Male and female 18years or older.,met,yes,met
+63,sigir-20153,NCT01139632,must have,Able to provide written informed consent.,met,yes,met
+63,sigir-20153,NCT01139632,must have,Intermediate Risk patients for having significant CAD is deﬁned as: chest pain or dyspnea in the presence of negative stress tests; the absence of chest pain but positive stress tests; the absence of chest pain and of positive stress tests but intermittent arrhythmias,unknown,yes,unknown
+63,sigir-20153,NCT01139632,must not have,Acute coronary syndrome presentation: ST segment deviation on ECG and/or Cardiac troponin elevation.,unknown,no,unknown
+63,sigir-20153,NCT01139632,must not have,Chest pain in combination with positive tests for myocardial ischemia,unknown,yes,unknown
+63,sigir-20153,NCT01139632,must not have,Hemodynamic instability on presentation.,unknown,no,unknown
+63,sigir-20153,NCT01139632,must not have,Inability to write inform consent.,met,yes,not_applicable
+63,sigir-20153,NCT01139632,must not have,Age <18 years.,met,yes,not_applicable
+63,sigir-20153,NCT01139632,must not have,Participation in an investigational study within the previous 30days.,unknown,no,unknown
+64,sigir-20143,NCT02490059,must have,Pulmonary nodule on a recent CT,not_met,yes,unknown
+64,sigir-20143,NCT02490059,must have,non-visible on standard-size bronchoscopy,unknown,no,unknown
+64,sigir-20143,NCT02490059,must not have,missing informed consent,met,yes,met
+65,sigir-201517,NCT01231945,must have,have not been previously diagnosed with cervical cancer,met,no,met
+65,sigir-201517,NCT01231945,must have,have a cervix,met,no,met
+65,sigir-201517,NCT01231945,must have,are not pregnant,met,no,met
+65,sigir-201517,NCT01231945,must have,are physically able to undergo routine cervical cancer screening,met,yes,met
+65,sigir-201517,NCT01231945,must have,are able to provide informed consent,met,yes,met
+65,sigir-201517,NCT01231945,must not have,are not married AND report never having had sexual intercourse,unknown,no,not_applicable
+65,sigir-201517,NCT01231945,must not have,have had a total hysterectomy,met,no,met
+65,sigir-201517,NCT01231945,must not have,have a history of cervical cancer,met,no,met
+65,sigir-201517,NCT01231945,must not have,are physically or mentally unable to undergo routine cervical cancer screening or unable to provide informed consent,met,yes,met
+65,sigir-201517,NCT01231945,must not have,are pregnant or have been pregnant in the last month,met,no,met
+65,sigir-201517,NCT01231945,must not have,"-Women who are currently menstruating at the time of enrollment will be deferred from participating, and will become eligible to participate 7-14 days after menstruation has ended. The menstruating women will be advised to return for the screening 7 to 14 days after their menstrual period has concluded.",unknown,no,unknown
+66,sigir-201416,NCT02374814,must have,Male and non-pregnant females aged ≥ 18 to ≤ 60 years on the day of inclusion,met,yes,met
+66,sigir-201416,NCT02374814,must have,Able to comprehend and give informed consent,met,yes,met
+66,sigir-201416,NCT02374814,must have,Able to attend all scheduled visits and to comply with all trial procedures,met,yes,met
+66,sigir-201416,NCT02374814,must have,"Subject in good health, based on medical history and physical examination",not_met,yes,not_met
+66,sigir-201416,NCT02374814,must not have,"Subject is pregnant, or lactifying, or of childbearing potential (to be considered of non-childbearing potential, a female must be post- menopausal for at least 1 year, surgically sterile, or using an effective method of contraception or abstinence from at least 4 weeks prior to the first vaccination and until at least 4 weeks after the last vaccination).",unknown,no,unknown
+66,sigir-201416,NCT02374814,must not have,"Participation in the 4 weeks preceding the first trial vaccination, or planned participation during the present trial period, in another clinical trial investigating a vaccine, drug, medical device, or medical procedure.",met,no,met
+66,sigir-201416,NCT02374814,must not have,Previous history of receiving the rabies vaccine.,met,no,met
+66,sigir-201416,NCT02374814,must not have,Previous history of receiving rabies immune globulin.,met,no,met
+66,sigir-201416,NCT02374814,must not have,"Any major psychiatric disorder, such as severe depression, severe anxiety disorder, psychosis, schizophrenia, other major psychiatric disorders, or seizures. History of mild depression or anxiety disorder that is well controlled is not an",unknown,yes,unknown
+67,sigir-201512,NCT02418169,must have,"Severe traumatic brain injury, GCS 8 or less and/or Craniofacial fracture",met,yes,met
+67,sigir-201512,NCT02418169,must not have,Died before admitted to hospital,met,no,met
+68,sigir-201522,NCT01207128,must have,The patient or legally authorized representative has signed an informed consent/assent.,met,yes,met
+68,sigir-201522,NCT01207128,must have,"The patient has a diagnosis of proven or probable invasive aspergillosis and with positive Aspergillus GM index (≥0.5 ng/ml) provide the patient is not receiving antibiotics, such as piperacillin-tazobactam, that are known to cause false positive GMI",unknown,yes,unknown
+68,sigir-201522,NCT01207128,must have,The patient is 18 years of age or older.,met,yes,met
+68,sigir-201522,NCT01207128,must not have,The patient is being treated with an unlicensed investigational drug for aspergillosis.,met,no,not_applicable
+68,sigir-201522,NCT01207128,must not have,"The patient has been administered an antifungal agent (voriconazole, itraconazole, posaconazole, caspofungin, micafungin, anidulafungin, amphotericin B, or lipid formulation of amphotericin B) for > 7 days immediately prior to randomization for treatment of the Probable, or Proven invasive aspergillosis for which the patient is being enrolled.",met,no,not_applicable
+68,sigir-201522,NCT01207128,must not have,Patient has invasive aspergillosis but with negative Aspergillus GM index.,unknown,no,unknown
+68,sigir-201522,NCT01207128,must not have,"The patient is pregnant or lactating. If the patient is female and of childbearing potential, the patient must have a negative pregnancy test and avoid becoming pregnant while receiving study drug. A pregnancy test should be performed within 14 days prior to the first dose of study drug.",not_applicable,no,not_applicable
+68,sigir-201522,NCT01207128,must not have,"The patient has alkaline phosphatase, ALT, AST or total bilirubin greater than five times the upper limit of normal.",unknown,no,unknown
+68,sigir-201522,NCT01207128,must not have,The patient has hepatic cirrhosis.,not_applicable,no,not_applicable
+68,sigir-201522,NCT01207128,must not have,Patients with creatinine > 3 will be enrolled only if able to receive oral voriconazole (specify oral loading dose is 6 mg/kg PO Q 12 hours for 24 hours) then oral maintenance 200 mg PO q 12 hours).,unknown,no,unknown
+68,sigir-201522,NCT01207128,must not have,"The patient is on artificial ventilation, and unlikely to be extubated within 24 hours of study entry.",met,no,not_applicable
+68,sigir-201522,NCT01207128,must not have,"The patient has a history of allergy, hypersensitivity, or any serious reaction to the azole or echinocandin class of antifungal agents.",met,no,not_applicable
+68,sigir-201522,NCT01207128,must not have,The patient has previously enrolled into this study.,not_applicable,no,not_applicable
+68,sigir-201522,NCT01207128,must not have,"The patient has a concomitant medical condition, which in the opinion of the Investigator may create an unacceptable additional risk.",met,no,not_applicable
+68,sigir-201522,NCT01207128,must not have,The patient has an active microbiologically-documented deep infection due to a non-Aspergillus mold.,met,yes,met
+68,sigir-201522,NCT01207128,must not have,The patient has a life expectancy of less than seven days.,met,no,unknown
+69,sigir-201523,NCT00084240,must have,"Females and males >=18 years of age with uncomplicated, symptomatic malaria as indicated by the presence of both of the following: a.) Blood smears positive for Plasmodium falciparum asexual parasitemia between 1000 -100,000 parasites/mL b.) Fever or history of fever (>= 38.5 C/101.2 F rectal or tympanic; >= 37.5 C/99.5 F axillary or >= 38 C/100.4 F oral) within the prior 24 hours",unknown,yes,unknown
+69,sigir-201523,NCT00084240,must have,Serum glucose >= 60 mg/dL (by fingerstick or peripheral blood collection),unknown,no,unknown
+69,sigir-201523,NCT00084240,must have,Positive rapid diagnostic test (Binax NOW ICT) for P. falciparum,unknown,no,unknown
+69,sigir-201523,NCT00084240,must have,Women of childbearing potential must have a negative urine gonadotropin prior to entry into the study and must agree to use adequate contraception during the entire study,not_applicable,no,not_applicable
+69,sigir-201523,NCT00084240,must not have,"Severe or complicated malaria including subjects with any of the following: a.) Impaired consciousness, seizures or abnormal neurologic exam b.) Jaundice c.) Respiratory distress d.) Persistent vomiting e.) Hematuria, as reported by the patient f.) Parasite density > 100,000 parasites/mL g.) Presence of non-falciparum species on microscopy",unknown,no,not_applicable
+69,sigir-201523,NCT00084240,must not have,Pregnant or breast-feeding women,not_applicable,no,not_applicable
+69,sigir-201523,NCT00084240,must not have,"History of allergy to or hypersensitivity to azithromycin or any macrolide, sulfonamides, pyrimethamine, or chloroquine",met,no,met
+69,sigir-201523,NCT00084240,must not have,"Known history of blood dyscrasias (e.g., megaloblastic anemia, agranulocytosis, aplastic anemia, thrombocytopenia, leukopenia, neutropenia, hemolytic anemia)",met,yes,not_met
+69,sigir-201523,NCT00084240,must not have,History of epilepsy or psoriasis,met,no,met
+69,sigir-201523,NCT00084240,must not have,"History of treatment with any antimalarial drug (chloroquine, quinine, mefloquine, Malarone, SP, artemisinin compounds) or antibacterial with known antimalarial activity (macrolides, doxycycline, clindamycin) within 2 weeks prior to enrollment into the study",met,no,met
+69,sigir-201523,NCT00084240,must not have,"Known or suspected cardiovascular, hepatic or renal abnormality that in the opinion of the Investigator would place the subject at increased risk to participate in the study. The following findings are specific exclusions: a.) serum creatinine > 2.0 x ULN b.) ALT and/or AST > 3 x ULN",met,no,met
+69,sigir-201523,NCT00084240,must not have,Inability to swallow oral medication in tablet form,met,no,met
+69,sigir-201523,NCT00084240,must not have,Treatment with other investigational drugs within 30 Days prior to enrollment into the study,met,no,met
+69,sigir-201523,NCT00084240,must not have,Alcohol and/or any other drug abuse,met,no,met
+69,sigir-201523,NCT00084240,must not have,"Requirement to use medication during the study that might interfere with the evaluation of the study drug (nelfinavir, digoxin, ergot alkaloids, terfenadine, cyclosporine, hexobarbital and phenytoin)",met,no,met
+69,sigir-201523,NCT00084240,must not have,Specific systemic diseases or other medical conditions that would interfere with the evaluation of the therapeutic response or safety of the study drug,met,no,met
+69,sigir-201523,NCT00084240,must not have,Inability to comprehend and/or unwillingness follow the study protocol,met,yes,met
+69,sigir-201523,NCT00084240,must not have,Intentions to leave the vicinity of the trial site in the next 42 days,met,yes,met
+69,sigir-201523,NCT00084240,must not have,Prior participation in this study,met,no,met
+70,sigir-20157,NCT01632319,must have,Currently enrolled in college as an undergraduate student.,met,yes,met
+70,sigir-20157,NCT01632319,must have,Ages 18-24 years (inclusive).,met,yes,met
+70,sigir-20157,NCT01632319,must have,"Presence of two binge drinking episodes in the past month (defined as consumption of 5 or more drinks in 2 hours for males and 4 for females; NIAAA, 2004).",unknown,no,unknown
+70,sigir-20157,NCT01632319,must have,BDI-II 12 (12 is often used to indicate the presence of at least mild depressive symptoms) and <30 (indicating severe depression).,unknown,yes,unknown
+70,sigir-20157,NCT01632319,must not have,Meeting criteria for substance dependence or abuse (any substance) in the past six months (students with alcohol abuse will not be excluded),met,no,met
+70,sigir-20157,NCT01632319,must not have,"Diagnosis of bulimia, psychosis, or bipolar disorder",met,no,met
+70,sigir-20157,NCT01632319,must not have,Having received any psychosocial treatment for depression or substance abuse in the past month,met,no,met
+70,sigir-20157,NCT01632319,must not have,Having received CBT for depression and/or alcohol use in the previous 6 months,met,no,met
+70,sigir-20157,NCT01632319,must not have,"If receiving pharmacological treatment for depression or substance abuse, has not been on a stable dose for at least 4 weeks",met,no,met
+70,sigir-20157,NCT01632319,must not have,Discontinued an antidepressant medication less than 1 month ago,met,no,met
+70,sigir-20157,NCT01632319,must not have,Meeting criteria for severe depression or posing a serious suicide or homicide risk,met,no,met
+71,sigir-201429,NCT01978834,must have,Female sex,met,yes,met
+71,sigir-201429,NCT01978834,must have,Age 50 to 89 years,met,yes,met
+71,sigir-201429,NCT01978834,must not have,Those who have opted out of being contacted for research on their general Park Nicollet clinic consent will not be recruited by mail,not_applicable,no,not_applicable
+71,sigir-201429,NCT01978834,must not have,"Inability to sign consent form due to cognitive impairment. Those with dementia (ICD-9 diagnosis codes 331.0, 294.1, 294.10, 294.11, or 294.8) will excluded from mailed recruitment",met,yes,met
+71,sigir-201429,NCT01978834,must not have,"Measurement of hip BMD is not feasible (for example, those who have had bilateral hip replacement surgeries or who cannot have central DXA because of their body weight)",met,yes,met
+71,sigir-201429,NCT01978834,must not have,"Open leg or arm wounds at sites where ultrasound measurements are supposed to be taken, precluding such measurements",met,yes,met
+72,sigir-201414,NCT01624545,must have,"Newly diagnosed chronic subdural hematoma by CT scan or MRI, operated within the last 48 hours",unknown,no,unknown
+72,sigir-201414,NCT01624545,must have,Age 18 years or older,met,yes,met
+72,sigir-201414,NCT01624545,must have,Written informed consent from the patient to participate in the study,met,yes,met
+72,sigir-201414,NCT01624545,must not have,Moribund state of health prohibiting surgery,unknown,yes,unknown
+72,sigir-201414,NCT01624545,must not have,Foreseeable difficulties in follow-up due to geographic reasons (e.g. patients living abroad),met,no,met
+72,sigir-201414,NCT01624545,must not have,Recurrent hematoma if the first surgery was performed before study start,not_applicable,yes,met
+72,sigir-201414,NCT01624545,must not have,CSH due to spontaneous spinal CSF fistula or meningeosis carcinomatosa,met,no,unknown
+72,sigir-201414,NCT01624545,must not have,Pregnancy,not_applicable,yes,not_applicable
+72,sigir-201414,NCT01624545,must not have,Patient with Metastatic Disease and a high possibility to pass away in the next 6 month,met,no,met
+73,sigir-20152,NCT00034437,must have,Age 18-65,met,yes,met
+73,sigir-20152,NCT00034437,must have,CMV seropositive,met,yes,met
+73,sigir-20152,NCT00034437,must have,Informed consent given,met,yes,met
+73,sigir-20152,NCT00034437,must not have,CMV seronegative,met,yes,met
+73,sigir-20152,NCT00034437,must not have,"Abnormal blood counts (hemoglobin less than 12 g/dl, platelets less than 150,000/ul, absolute neutrophil count less than 1,500/ul, absolute lymphocyte count less than 1,000/ul)",unknown,no,unknown
+73,sigir-20152,NCT00034437,must not have,"Known history of heart, lung, kidney, liver, or bleeding disorder",unknown,no,unknown
+73,sigir-20152,NCT00034437,must not have,Diagnosis of HIV infection,unknown,no,unknown
+73,sigir-20152,NCT00034437,must not have,Diagnosis or suspicion of immunodeficiency state,not_met,yes,not_met
+73,sigir-20152,NCT00034437,must not have,History of intravenous drug use,unknown,no,unknown
+73,sigir-20152,NCT00034437,must not have,Currently pregnant,not_applicable,yes,not_applicable
+74,sigir-201423,NCT00170222,must have,Acute exacerbation of COPD type I or II according to GOLD,met,yes,unknown
+74,sigir-201423,NCT00170222,must have,Ability to perform lung function tests,unknown,yes,unknown
+74,sigir-201423,NCT00170222,must have,Ability to take oral medication,unknown,yes,unknown
+74,sigir-201423,NCT00170222,must not have,"Pregnant or lactating women, or women of childbearing age not using an acceptable method of contraception.",not_applicable,no,not_applicable
+74,sigir-201423,NCT00170222,must not have,Pretreatment ( > 24 hours) with an antibiotic for the present exacerbation.,met,no,met
+74,sigir-201423,NCT00170222,must not have,Pretreatment with corticosteroids (>30 mg for more than 4 days) for the present exacerbation.,met,no,met
+74,sigir-201423,NCT00170222,must not have,Progression or new radiographic abnormalities on the chest X-ray.,met,yes,met
+74,sigir-201423,NCT00170222,must not have,Severe exacerbation that required mechanical ventilation.,met,no,met
+74,sigir-201423,NCT00170222,must not have,History of bronchiectasis,met,yes,met
+74,sigir-201423,NCT00170222,must not have,Recent or unresolved lung malignancy.,met,yes,met
+74,sigir-201423,NCT00170222,must not have,Other disease likely to require antibiotic therapy.,met,yes,met
+74,sigir-201423,NCT00170222,must not have,Significant gastrointestinal or other conditions that may affect study drug absorption.,met,yes,met
+74,sigir-201423,NCT00170222,must not have,Class III or IV congestive heart failure or stroke.,met,yes,met
+74,sigir-201423,NCT00170222,must not have,"Immunodeficiency disorders such as AIDS, humoral immune defect, ciliary dysfunction etc. and the use of immunosuppressive drugs (>30 mg prednisolone maintenance dose or equivalent for more than 4 weeks).",met,yes,met
+74,sigir-201423,NCT00170222,must not have,Cystic fibrosis,met,yes,met
+74,sigir-201423,NCT00170222,must not have,Tuberculosis.,met,yes,met
+74,sigir-201423,NCT00170222,must not have,Impaired renal function (creatinine clearance < 20 ml/min).,met,no,met
+75,sigir-201422,NCT00236912,must have,Two or more symptoms of acute appendicitis for at least 24 hours or radiologic evidence of complicated appendicitis,met,yes,met
+75,sigir-201422,NCT00236912,must have,Able to take medicine orally after recovering from surgery,unknown,no,unknown
+75,sigir-201422,NCT00236912,must have,"If female, using birth control",not_applicable,yes,not_applicable
+75,sigir-201422,NCT00236912,must not have,History of allergy to any study medication,met,no,met
+75,sigir-201422,NCT00236912,must not have,Life expectancy < 72 hours,met,no,met
+75,sigir-201422,NCT00236912,must not have,APACHE II (health) score > 25,met,no,met
+75,sigir-201422,NCT00236912,must not have,Neutropenic (low white blood cell count),met,no,met
+75,sigir-201422,NCT00236912,must not have,HIV positive with current or past CD4 count < 200/mm^3,met,no,met
+75,sigir-201422,NCT00236912,must not have,Low platelet count (bleeds easily),met,no,met
+75,sigir-201422,NCT00236912,must not have,Malnourished with low albumin,met,no,met
+75,sigir-201422,NCT00236912,must not have,Condition requiring use of major tranquilizers,met,no,met
+76,sigir-201410,NCT02264964,must have,Chronic renal failure requiring hemodialysis.,unknown,no,unknown
+76,sigir-201410,NCT02264964,must have,No medical history of central vena catheterization.,met,yes,met
+76,sigir-201410,NCT02264964,must have,Maintenance hemodialysis after central vena catheterization.,not_met,no,unknown
+76,sigir-201410,NCT02264964,must have,Signed informed consent.,met,yes,met
+76,sigir-201410,NCT02264964,must not have,Had been performed central venous puncture or catheterization before.,met,yes,not_met
+76,sigir-201410,NCT02264964,must not have,Can not use heparin.,met,no,met
+76,sigir-201410,NCT02264964,must not have,Refused to sign the informed consent.,met,yes,met
+76,sigir-201410,NCT02264964,must not have,Advanced cancer patients.,met,no,met
+76,sigir-201410,NCT02264964,must not have,With or will take arteriovenous fistula surgery in right arm.,met,no,met
+76,sigir-201410,NCT02264964,must not have,Other inappropriate situation,met,no,unknown
+77,sigir-201510,NCT01377519,must have,Age>18 years,met,yes,met
+77,sigir-201510,NCT01377519,must have,Premenopausal,met,yes,met
+77,sigir-201510,NCT01377519,must have,Symptomatic fibroids,unknown,yes,unknown
+77,sigir-201510,NCT01377519,must have,Fibroids accessible for focused ultrasound treatment,unknown,no,unknown
+77,sigir-201510,NCT01377519,must not have,Desires future fertility,unknown,yes,unknown
+77,sigir-201510,NCT01377519,must not have,Current pregnancy,met,yes,met
+77,sigir-201510,NCT01377519,must not have,Hematocrit <30%,unknown,no,unknown
+77,sigir-201510,NCT01377519,must not have,Emergency room visit in last 3 months for fibroid symptoms,met,no,met
+77,sigir-201510,NCT01377519,must not have,History of venous thromboembolism,met,no,met
+77,sigir-201510,NCT01377519,must not have,"Fibroids that are: >10cm, non-enhancing with contrast",unknown,no,unknown
+77,sigir-201510,NCT01377519,must not have,Adenomyosis,met,no,met
+77,sigir-201510,NCT01377519,must not have,Contraindications to undergoing MRI,met,no,met
+77,sigir-201510,NCT01377519,must not have,Unexplained menstrual irregularity,unknown,yes,not_met
+78,sigir-20147,NCT00845988,must have,"patients with bipolar disorders (I, II, NOS) diagnosed with DSM-IV criteria",met,yes,met
+78,sigir-20147,NCT00845988,must have,age between 18 and 65,met,yes,met
+78,sigir-20147,NCT00845988,must have,Decisional capacity is adequate to provide informed consent or has an authorized appropriate surrogate decision maker.,met,yes,met
+78,sigir-20147,NCT00845988,must have,in a syndromal remission state at least for 2 months : CGI - BP ≤ 3,unknown,yes,unknown
+78,sigir-20147,NCT00845988,must have,patients who have exhibited a clinically significant increase in body weight after starting the administration of their current antipsychotic (ie >7% weight gain),unknown,yes,unknown
+78,sigir-20147,NCT00845988,must not have,"diagnosis of eating disorder, substance abuse, and psychotic disorder",met,yes,not_met
+78,sigir-20147,NCT00845988,must not have,history of neurological and medical illness,met,no,met
+78,sigir-20147,NCT00845988,must not have,pregnant or breast feeding women,unknown,yes,met
+79,sigir-201429,NCT00703417,must have,"Postmenopausal female, 55-75 years old",not_met,yes,not_met
+79,sigir-201429,NCT00703417,must have,"History of Type II diabetes, as defined by the American Diabetes Association for more than 5 years that is either insulin requiring or treated with oral therapies such as sulfonylureas and metformin",unknown,yes,unknown
+79,sigir-201429,NCT00703417,must have,Body mass index (BMI) of 19-35,unknown,no,unknown
+79,sigir-201429,NCT00703417,must have,Able to move without walkers and without a history of long periods (>3 months) of inactivity,unknown,no,unknown
+79,sigir-201429,NCT00703417,must have,Fractures of the proximal humerus and femur as well as the ankle and foot should have occurred after the onset of diabetes and should have been caused by a low energy trauma such as falling from standing height. All fractures will be verified by radiographs.,unknown,no,unknown
+79,sigir-201429,NCT00703417,must not have,"Severe neuropathic disease such as neurogenic osteoarthropathies (i.e., Charcot joints) of the foot",met,no,met
+79,sigir-201429,NCT00703417,must not have,"Steroid users or have disease conditions that could play a significant role in the development of osteoporosis such as idiopathic osteoporosis, immobilization, hyperparathyroidism, or hyperthyroidism",met,no,met
+79,sigir-201429,NCT00703417,must not have,"Diseases that may affect bone metabolism: alcoholism, chronic drug use, chronic gastrointestinal disease, renal or hepatic impairment",met,yes,met
+79,sigir-201429,NCT00703417,must not have,"Chronic treatment with antacids, estrogen, adrenal or anabolic steroids, anticonvulsants, anticoagulants, or pharmacologic doses of Vitamin A supplements 6 months prior",met,no,met
+79,sigir-201429,NCT00703417,must not have,Diabetic patients on rosiglitazone or pioglitazone medications,met,no,met
+79,sigir-201429,NCT00703417,must not have,"high energy trauma, e.g., due to motor vehicle accidents",met,no,met
+79,sigir-201429,NCT00703417,must not have,"Pathological fractures of other origin, i.e., tumor, tumor-like lesions as well as focal demineralization visualized on radiographs",met,no,met
+79,sigir-201429,NCT00703417,must not have,"History of fluoride, bisphosphonate, calcitonin or tamoxifen use",met,no,met
+79,sigir-201429,NCT00703417,must not have,History of unstable cardiovascular disease or uncontrolled hypertension,unknown,yes,unknown
+79,sigir-201429,NCT00703417,must not have,MRI contraindications,met,no,met
+79,sigir-201429,NCT00703417,must not have,Body mass index greater than 35,unknown,no,unknown
+80,sigir-20156,NCT01717352,must have,age 21 to 65,met,yes,met
+80,sigir-20156,NCT01717352,must have,BMI 25 to 45,unknown,no,unknown
+80,sigir-20156,NCT01717352,must have,sleep 7 hours or less most nights,unknown,yes,unknown
+80,sigir-20156,NCT01717352,must not have,use of medications affecting sleep,met,no,met
+80,sigir-20156,NCT01717352,must not have,sleep apnea,met,no,met
+80,sigir-20156,NCT01717352,must not have,shift work,met,no,met
+81,sigir-20152,NCT02532452,must have,Immunocompromised patient with evidence of viral infection or reactivation,met,yes,met
+81,sigir-20152,NCT02532452,must have,Age >1 day,met,yes,met
+81,sigir-20152,NCT02532452,must have,Recipients who have had a stem cell transplant must be at least 21 days after stem cell infusion,not_applicable,no,not_applicable
+81,sigir-20152,NCT02532452,must have,Clinical status must allow tapering of steroids to < 0.5mg/kg prednisone or other steroid equivalent,unknown,yes,unknown
+81,sigir-20152,NCT02532452,must have,Must be able to receive CTL infusion in Cincinnati,unknown,no,unknown
+81,sigir-20152,NCT02532452,must have,Informed consent obtained by PI or sub-investigator either in person or by phone,met,yes,met
+81,sigir-20152,NCT02532452,must not have,Active acute GVHD grades II-IV,not_applicable,no,not_applicable
+81,sigir-20152,NCT02532452,must not have,Uncontrolled bacterial or fungal infection,met,no,met
+81,sigir-20152,NCT02532452,must not have,Uncontrolled relapse of malignancy,met,no,met
+81,sigir-20152,NCT02532452,must not have,Infusion of ATG or alemtuzumab within 2 weeks of VST infusion,met,no,met
+82,sigir-201516,NCT00930826,must have,Clinical diagnosis of bronchial asthma,unknown,yes,unknown
+82,sigir-201516,NCT00930826,must have,Must be able to swallow tablets,unknown,no,unknown
+82,sigir-201516,NCT00930826,must not have,Steroid inhalation or ingestion,met,no,met
+83,sigir-201515,NCT00932425,must have,Age > 18 years,met,yes,met
+83,sigir-201515,NCT00932425,must have,Seen at UCSF Medical Center for cryptogenic stroke or high-risk TIA,unknown,no,unknown
+83,sigir-201515,NCT00932425,must have,Onset of stroke or TIA symptoms within the previous 60 days,met,yes,met
+83,sigir-201515,NCT00932425,must not have,Definite small-vessel etiology by history or imaging,not_applicable,no,not_applicable
+83,sigir-201515,NCT00932425,must not have,Source found on vascular imaging of possible culprit vessels,met,yes,met
+83,sigir-201515,NCT00932425,must not have,Source found by echocardiography (TEE not required),met,yes,met
+83,sigir-201515,NCT00932425,must not have,History of atrial fibrillation,met,yes,met
+83,sigir-201515,NCT00932425,must not have,Atrial fibrillation on admission ECG,met,yes,met
+83,sigir-201515,NCT00932425,must not have,Atrial fibrillation detected by inpatient cardiac telemetry (at least 24 hours required),unknown,no,unknown
+83,sigir-201515,NCT00932425,must not have,Obvious culpable systemic illness such as endocarditis,met,no,met
+83,sigir-201515,NCT00932425,must not have,"Patient unable to provide written, informed consent",met,yes,met
+84,sigir-20144,NCT02390596,must have,"Patients, male and female, at any age ≥ 3 months (5 kg) of life, with KD according to the American Heart Association definition for complete or incomplete KD. fever ≥ 5 days and ≥ 4 of 5 main clinical signs: modification of the extremities, polymorphic exanthema, bilateral bulbar not exudative conjunctivitis, erythema of the lips or oral cavity, and cervical lymph nodes usually unilateral > 1.5 cm in diameter. In the presence of less than 4 clinical criteria and 5 days of fever, the diagnosis of disease KD is proposed in case of coronary abnormalities (at least one dilated coronary artery with internal diameter ≥ 2,5 SD from the mean normalized for body surface area (Z score) as determined by echocardiography. For indicative purpose, in case of incomplete KD, other biological supportive criteria for incomplete KD can help to ensure the diagnosis: leucocytosis, elevated CRP, elevated ESR, anaemia, hyponatremia, elevated ASAT, ALAT and gGT, hyperlipidaemia.",met,yes,met
+84,sigir-20144,NCT02390596,must have,"Patients who failed to respond to standard therapy of KD:, e.g. Persistence or recrudescence of fever ≥ 38°C, 48 hours after the infusion of 2g/kg of IV Ig,",unknown,no,unknown
+84,sigir-20144,NCT02390596,must have,Weight ≥5Kg,met,yes,met
+84,sigir-20144,NCT02390596,must have,"Patient, parent or legal guardian's written informed consent is required",met,yes,met
+84,sigir-20144,NCT02390596,must have,Patient with health insurance,unknown,yes,unknown
+84,sigir-20144,NCT02390596,must have,Patient agrees to have effective contraception for the duration of participation in the research,not_applicable,yes,not_applicable
+84,sigir-20144,NCT02390596,must not have,"Preterm and neonates, pregnancy",met,yes,not_applicable
+84,sigir-20144,NCT02390596,must not have,Patients suspected with another diagnosis,met,yes,met
+84,sigir-20144,NCT02390596,must not have,Patients with overt concomitant bacterial infection,met,no,met
+84,sigir-20144,NCT02390596,must not have,Patients previously treated with another biotherapy,met,no,met
+84,sigir-20144,NCT02390596,must not have,Patients with any type of immunodeficiency or cancer,met,no,met
+84,sigir-20144,NCT02390596,must not have,Patients with increased risk of TB infection,met,no,met
+84,sigir-20144,NCT02390596,must not have,Recent tuberculosis infection or with active TB,met,no,met
+84,sigir-20144,NCT02390596,must not have,Close contact with a patient with TB,met,no,met
+84,sigir-20144,NCT02390596,must not have,Patients recently arrived less than 3 months from a country with high prevalence of TB,met,no,met
+84,sigir-20144,NCT02390596,must not have,A chest radiograph suggestive of TB,met,no,met
+84,sigir-20144,NCT02390596,must not have,Patients with end stage renal disease: NKF stages ≥4; eGFR≤29mL/min/1.73 m2 or diabetes mellitus or neutropenia <1500/mm3 or liver failure,met,no,met
+84,sigir-20144,NCT02390596,must not have,Hypersensitivity to the active substance or to any of the excipients (citric acid and anhydrous; sodium chloride disodium edetate dehydrate polysorbate 80; sodium hydroxide; water for injections),met,no,met
+84,sigir-20144,NCT02390596,must not have,"Patient already included in a biomedical research other than observational (e.g.; cohort, registry)",met,no,met
+85,sigir-20143,NCT01452971,must have,Participant is a lung cancer patient.,unknown,yes,unknown
+85,sigir-20143,NCT01452971,must not have,Participant is under 18 years old.,met,yes,not_applicable
+85,sigir-20143,NCT01452971,must not have,Participant is not a lung cancer patient.,unknown,yes,met
+86,sigir-201430,NCT00721006,must have,Males or females older than 18 years of age.,met,yes,met
+86,sigir-201430,NCT00721006,must have,Limb ischemia with ABI of < 0.7 in the index lower extremity in two consecutive examinations done at least 1 week apart.,unknown,no,unknown
+86,sigir-201430,NCT00721006,must have,Limb ischemia with resting ischemic pain and/or claudication at 100 meters and/or non-healing ulcers.,unknown,yes,unknown
+86,sigir-201430,NCT00721006,must have,Claudication,met,yes,met
+86,sigir-201430,NCT00721006,must have,"Patients not considered candidates for surgical or percutaneous revascularization, due to poor target vessels, inability to cross total occlusions, or a morbidity which precludes general anesthesia.",unknown,no,unknown
+86,sigir-201430,NCT00721006,must not have,Inability to provide informed consent.,not_applicable,yes,not_applicable
+86,sigir-201430,NCT00721006,must not have,Previous angiogenic therapy.,met,no,met
+86,sigir-201430,NCT00721006,must not have,Known sensitivity to gentamycin and/or amphotericin B.,met,no,met
+86,sigir-201430,NCT00721006,must not have,Use or expected use of antineoplastic drugs.,met,no,met
+86,sigir-201430,NCT00721006,must not have,"Any illness, which might affect the patient's survival after enrollment in the protocol.",unknown,no,unknown
+86,sigir-201430,NCT00721006,must not have,"Any illness or significant laboratory abnormality, which in the investigator's judgment will interfere with the patient's ability to comply with the protocol, compromise the patient's safety, or interfere with the interpretation of the study results.",unknown,no,unknown
+86,sigir-201430,NCT00721006,must not have,No evidence of acute infection,met,no,met
+86,sigir-201430,NCT00721006,must not have,WBC > 15000.,unknown,no,unknown
+86,sigir-201430,NCT00721006,must not have,WBC < 4000.,unknown,no,unknown
+86,sigir-201430,NCT00721006,must not have,Serum Creatinine > 3.0 mg/dL in patients who are not in hemodialysis.,unknown,no,unknown
+86,sigir-201430,NCT00721006,must not have,Pregnant women or women planning to become pregnant or unwilling to use appropriate birth control methods before and 2 months after cell infusion.,not_applicable,no,not_applicable
+86,sigir-201430,NCT00721006,must not have,Recent myocardial infarction within 3 months prior to screening.,met,yes,met
+87,sigir-201511,NCT01862510,must have,Patients with the diagnosis of hypothyroidism that require thyroid replacement therapy.,unknown,yes,unknown
+87,sigir-201511,NCT01862510,must not have,Surgical resection of thyroid tissue,met,no,not_applicable
+87,sigir-201511,NCT01862510,must not have,neck irradiation,met,no,not_applicable
+87,sigir-201511,NCT01862510,must not have,radioactive iodine therapy,met,no,not_applicable
+87,sigir-201511,NCT01862510,must not have,"prior medical treatment with lithium, methimazole, propylthiouracil, ethionamide, amiodarone, or sunitinib",met,no,not_applicable
+87,sigir-201511,NCT01862510,must not have,prior serologic testing for celiac disease,met,no,not_applicable
+88,sigir-201420,NCT01594385,must have,Trauma patients undergoing DC/OA management for traumatic injury,unknown,yes,unknown
+88,sigir-201420,NCT01594385,must have,Age 18+,met,yes,met
+88,sigir-201420,NCT01594385,must have,Life expectancy longer than 48 hours,met,yes,met
+88,sigir-201420,NCT01594385,must not have,Prisoners,met,no,met
+88,sigir-201420,NCT01594385,must not have,Pregnant patients,unknown,no,met
+88,sigir-201420,NCT01594385,must not have,Younger than 18 years of age,met,yes,met
+89,sigir-20155,NCT02118818,must have,Clinical and echocardiographic signs of RHD using WHF criteria,unknown,yes,unknown
+89,sigir-20155,NCT02118818,must not have,Congenital heart disease,met,no,met
+90,sigir-201512,NCT02467309,must have,"Probable bacterial meningitis patients: Clinical manifestation (Any person with sudden onset of fever (> 38.5 °C rectal or 38.0 °C axillary) and one of the following signs: neck stiffness, altered consciousness or other meningeal sign) with cerebrospinal fluid examination showing at least one of the following: A. turbid appearance; B.leukocytosis (> 100 cells/mm3); C.leukocytosis (10-100 cells/ mm3) AND either an elevated protein (> 100 mg/dl) or decreased glucose (< 40 mg/dl)",unknown,yes,unknown
+90,sigir-201512,NCT02467309,must have,"Confirmed bacterial meningitis patients: A case that is laboratory-confirmed by growing (i.e. culturing) or identifying (i.e. by Gram stain or antigen detection methods) a bacterial pathogen (Hib, pneumococcus or meningococcus) in the cerebrospinal fluid or from the blood in a child with a clinical syndrome consistent with bacterial meningitis",unknown,no,unknown
+90,sigir-201512,NCT02467309,must not have,Congenital immunodeficiency patients,met,no,not_applicable
+90,sigir-201512,NCT02467309,must not have,HIV patients,met,no,not_applicable
+90,sigir-201512,NCT02467309,must not have,Patients with corticosteroid treatment for long time,met,no,not_applicable
+90,sigir-201512,NCT02467309,must not have,Patients with disorders in adrenal gland and pituitary gland and hypothalamus,met,no,not_applicable
+90,sigir-201512,NCT02467309,must not have,Patients with tuberculosis,met,no,not_applicable
+91,sigir-201520,NCT00880347,must have,"Male or female patient, aged ≥ 40 years old included at entry.",met,yes,met
+91,sigir-201520,NCT00880347,must have,Patients having a clinical diagnosis of probable AD according to DSM-IV TR [F00.xx] and National Institute of Neurological and Communicative Disorders and Stroke/Alzheimer's Disease and Related Disorders Association (NINCDS-ADRDA) criteria.,unknown,yes,unknown
+91,sigir-201520,NCT00880347,must have,"Written informed consent obtained from the patient or, if appropriate, from legal representative according to local laws and regulations.",met,yes,met
+91,sigir-201520,NCT00880347,must have,"Evidence that brain imaging (either cerebral CT-scan or cerebral MRI) was performed to settle the AD diagnosis, and that the results are compatible with AD diagnosis.",unknown,no,unknown
+91,sigir-201520,NCT00880347,must have,Neurological exam without any particularities or without any specific focal signs likely to be related to other conditions than AD.,unknown,yes,unknown
+91,sigir-201520,NCT00880347,must have,Patient compliant with study procedures.,met,yes,met
+91,sigir-201520,NCT00880347,must not have,"Any pathology, medical condition or symptoms that may lead to reconsider the initial diagnosis of probable AD, or that may rend the initial diagnosis of probable AD doubtful at entry, according to the opinion of the investigator.",met,no,met
+91,sigir-201520,NCT00880347,must not have,Current or recent history of drug or alcohol abuse or dependence.,met,no,met
+91,sigir-201520,NCT00880347,must not have,"Diagnostic of Mild Cognitive Impairment defined by subjective complaints from the patient regarding memory and/or cognitive symptoms, objective memory and/or cognitive impairment at testing but not meeting AD diagnostic criteria, and not affecting daily living activities.",met,yes,met
+91,sigir-201520,NCT00880347,must not have,Current diagnosis of brain tumour.,met,no,met
+91,sigir-201520,NCT00880347,must not have,"Any current pathology or medical condition, for which blood sampling may involve a risk for the patient's health, according to the opinion of the investigator.",met,no,met
+91,sigir-201520,NCT00880347,must not have,Pregnancy.,not_applicable,no,not_applicable
+91,sigir-201520,NCT00880347,must not have,Patient who is not registered at Sécurité Sociale.,unknown,no,unknown
+91,sigir-201520,NCT00880347,must not have,Current participation in another study using an investigational non-marketed product.,met,no,met
+92,sigir-201522,NCT02534727,must have,At least 18 years of age,met,yes,met
+92,sigir-201522,NCT02534727,must have,Diagnosis of TB (and/or NTM for NIH clinical center subjects),met,yes,met
+92,sigir-201522,NCT02534727,must have,Ongoing signs and/or symptoms of pulmonary TB (and/or NTM at the NIH CC),met,yes,met
+92,sigir-201522,NCT02534727,must have,Suspected drug resistance (drug susceptible allowed at the NIH CC),unknown,yes,unknown
+92,sigir-201522,NCT02534727,must have,Available to provide at least 3 sputa over 2 or more days,unknown,yes,unknown
+92,sigir-201522,NCT02534727,must have,Taking anti-tuberculosis medicines (or NTM meds at NIH CC) during the time sputa are provided,not_met,no,not_met
+92,sigir-201522,NCT02534727,must have,Thought likely to be Mycobacterium culture positive (including NTM infected for the NIH CC) by enrolling physician,not_met,yes,met
+92,sigir-201522,NCT02534727,must have,GeneXpert MTB/RIF sputum TBpositive (China subjects only),unknown,no,not_applicable
+92,sigir-201522,NCT02534727,must have,Likely able to produce sputum samples while on study,unknown,yes,unknown
+92,sigir-201522,NCT02534727,must have,Willing to provide blood samples,met,yes,unknown
+92,sigir-201522,NCT02534727,must have,Willing to have samples stored,met,yes,unknown
+92,sigir-201522,NCT02534727,must not have,Acute liver or kidney disease,met,no,not_applicable
+92,sigir-201522,NCT02534727,must not have,Conditions which compromise the subject s ability to take or absorb oral drugs,met,yes,met
+93,sigir-201519,NCT02213809,must have,Primary Health Care Centers (PHCC): >10.000 patients listed. >70% permanent employed general practitioners,not_applicable,no,not_applicable
+93,sigir-201519,NCT02213809,must have,Patients: Diagnosis of COPD registered at the COPD.,unknown,yes,unknown
+93,sigir-201519,NCT02213809,must have,Grade of COPD 2-3 (GOLD) at the latest spirometry completed since 2008.,unknown,no,unknown
+94,sigir-201422,NCT00723788,must have,Age 8-18 years,met,yes,met
+94,sigir-201422,NCT00723788,must have,referred from emergency department for suspected appendicitis,met,yes,met
+94,sigir-201422,NCT00723788,must have,receiving either CT scan or ultrasound of the abdomen for diagnosis,met,yes,met
+94,sigir-201422,NCT00723788,must not have,Failure to pass MRI metal screening,unknown,no,not_applicable
+94,sigir-201422,NCT00723788,must not have,Claustrophobia or need for sedation due to inability to hold still,unknown,no,met
+95,sigir-201412,NCT00271427,must have,Clinically approved AIT patients who do not use any medication other than LT4 to keep TSH in the lower half of normal range.,unknown,yes,unknown
+95,sigir-201412,NCT00271427,must not have,Any kind of drug use other than LT4 or any kind of known pathology which may effect GIS absorption.,met,no,met
+96,sigir-20141,NCT01397994,must have,Patients of chronic stable angina with abnormal Exercise Myocardial Perfusion Spect Scan with reversible and partially reversible ischemic changes.,unknown,yes,unknown
+96,sigir-20141,NCT01397994,must have,Male and female,met,yes,met
+96,sigir-20141,NCT01397994,must have,Age 25 to 65 years,met,yes,met
+96,sigir-20141,NCT01397994,must have,"Patient must understand and be willing, able and likely to comply with all study procedures and restrictions and comprehends the diary cards.",met,yes,met
+96,sigir-20141,NCT01397994,must have,Patient must be able to give voluntary written informed consent.,met,yes,met
+96,sigir-20141,NCT01397994,must not have,Hypertension of > 170/100 mm of Hg,met,no,met
+96,sigir-20141,NCT01397994,must not have,Valvular heart disease and cardiomyopathy,met,no,met
+96,sigir-20141,NCT01397994,must not have,Myocardial infarction in < 6 months,met,no,met
+96,sigir-20141,NCT01397994,must not have,Unstable angina,unknown,yes,unknown
+96,sigir-20141,NCT01397994,must not have,Congestive cardiac failure,met,no,met
+96,sigir-20141,NCT01397994,must not have,Severe anemia (Hb 7G/dl),met,no,met
+96,sigir-20141,NCT01397994,must not have,Cardiac arrhythmias or II or III degree AV block,met,no,met
+96,sigir-20141,NCT01397994,must not have,Significant liver or renal dysfunction,met,no,met
+96,sigir-20141,NCT01397994,must not have,IDDM (Type-1 diabetes mellitus),met,yes,met
+96,sigir-20141,NCT01397994,must not have,Systolic blood pressure < 100 mm Hg,met,yes,met
+96,sigir-20141,NCT01397994,must not have,Pregnant and nursing women,unknown,no,unknown
+96,sigir-20141,NCT01397994,must not have,Known hypersensitivity to nicorandil,met,no,met
+96,sigir-20141,NCT01397994,must not have,On calcium channel blockers,met,yes,met
+96,sigir-20141,NCT01397994,must not have,Patients not eligible for Tc 99m SPECT,unknown,no,unknown
+96,sigir-20141,NCT01397994,must not have,Patients in whom beta blockers are contraindicated,unknown,no,unknown
+96,sigir-20141,NCT01397994,must not have,Geographical inaccessibility for treatment or follow-up evaluations,met,yes,unknown
+97,sigir-20146,NCT02512159,must have,"Patients with cutaneous leg ulcers due to diabetes mellitus, venous stasis and arterial insufficiency requiring healing or tissue debrided sent to managing their disease to regional general hospital No. 17, Instituto Mexicano del Seguro Social, Benito Juárez, Quintana Roo.",unknown,yes,unknown
+97,sigir-20146,NCT02512159,must have,Patients of both sexes.,met,yes,met
+97,sigir-20146,NCT02512159,must have,Patients over 18 years.,met,yes,met
+97,sigir-20146,NCT02512159,must have,Patients that have basic laboratory at admission (complete blood count with differential).,unknown,no,unknown
+97,sigir-20146,NCT02512159,must have,"Patients with comorbidities associated as Diabetes Mellitus , Hypertension, stroke, heart disease, nephropathy, venous insufficiency and arterial insufficiency, etc.",unknown,yes,unknown
+97,sigir-20146,NCT02512159,must not have,Hemodynamically unstable patients.,met,no,not_applicable
+97,sigir-20146,NCT02512159,must not have,Patients with septic shock from any source.,met,no,not_applicable
+97,sigir-20146,NCT02512159,must not have,"Patients with deep skin ulcers with exposed some organ, data osteomyelitis, vascular-nervous exposure.",met,yes,met
+97,sigir-20146,NCT02512159,must not have,Patients with secondary cutaneous ulcer enteral fistula.,met,no,not_applicable
+97,sigir-20146,NCT02512159,must not have,Patients with cutaneous ulcer or cancer tumors.,met,yes,met
+97,sigir-20146,NCT02512159,must not have,Patients with cutaneous ulcer with active bleeding.,met,yes,met
+97,sigir-20146,NCT02512159,must not have,Patients with cutaneous ulcer necrosis.,met,yes,met
+97,sigir-20146,NCT02512159,must not have,"Patients with cutaneous ulcer leishmania, insect bite.",met,yes,not_applicable
+97,sigir-20146,NCT02512159,must not have,Patients with cutaneous ulcer burns.,met,yes,not_applicable
+97,sigir-20146,NCT02512159,must not have,Patients who do not accept their participation in the study through informed consent.,met,yes,met
+98,sigir-20148,NCT01519271,must have,Participants must be experiencing symptoms of mild cognitive impairment; this will be determined by study personnel.,not_met,yes,met
+98,sigir-20148,NCT01519271,must have,Participants must be on a sable medication regimen for 2 months prior to starting the study (necessary dose adjustments during the study are acceptable).,unknown,no,unknown
+98,sigir-20148,NCT01519271,must have,Participants are capable of giving informed consent supported by not meeting Parkinson's disease Dementia criteria; this will be determined by study personnel.,unknown,yes,unknown
+98,sigir-20148,NCT01519271,must not have,Active suicide ideation.,met,no,not_applicable
+98,sigir-20148,NCT01519271,must not have,Weighing less than 100 lbs (45 kgs).,unknown,no,unknown
+98,sigir-20148,NCT01519271,must not have,History of Deep Brain Stimulation surgery.,met,no,not_applicable
+98,sigir-20148,NCT01519271,must not have,Diagnosis of Dementia,met,yes,met
+98,sigir-20148,NCT01519271,must not have,Taking certain types of medications may be an,unknown,no,unknown
+99,sigir-201426,NCT00497471,must have,Born in San Francis Designated District Hospital of Ifakara,unknown,no,not_applicable
+99,sigir-201426,NCT00497471,must not have,"Obvious severe congenital malformation such as: spina bifida, hydrocephalus or anencepahlus",met,no,not_applicable
+99,sigir-201426,NCT00497471,must not have,Twins,met,no,not_applicable
+99,sigir-201426,NCT00497471,must not have,"Birth weight < 1,5 kg",unknown,no,not_applicable
+99,sigir-201426,NCT00497471,must not have,Clinical signs of cerebral asphyxia,met,no,not_applicable
+99,sigir-201426,NCT00497471,must not have,Clinical signs of neonatal or congenital infection,met,no,not_applicable
+99,sigir-201426,NCT00497471,must not have,"Mother unreliable (deaf, mentally handicapped)",met,no,not_applicable
+100,sigir-201518,NCT00344513,must have,Hospitalized for episode of worsening heart failure as primary cause of admission or significant heart failure symptoms that develop during the hospitalization when the initial reason for admission was not heart failure.,unknown,no,not_met
+100,sigir-201518,NCT00344513,must have,Systolic dysfunction (LVEF < 40%) or heart failure symptoms in the setting of preserved systolic function (diastolic dysfunction).,unknown,yes,unknown
+100,sigir-201518,NCT00344513,must not have,This study has no,not_applicable,no,not_applicable
+101,sigir-201516,NCT00839124,must have,"Normal lung function, defined as (Knudson 1976/1984 predicted set): FVC of > 80 % of that predicted for gender, ethnicity, age and height FEV1 of > 80 % of that predicted for gender, ethnicity, age and height FEV1/FVC ratio of > .75",unknown,yes,unknown
+101,sigir-201516,NCT00839124,must have,"Oxygen saturation of > 94 % and normal blood pressure (Systolic between 150 - 90, Diastolic between 90-60 mm Hg)",unknown,yes,unknown
+101,sigir-201516,NCT00839124,must have,Symptom Score no greater than 6 (out of a possible 24) for total symptom score with a value no greater than 2 for any one score.,unknown,no,unknown
+101,sigir-201516,NCT00839124,must have,Negative methacholine inhalation challenge as performed in the screening protocol. (Less than a 20% decrease in FEV1 at a maximum methacholine concentration of 10 mg/ml),unknown,yes,unknown
+101,sigir-201516,NCT00839124,must have,--Negative pregnancy test for females,not_applicable,no,not_applicable
+101,sigir-201516,NCT00839124,must have,Negative allergy skin test (AST),unknown,no,unknown
+101,sigir-201516,NCT00839124,must have,"History of episodic wheezing, chest tightness, or shortness of breath after age of 6 years consistent with asthma, or physician diagnosed asthma after age of 6 years.",not_met,yes,not_met
+101,sigir-201516,NCT00839124,must have,Positive methacholine test.,unknown,no,unknown
+101,sigir-201516,NCT00839124,must have,FEV1 of at least 80% of predicted and FEV1/FVC ratio of at least .70 (without use of bronchodilating medications for 12 hours),unknown,yes,unknown
+101,sigir-201516,NCT00839124,must have,"Allergic sensitization to at least one of the following allergen preparations: (House Dust Mite f, House dust mite p, Cockroach, Tree mix, Grass Mix, Weed Mix, Mold Mix 1, Mold Mix 2, Rat, Mouse, Guinea Pig, Rabbit, Cat or Dog) confirmed by positive AST.",unknown,yes,unknown
+101,sigir-201516,NCT00839124,must have,Negative allergy skin test as performed in the screening protocol.,unknown,no,unknown
+101,sigir-201516,NCT00839124,must not have,"Any chronic medical condition considered by the PI as a contraindication to the exposure study including significant cardiovascular disease, diabetes requiring medication, chronic renal disease, or chronic thyroid disease.",met,no,met
+101,sigir-201516,NCT00839124,must not have,Physician directed emergency treatment for an asthma exacerbation within the preceding 12 months.,met,no,met
+101,sigir-201516,NCT00839124,must not have,Use of systemic steroid therapy within the preceding 12 months for an asthma exacerbation. All use of systemic steroids in the last year will be reviewed by a study physician.,met,no,met
+101,sigir-201516,NCT00839124,must not have,"Use of inhaled steroids, cromolyn or leukotriene inhibitors (montelukast or zafirlukast) except for use of cromolyn exclusively prior to exercise.",met,no,met
+101,sigir-201516,NCT00839124,must not have,Use of daily theophylline within the past month.,met,no,met
+101,sigir-201516,NCT00839124,must not have,Use of tricyclics and MAO inhibitors,met,no,met
+101,sigir-201516,NCT00839124,must not have,Pregnancy or nursing a baby.,not_applicable,no,not_applicable
+101,sigir-201516,NCT00839124,must not have,Cigarette smoking > 1 pack per month.,not_applicable,no,not_applicable
+101,sigir-201516,NCT00839124,must not have,Nighttime symptoms of cough or wheeze greater than 1x/week at baseline (not during a clearly recognized viral induced asthma exacerbation) which would be characteristic of a person of moderate or severe persistent asthma as outlined in the current NHLBI guidelines for diagnosis and management of asthma.,unknown,yes,unknown
+101,sigir-201516,NCT00839124,must not have,Exacerbation of asthma more than 2x/week which would be characteristic of a person of moderate or severe persistent asthma as outlined in the current NHLBI guidelines for diagnosis and management of asthma.,met,yes,unknown
+101,sigir-201516,NCT00839124,must not have,"Daily requirement for albuterol due to asthma symptoms (cough, wheeze, chest tightness) which would be characteristic of a person of moderate or severe persistent asthma as outlined in the current NHLBI guidelines for diagnosis and management of asthma. (Not to include prophylactic use of albuterol prior to exercise).",met,no,met
+101,sigir-201516,NCT00839124,must not have,Viral upper respiratory tract infection within 2 weeks of challenge.,met,no,met
+101,sigir-201516,NCT00839124,must not have,Any acute infection requiring antibiotics within 2 weeks of challenge,met,no,met
+101,sigir-201516,NCT00839124,must not have,"Receipt of LAIV (Live Attenuated Influenza Vaccine), also know as FluMist®, within the prior 14 days",met,no,met
+102,sigir-201520,NCT00182832,must have,65 years of age or older,met,yes,met
+102,sigir-201520,NCT00182832,must have,Hospitalized in a medical ward,unknown,no,unknown
+102,sigir-201520,NCT00182832,must have,Able to speak English,unknown,no,unknown
+102,sigir-201520,NCT00182832,must have,Cognitive impairment based on screening at time of hospital admission,met,yes,unknown
+102,sigir-201520,NCT00182832,must not have,Previously enrolled in the study during prior hospitalization (for multiple admissions; only data from the first admission will be used),not_applicable,no,not_applicable
+102,sigir-201520,NCT00182832,must not have,Enrolled in another clinical trial,met,no,met
+102,sigir-201520,NCT00182832,must not have,Does not have cognitive impairment based on screening at time of hospital admission,met,yes,met
+103,sigir-201521,NCT02105714,must have,"Individuals aged ≥1 year presenting with persistent diarrhoea (≥3 loose stools per days for ≥2 weeks; symptomatic group) and/or children (aged 1-18 years) with persistent abdominal pain (localized or diffuse abdominal pain lasting for ≥2 weeks, with possible intermittence/recurrence).",unknown,yes,unknown
+103,sigir-201521,NCT02105714,must have,Individuals with written informed consent provided.,met,yes,met
+103,sigir-201521,NCT02105714,must not have,Individuals in need of immediate intensive or surgical care.,met,no,met
+103,sigir-201521,NCT02105714,must not have,Individuals who are unable or unwilling to give written informed consent.,met,yes,met
+103,sigir-201521,NCT02105714,must not have,Individuals who do not meet the inclusion criteria for being a case or control (e.g. people with acute diarrhoea).,unknown,yes,unknown
+103,sigir-201521,NCT02105714,must not have,Individuals with clinical jaundice (assessed by direct observation of the conjunctivae).,met,no,met
+103,sigir-201521,NCT02105714,must not have,"Individuals who are unable, in the study physician's opinion, to comply with the study requirements.",met,yes,met
+103,sigir-201521,NCT02105714,must not have,Individuals who are already participating in other ongoing diagnostic studies and/or clinical trials.,met,no,met
+104,sigir-20153,NCT01326507,must have,patients with acute pulmonary embolism diagnosed in the emergency departement,unknown,yes,unknown
+104,sigir-20153,NCT01326507,must not have,patient under guardianship,not_applicable,no,not_applicable
+104,sigir-20153,NCT01326507,must not have,patient without social insurance,unknown,no,not_applicable
+104,sigir-20153,NCT01326507,must not have,pregnant women,not_applicable,no,not_applicable
+104,sigir-20153,NCT01326507,must not have,refusal to sign the consent,met,yes,met
+104,sigir-20153,NCT01326507,must not have,myocardial infarction in the 10 days before pulmonary embolism,met,no,met
+105,sigir-20149,NCT01950026,must have,belong to ethnic groups requested,unknown,no,unknown
+105,sigir-20149,NCT01950026,must not have,"suffering any change in skin sensitivity, illness of an infectious nature or previously diagnosed diseases that respond negatively to the use of cold",unknown,yes,unknown

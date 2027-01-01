@@ -1,0 +1,105 @@
+{
+  "colon": {
+    "description": "I am a 61 year old man in Denver, CO. I have stage 4 colon cancer that has spread to my liver, confirmed by biopsy. It is microsatellite stable and has no BRAF mutation. I was diagnosed last month and have not had any treatment for it yet. The liver spots are too many to remove with surgery. My ECOG status is 1. A brain scan was clear. I have active rheumatoid arthritis and have taken methotrexate for it for the past three years. I can swallow tablets without trouble.",
+    "age": 61, "sex": "MALE", "location": "denver",
+    "trials": ["NCT06948448", "NCT06270706"],
+    "said": {
+      "Colon cancer, confirmed by biopsy": "colon|colorectal|biops",
+      "Stage 4": "stage (4|iv)|^(4|iv)$|metastatic",
+      "Spread to the liver, too much to remove": "liver|remov|resect|surg",
+      "Microsatellite stable": "microsatellite|\\bmss\\b",
+      "No BRAF mutation": "braf",
+      "Diagnosed last month, no treatment yet": "diagnos|treatment|therapy|untreated|treated",
+      "ECOG 1": "ecog|^1$",
+      "Clear brain scan": "brain",
+      "Active rheumatoid arthritis": "arthritis",
+      "Takes methotrexate": "methotrexate",
+      "Can swallow tablets": "swallow|tablet"
+    },
+    "denied": {"brain": "brain", "BRAF mutation": "braf", "unstable microsatellites": "msi-?h|microsatellite instab"}
+  },
+  "lung": {
+    "description": "I am a 66 year old woman in Atlanta, GA with stage 4 non-small cell lung cancer, confirmed by biopsy. It has a KRAS G12C mutation. I had carboplatin with pemetrexed and pembrolizumab, and the cancer grew again on that. Then I had docetaxel, which stopped working too. My last dose was two months ago. I have had no other cancer treatment and no radiation. My ECOG status is 1. My latest CT scan shows a 3 cm tumor that can be measured. A brain scan showed no cancer. I had a kidney transplant from a donor in 2015. My hepatitis B and hepatitis C tests were negative.",
+    "age": 66, "sex": "FEMALE", "location": "atlanta",
+    "trials": ["NCT05186974", "NCT02152631"],
+    "said": {
+      "Non-small cell lung cancer, confirmed by biopsy": "lung|nsclc|biops",
+      "Stage 4": "stage (4|iv)|^(4|iv)$|metastatic",
+      "KRAS G12C mutation": "kras|g12c",
+      "Carboplatin, pemetrexed and pembrolizumab, then grew": "carboplatin|pemetrexed|pembrolizumab|grew|progress",
+      "Docetaxel, then stopped working": "docetaxel|stopped working",
+      "Last dose two months ago": "(two|2) months",
+      "No other cancer treatment, no radiation": "radiation|radiotherapy|no other",
+      "ECOG 1": "ecog|^1$",
+      "A 3 cm tumor that can be measured": "3 ?cm|measur|\\bct\\b",
+      "No cancer in the brain": "brain",
+      "Kidney transplant in 2015": "transplant",
+      "Negative hepatitis B and C tests": "hepatitis"
+    },
+    "denied": {"brain": "brain", "hepatitis": "hepatitis", "radiation": "radiation|radiotherapy"}
+  },
+  "breast": {
+    "description": "I am a 49 year old woman in Boston, MA. I was diagnosed with breast cancer at 45, and it has since spread to my bones and liver. A biopsy showed it is estrogen receptor positive and HER2 negative, with a HER2 score of 0. After it spread, I took letrozole with palbociclib until that stopped working. Then I had capecitabine, which also stopped working, and then paclitaxel, which I finished six weeks ago. I have had no other cancer treatment. My ECOG status is 1. The cancer has never been found in my brain. I still have monthly periods. I had a seizure two years ago. I speak only English, and I use an up to date iPhone with no trouble every day.",
+    "age": 49, "sex": "FEMALE", "location": "boston",
+    "trials": ["NCT02007512", "NCT05425550"],
+    "said": {
+      "Breast cancer, diagnosed at 45": "breast|diagnos",
+      "Spread to the bones and liver": "bone|liver|metasta|stage (4|iv)",
+      "Estrogen receptor positive": "estrogen|\\ber\\b|er\\+|hormone receptor",
+      "HER2 negative, score 0": "her-?2",
+      "Letrozole with palbociclib": "letrozole|palbociclib",
+      "Capecitabine": "capecitabine",
+      "Paclitaxel, finished six weeks ago": "paclitaxel|(six|6) weeks",
+      "No other cancer treatment": "no other",
+      "ECOG 1": "ecog|^1$",
+      "Never found in the brain": "brain",
+      "Still has periods": "period|menstru|menopaus",
+      "A seizure two years ago": "seizure",
+      "Speaks only English": "english",
+      "Uses an iPhone every day": "iphone|phone"
+    },
+    "denied": {"brain": "brain", "HER2 positive": "her-?2[ -]?(positive|\\+)", "menopause": "menopaus"}
+  },
+  "prostate": {
+    "description": "I am a 70 year old man in Houston, TX with prostate cancer. An MRI fusion biopsy found adenocarcinoma in one spot, Gleason 3+4, which is grade group 2. The MRI showed the tumor clearly. It is stage T2a, only inside the prostate, with no sign that it has grown outside it, reached the seminal vesicles, or spread to lymph nodes or anywhere else. I have had no treatment for it. My PSA is 6 and my ECOG status is 0. I speak fluent English. I had a TURP operation for an enlarged prostate five years ago. I have never had rectal surgery or rectal disease, and I can have MRI scans without trouble.",
+    "age": 70, "sex": "MALE", "location": "houston",
+    "trials": ["NCT03784755", "NCT05454488"],
+    "said": {
+      "Prostate adenocarcinoma, found by MRI fusion biopsy": "prostate|adenocarcinoma|biops",
+      "One spot, Gleason 3+4, grade group 2": "gleason|grade group|one spot",
+      "Clearly seen on MRI": "mri",
+      "Stage T2a, only inside the prostate": "t2a|stage|inside|confined",
+      "No spread to the seminal vesicles, lymph nodes or elsewhere": "seminal|lymph|spread|outside",
+      "No treatment": "treatment|therapy|untreated",
+      "PSA 6": "psa",
+      "ECOG 0": "ecog|^0$",
+      "Speaks English": "english",
+      "TURP five years ago": "turp",
+      "No rectal surgery or disease": "rectal"
+    },
+    "denied": {"spread": "metasta|lymph|seminal", "rectal disease": "rectal"}
+  },
+  "ovarian": {
+    "description": "I am a 54 year old woman in Cleveland, OH. I have mucinous ovarian cancer that came back. A biopsy confirmed it, and that it started in the ovary. I had surgery and then six rounds of carboplatin with paclitaxel. It returned three months after the last dose, so my doctors call it platinum-resistant. That last dose was six months ago and I have had no other cancer treatment. The cancer is only in my abdomen and pelvis, and a brain scan was clear. My ECOG status is 1. Blood tests last week showed neutrophils 3,200, platelets 210,000, bilirubin 0.7 and creatinine 0.9. I have never had HIPEC or chemotherapy put into my belly. I have grade 1 numbness in my fingers and no other lasting side effects. My hearing is normal. I am not pregnant or breastfeeding.",
+    "age": 54, "sex": "FEMALE", "location": "cleveland",
+    "trials": ["NCT05123807", "NCT06522828"],
+    "said": {
+      "Mucinous ovarian cancer that came back, confirmed by biopsy": "ovar|mucinous|biops|recur|came back|returned",
+      "Surgery, then carboplatin with paclitaxel": "surgery|carboplatin|paclitaxel",
+      "Platinum-resistant": "platinum",
+      "Last dose six months ago, no other cancer treatment": "(six|6) months|no other",
+      "Only in the abdomen and pelvis": "abdomen|pelvi|abdominal",
+      "Clear brain scan": "brain",
+      "ECOG 1": "ecog|^1$",
+      "Neutrophils 3,200": "neutrophil",
+      "Platelets 210,000": "platelet",
+      "Bilirubin 0.7": "bilirubin",
+      "Creatinine 0.9": "creatinine",
+      "No HIPEC or chemotherapy into the belly": "hipec|belly|intraperitoneal",
+      "Grade 1 numbness in the fingers": "numb|neuropathy|side effect",
+      "Normal hearing": "hearing",
+      "Not pregnant or breastfeeding": "pregnan|breast-?feed"
+    },
+    "denied": {"brain": "brain", "HIPEC": "hipec|intraperitoneal", "pregnancy": "pregnan", "hearing loss": "hearing (loss|impair)"}
+  }
+}

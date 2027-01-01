@@ -1,0 +1,39 @@
+{
+  "protocolSection": {
+    "identificationModule": {
+      "nctId": "NCT05186974",
+      "briefTitle": "Study of Sacituzumab Govitecan Combinations in First-line Treatment of Participants With Advanced or Metastatic Non-Small-Cell Lung Cancer (NSCLC)"
+    },
+    "statusModule": {
+      "overallStatus": "ACTIVE_NOT_RECRUITING",
+      "lastUpdatePostDateStruct": {
+        "date": "2024-10-21",
+        "type": "ACTUAL"
+      }
+    },
+    "descriptionModule": {
+      "briefSummary": "The goal of this clinical study is to learn more about the study drug, sacituzumab govitecan-hziy (SG), and its dosing in combination with pembrolizumab or pembrolizumab and a platinum agent (carboplatin or cisplatin), in participants with advanced or metastatic (cancer that has spread) non-small-cell lung cancer (NSCLC)."
+    },
+    "conditionsModule": {
+      "conditions": [
+        "Non-small Cell Lung Cancer"
+      ]
+    },
+    "designModule": {
+      "studyType": "INTERVENTIONAL",
+      "phases": [
+        "PHASE2"
+      ]
+    },
+    "eligibilityModule": {
+      "eligibilityCriteria": "Key Inclusion Criteria:\n\n* Individuals with pathologically documented evidence of Stage IV non-small cell lung Cancer (NSCLC) disease at the time of enrollment\n* Measurable disease by computed tomography (CT) or magnetic resonance imaging (MRI) as per RECIST Version 1.1 criteria by investigator\n* No prior systemic treatment for metastatic NSCLC\n* Eastern Cooperative Oncology Group (ECOG) performance status score of 0 or 1\n* Adequate hematologic counts\n* Adequate hepatic function\n\nKey Exclusion Criteria:\n\n* Mixed SCLC and NSCLC histology\n* Active second malignancy\n* NSCLC that is eligible for definitive local therapy alone\n* Has a diagnosis of immunodeficiency or is receiving chronic systemic steroid therapy\n* Has an active autoimmune disease that has required systemic treatment in past 2 years\n* Has had an allogenic tissue/solid organ transplant.\n* Has severe (≥ Grade 3) hypersensitivity to SG, pembrolizumab, carboplatin, or cisplatin, their metabolites, or formulation excipient\n* Has received radiation therapy to the lung\n* Individuals may not have received systemic anticancer treatment within the previous 6 months\n* Is currently participating in or has participated in a study of an investigational agent\n* Clinically severe pulmonary compromise resulting from intercurrent pulmonary illnesses\n* Known active central nervous system (CNS) metastases\n* History of cardiac disease\n* Active chronic inflammatory bowel disease\n* Active serious infection requiring antibiotics\n* Active or chronic hepatitis B infection\n* Positive hepatitis C antibody\n* Positive serum pregnancy test or women who are lactating\n\nNote: Other protocol defined Inclusion/Exclusion criteria may apply.",
+      "healthyVolunteers": false,
+      "sex": "ALL",
+      "minimumAge": "18 Years",
+      "stdAges": [
+        "ADULT",
+        "OLDER_ADULT"
+      ]
+    }
+  }
+}
