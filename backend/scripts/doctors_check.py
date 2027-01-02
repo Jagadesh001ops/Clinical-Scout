@@ -123,6 +123,8 @@ def main() -> int:
         save()
         right = sum(row.app == row.doctors for row in rows)
         print(f"pair {pair.order} {pair.nct_id}: {right} of {len(rows)} agree, {read} tokens to read the case, {used - read} to check the trial")
+        # The cases are published ones, so their facts can be shown. A detail missing here was lost in reading.
+        print(f"    facts read: {'; '.join(f'{fact.name.value}: {fact.value}' for fact in profile.facts) or 'none'}")
         for row in rows:
             if row.app != row.doctors:
                 note = ", not mentioned in the case" if row.assumed else ""

@@ -3,6 +3,7 @@
 import json
 import logging
 import os
+import re
 import time
 from collections import Counter
 from pathlib import Path
@@ -165,6 +166,10 @@ class ModelClient:
             elif status == 400 and self._error_code(response) == "json_validate_failed":
                 self.rejected += 1
                 return None, self._why_rejected(response, reply)
+            elif status == 400:
+                # One description can be refused when all others work, so the caller goes on with the rest.
+                self.rejected += 1
+                return None, f"Groq refused the request ({self._error_kind(response)})"
             elif status == 401:
                 raise ModelUnavailable("Groq did not accept GROQ_API_KEY")
             else:
@@ -219,6 +224,16 @@ class ModelClient:
             return max(1.0, float(response.headers["retry-after"]))
         except (KeyError, ValueError):
             return 20.0
+
+    @staticmethod
+    def _error_kind(response: requests.Response) -> str:
+        """Groq's own code and type for an error. Not its message, which could repeat what the patient wrote."""
+        try:
+            error = response.json()["error"]
+            kinds = [error.get(name) for name in ("code", "type", "param")]
+        except (ValueError, KeyError, TypeError, AttributeError):
+            kinds = []
+        return ", ".join(k for k in kinds if isinstance(k, str) and re.fullmatch(r"[\w.\[\]]{1,60}", k)) or "no reason given"
 
     @staticmethod
     def _error_code(response: requests.Response) -> str | None:
