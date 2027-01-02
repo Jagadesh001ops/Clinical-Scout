@@ -12,6 +12,7 @@ export const FACT_LABELS = {
   liver_function: "Liver function",
   blood_counts: "Blood counts",
   heart_health: "Heart health",
+  symptoms: "Symptoms",
   infections: "Infections",
   other_conditions: "Other conditions",
   current_medicines: "Current medicines",

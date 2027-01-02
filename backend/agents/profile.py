@@ -23,6 +23,7 @@ class FactName(str, Enum):
     blood_counts = "blood_counts"
     heart_health = "heart_health"
     infections = "infections"
+    symptoms = "symptoms"
     other_conditions = "other_conditions"
     current_medicines = "current_medicines"
     allergies = "allergies"
@@ -30,6 +31,10 @@ class FactName(str, Enum):
     age = "age"
     sex = "sex"
     other = "other"
+
+
+# Groq does not hold the models to the names in the schema, so the instructions list them too.
+FACT_NAMES = ", ".join(name.value for name in FactName)
 
 
 # The facts that decide whether a trial can be called a likely fit.

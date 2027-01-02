@@ -2,10 +2,11 @@ import pytest
 import requests
 from pydantic import BaseModel, Field
 
-from backend.agents.checker import CheckReply
+from backend.agents.checker import INSTRUCTIONS, CheckReply
 from backend.agents.errors import AllowanceUsed, BadReply, ModelUnavailable
-from backend.agents.intake import AdjustReply, IntakeReply
+from backend.agents.intake import INTAKE_INSTRUCTIONS, AdjustReply, IntakeReply
 from backend.agents.model import ModelClient, strict_schema
+from backend.agents.profile import FactName
 from backend.tests.fake_model import limited, model, said
 
 
@@ -84,7 +85,7 @@ def test_rejected_replies_are_reported_without_their_text(caplog):
         ('{"number": 1} and {"more', "breaks at character 14"),
         ('{"number": 0}', "does not match the schema"),
         ('{"number": "Anna, 67"}', "(number: int_parsing x1)"),
-        ('{"number": 1, "Anna": 67}', "(the app could have read it)"),
+        ('{"number": 1, "Anna": 67}', "it was complete and is used"),
         ("max completion tokens reached before generating a valid document", "cut off before its end"),
         (None, "did not give its text"),
     ],
@@ -93,6 +94,21 @@ def test_the_reason_for_a_rejected_reply_is_logged(text, reason, caplog):
     client, _, _ = model((400, {"error": {"code": "json_validate_failed", "failed_generation": text}}), said({"number": 1}))
     ask(client)
     assert reason in caplog.text and "58" not in caplog.text
+
+
+def test_a_refused_request_is_tried_again_and_says_why_without_the_message(caplog):
+    refused = (400, {"error": {"code": "odd_code", "type": "invalid_request_error", "message": "I am 67"}})
+    client, _, _ = model(refused, said({"number": 1}))
+    assert ask(client).number == 1
+    assert "Groq refused the request (odd_code, invalid_request_error)" in caplog.text and "67" not in caplog.text
+    client, _, _ = model(refused, refused, refused)
+    with pytest.raises(BadReply):
+        ask(client)
+
+
+@pytest.mark.parametrize("instructions", [INTAKE_INSTRUCTIONS, INSTRUCTIONS])
+def test_the_instructions_list_every_fact_name(instructions):
+    assert all(name.value in instructions for name in FactName) and "{" not in instructions
 
 
 def test_waits_out_a_minute_limit():
@@ -116,7 +132,7 @@ def test_minute_limit_does_not_wait_forever():
 
 @pytest.mark.parametrize(
     "replies",
-    [[requests.ConnectionError()] * 2, [(503, {})] * 2, [(401, {})], [(400, {"error": {"code": "other"}})], [(413, {})]],
+    [[requests.ConnectionError()] * 2, [(503, {})] * 2, [(401, {})], [(400, {"error": {"code": "other"}})] * 3, [(413, {})]],
 )
 def test_failures_are_reported(replies):
     client, groq, _ = model(*replies)
