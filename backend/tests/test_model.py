@@ -85,7 +85,7 @@ def test_rejected_replies_are_reported_without_their_text(caplog):
         ('{"number": 1} and {"more', "breaks at character 14"),
         ('{"number": 0}', "does not match the schema"),
         ('{"number": "Anna, 67"}', "(number: int_parsing x1)"),
-        ('{"number": 1, "Anna": 67}', "(the app could have read it)"),
+        ('{"number": 1, "Anna": 67}', "it was complete and is used"),
         ("max completion tokens reached before generating a valid document", "cut off before its end"),
         (None, "did not give its text"),
     ],

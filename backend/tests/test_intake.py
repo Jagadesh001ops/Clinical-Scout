@@ -1,5 +1,8 @@
+import json
+
 import pytest
 
+from backend.agents.errors import BadReply
 from backend.agents.intake import find_trials, read_description
 from backend.agents.profile import FactName, Profile
 from backend.tests.fake_model import model, said
@@ -171,3 +174,26 @@ def test_the_stage_reaches_the_search_unless_it_is_unclear():
         ).as_request().stage
 
     assert [stage("4"), stage("Stage IIIB"), stage("Stage 2", "Stage 3"), stage("advanced"), stage()] == [4, 3, None, None, None]
+
+
+def rejected(*names):
+    """Groq's answer when facts carry these names, which its strict mode lets the model write and then refuses."""
+    facts = [{"name": name, "value": f"Value of {name}", "said": "stage 4"} for name in names]
+    return 400, {"error": {"code": "json_validate_failed", "failed_generation": json.dumps({**READ, "facts": facts})}}
+
+
+def test_a_rejected_reply_is_used_when_only_a_few_names_are_wrong():
+    client, groq, _ = model(rejected("stage", "location", "travel_miles", "ecog_status", "condition", "weight"))
+    facts = read_description(TEXT, client).facts
+    assert len(groq.asked) == 1
+    assert [fact.name.value for fact in facts] == ["stage", "ecog_status", "condition", "other"]
+    assert facts[-1].value == "Value of weight"
+
+
+def test_a_reply_with_mostly_invented_names_is_asked_for_again():
+    bad = rejected("stage", "rash", "fever")
+    client, groq, _ = model(bad, said(READ))
+    assert len(read_description(TEXT, client).facts) == 3 and len(groq.asked) == 2
+    client, _, _ = model(bad, bad, bad)
+    with pytest.raises(BadReply):
+        read_description(TEXT, client)

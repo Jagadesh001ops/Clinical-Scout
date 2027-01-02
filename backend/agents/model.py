@@ -69,7 +69,7 @@ def _misfits(text: str, reply: type[Reply]) -> str:
             for problem in error.errors(include_input=False, include_url=False)
         )
         return ", ".join(f"{what} x{times}" for what, times in found.most_common(5))
-    return "the app could have read it"
+    return "unknown"
 
 
 class ModelClient:
@@ -165,7 +165,8 @@ class ModelClient:
                 self._sleep(1)
             elif status == 400 and self._error_code(response) == "json_validate_failed":
                 self.rejected += 1
-                return None, self._why_rejected(response, reply)
+                text = self._readable(response, reply)
+                return (text, "") if text else (None, self._why_rejected(response, reply))
             elif status == 400:
                 # One description can be refused when all others work, so the caller goes on with the rest.
                 self.rejected += 1
@@ -197,6 +198,17 @@ class ModelClient:
             return (choice["message"]["content"] if choice["finish_reason"] == "stop" else None), "it is empty"
         except (ValueError, KeyError, IndexError, TypeError):
             return None, "it is empty"
+
+    @staticmethod
+    def _readable(response: requests.Response, reply: type[Reply]) -> str | None:
+        """The text of a rejected reply that our own form can still read, such as one with a single misnamed fact."""
+        try:
+            text = response.json()["error"]["failed_generation"]
+            reply.model_validate_json(text)
+        except (ValueError, KeyError, TypeError):
+            return None
+        logger.warning("%s: Groq rejected a reply, but it was complete and is used", reply.__name__)
+        return text
 
     @staticmethod
     def _why_rejected(response: requests.Response, reply: type[Reply]) -> str:
