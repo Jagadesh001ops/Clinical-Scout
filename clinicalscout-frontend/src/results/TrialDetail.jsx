@@ -146,6 +146,7 @@ function TrialDetail({ trial, instant, showAllSignal, onTypingChange }) {
           ))}
         </details>
       )}
+      {!typing && trial.checkedBy && <p className="rs-small">Checked by {trial.checkedBy}</p>}
     </>
   );
 }

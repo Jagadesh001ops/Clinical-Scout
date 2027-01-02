@@ -1,10 +1,15 @@
-# Compares the app's verdicts with physicians' answers, with the GROQ_API_KEY repository secret.
+# Compares the app's verdicts with physicians' answers, on Groq or on Cloudflare, with their repository secrets.
 # It only starts by hand, because it uses a large part of the free daily allowance.
 name: Doctors check
 
 on:
   workflow_dispatch:
     inputs:
+      provider:
+        description: Which provider runs the models
+        type: choice
+        default: groq
+        options: [groq, cloudflare]
       pairs:
         description: How many pairs to finish in all. Start with 3, then 25
         default: "3"
@@ -15,12 +20,14 @@ on:
 permissions:
   contents: read
 
-concurrency: doctors-check
+concurrency: doctors-check-${{ inputs.provider }}
 
 jobs:
   doctors-check:
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    env:
+      RESULTS: ${{ inputs.provider == 'groq' && 'doctors-results' || 'doctors-results-cloudflare' }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -34,29 +41,32 @@ jobs:
         uses: actions/cache/restore@v5
         with:
           path: |
-            doctors-results.json
+            ${{ env.RESULTS }}.json
             metrics
-          key: doctors-results-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: doctors-results-
+          key: ${{ inputs.provider == 'groq' && 'doctors-results' || 'cloudflare-doctors' }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: ${{ inputs.provider == 'groq' && 'doctors-results' || 'cloudflare-doctors' }}-
       - name: Compare with the doctors
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          PROVIDER: ${{ inputs.provider }}
           PAIRS: ${{ inputs.pairs }}
           MAX_TOKENS: ${{ inputs.max_tokens }}
           PYTHONUNBUFFERED: "1"
-        run: python -m backend.scripts.doctors_check --pairs "$PAIRS" --max-tokens "$MAX_TOKENS"
+        run: python -m backend.scripts.doctors_check --provider "$PROVIDER" --pairs "$PAIRS" --max-tokens "$MAX_TOKENS"
       - name: Keep the finished pairs for the next run
         if: always()
         uses: actions/cache/save@v5
         with:
           path: |
-            doctors-results.json
+            ${{ env.RESULTS }}.json
             metrics
-          key: doctors-results-${{ github.run_id }}-${{ github.run_attempt }}
+          key: ${{ inputs.provider == 'groq' && 'doctors-results' || 'cloudflare-doctors' }}-${{ github.run_id }}-${{ github.run_attempt }}
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: doctors-results
+          name: ${{ env.RESULTS }}
           path: |
             doctors-results*.json
             metrics/*.csv

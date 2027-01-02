@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { explain, readProfile } from "./api";
+import ModelStatus from "./ModelStatus";
 import ProfileForm from "./ProfileForm";
 import LiveResults from "./results/LiveResults";
 import SampleResults from "./results/SampleResults";
@@ -95,6 +96,7 @@ function App() {
             </div>
           </form>
         )}
+        <ModelStatus />
       </main>
     </div>
   );

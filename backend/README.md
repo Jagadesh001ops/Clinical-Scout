@@ -25,7 +25,7 @@ The agents need your own free Groq key in a `.env` file in the project folder. S
 - **Tests** use hand-written replies, and need no network and no key.
 - **The live check** searches ClinicalTrials.gov for an invented patient, checks that the API behaves as the code expects, and saves the reply for the tests, without staff contact details.
 - **The agents check** runs both agents once on an invented patient. It fails if a mistake from the first real run comes back, such as reading a clear brain scan as cancer in the brain, and prints the tokens it used.
-- **The Cloudflare check** (`python -m backend.scripts.cloudflare_check`) tests whether Cloudflare Workers AI could stand in for Groq. It needs `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`, and never uses Groq. The app does not use Cloudflare yet.
+- **The Cloudflare check** (`python -m backend.scripts.cloudflare_check`) tests whether Cloudflare Workers AI can stand in for Groq. It needs `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`, and never uses Groq.
 - **The quality check** scores the agents' answers for three invented patients. See "Answer quality" below.
 - **The API** can be tried at http://localhost:8000/docs.
 
@@ -93,7 +93,7 @@ backend\.venv\Scripts\python -m backend.scripts.doctors_check --pairs 3
 backend\.venv\Scripts\python -m backend.scripts.doctors_check
 ```
 
-Or start **Doctors check** under Actions on GitHub. The first command runs three pairs, to see how many tokens they take. The second goes on to 25. A run stops after 80,000 tokens or at Groq's daily limit, and the next one carries on from there. If the agents have changed since, it starts again. A pair that gets no usable reply is tried once more in the next run, and then counts as not answered.
+Or start **Doctors check** under Actions on GitHub. The first command runs three pairs, to see how many tokens they take. The second goes on to 25. A run stops after 80,000 tokens or at Groq's daily limit, and the next one carries on from there. If the agents have changed since, it starts again. Add `--provider cloudflare` to score Cloudflare, which keeps its results in a file of its own. A pair that gets no usable reply is tried once more in the next run, and then counts as not answered.
 
 | `measure` in `scores.csv` | Rules it covers |
 | --- | --- |
@@ -132,6 +132,10 @@ Or start **Accuracy check** under Actions on GitHub. It runs both agents on real
 - Five patients and ten trials are a small sample. Say so when you quote the result.
 
 The trials come from public copies of ClinicalTrials.gov records on GitHub. Each file gives the date the record was last updated when it was copied. The trials may have changed or closed since, so they are for testing only.
+
+`GET /api/health/models` says whether each model can be used: `working` after a real answer in the last 15 minutes, `reachable` when the provider lists it, or what is wrong. It uses no tokens, and reads each provider's list at most once a minute. The last answers and the share of the daily limit are kept in memory, so they start again with the API. That share is an estimate, and leaves out other uses of the same key. `GET /api/health` only says that the API runs.
+
+Each verdict and each row of `llm_metrics.csv` names the model behind it. Cloudflare's names start with `@cf/`. The scripts that score the app never use the backup, so a score never mixes providers.
 
 These endpoints have no sign-in yet, so run them only on your own computer.
 

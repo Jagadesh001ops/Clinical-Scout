@@ -3,7 +3,8 @@
 import pytest
 import requests
 
-from backend.scripts import cloudflare_check
+from backend.agents.model import ModelClient
+from backend.agents.providers import CLOUDFLARE
 from backend.scripts.cloudflare_check import EXPECTED, main
 from backend.tests.fake_model import FakeGroq, said
 
@@ -41,47 +42,43 @@ def keys(monkeypatch):
     monkeypatch.setenv("CLOUDFLARE_API_TOKEN", "secret-token")
 
 
+class Health:
+    def __init__(self, state="reachable"):
+        self.state = state
+
+    def listed(self, _provider):
+        return {"@cf/openai/gpt-oss-120b": self.state}
+
+
+def run(*replies, health="reachable"):
+    session = FakeGroq(*replies)
+    return main(ModelClient(session, sleep=lambda _: None, provider=CLOUDFLARE), Health(health)), session
+
+
 def test_passes_when_both_agents_answer_well(capsys):
-    cloudflare = FakeGroq(said(INTAKE), check())
-    assert main(cloudflare) == 0
-    assert cloudflare.asked[0]["model"] == "@cf/openai/gpt-oss-20b"
+    code, cloudflare = run(said(INTAKE), check())
+    assert code == 0 and cloudflare.asked[0]["model"] == "@cf/openai/gpt-oss-20b"
     assert "from the facts Groq saved" in capsys.readouterr().out
 
 
 def test_an_answer_given_as_an_object_is_fine():
     reply = said(INTAKE)
     reply["choices"][0]["message"]["content"] = INTAKE
-    assert main(FakeGroq(reply, check())) == 0
-
-
-def test_tries_the_second_form_when_the_first_is_refused(capsys):
-    refused = (400, {"errors": [{"code": 5006, "message": "bad response_format"}]})
-    cloudflare = FakeGroq(refused, said(INTAKE), check())
-    assert main(cloudflare) == 0
-    assert "schema" in cloudflare.asked[0]["response_format"]["json_schema"]
-    assert "properties" in cloudflare.asked[1]["response_format"]["json_schema"]
-    assert "bad response_format" in capsys.readouterr().out
+    assert run(reply, check())[0] == 0
 
 
 def test_fails_when_no_reply_has_the_expected_form():
-    assert main(FakeGroq(*[said("Here is the profile: 58 years old")] * 4)) == 1
+    assert run(*[said("Here is the profile: 58 years old")] * 3)[0] == 1
 
 
-def test_fails_on_a_wrong_verdict(capsys):
-    assert main(FakeGroq(said(INTAKE), check(line2="not_met"))) == 1
+def test_fails_on_a_wrong_verdict_or_a_model_that_is_not_listed(capsys):
+    assert run(said(INTAKE), check(line2="not_met"))[0] == 1
     assert "Stage IV colon or rectal cancer: expected met, got not_met" in capsys.readouterr().out
-
-
-def test_stops_at_once_when_the_allowance_is_used(capsys):
-    cloudflare = FakeGroq((429, {"errors": [{"message": "daily free allocation used"}]}))
-    assert main(cloudflare) == 1
-    assert len(cloudflare.asked) == 1
+    assert run(said(INTAKE), check(), health="not_listed")[0] == 1
 
 
 def test_agent_2_carries_on_from_the_facts_groq_saved():
-    intake = {**INTAKE, "facts": []}
-    cloudflare = FakeGroq(said(intake), check())
-    main(cloudflare)
+    _, cloudflare = run(said({**INTAKE, "facts": []}), check())
     sent = cloudflare.asked[1]["messages"]
     assert len(sent) == 2  # The instructions and the facts, and no chat history.
     assert "FOLFIRI" in sent[1]["content"]
@@ -89,11 +86,11 @@ def test_agent_2_carries_on_from_the_facts_groq_saved():
 
 def test_never_shows_the_token_or_account(capsys):
     url = "https://api.cloudflare.com/client/v4/accounts/secret-account/ai"
-    assert main(FakeGroq(*[requests.ConnectionError(url)] * 2)) == 1
+    assert run(*[requests.ConnectionError(url)] * 2)[0] == 1
     assert "secret-" not in capsys.readouterr().out
 
 
 def test_names_the_missing_settings(monkeypatch, capsys):
     monkeypatch.delenv("CLOUDFLARE_API_TOKEN")
-    assert cloudflare_check.main(FakeGroq()) == 1
+    assert run()[0] == 1
     assert "CLOUDFLARE_API_TOKEN" in capsys.readouterr().out

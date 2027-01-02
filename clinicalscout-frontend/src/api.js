@@ -12,15 +12,18 @@ const newRun = () => {
   run = { id: crypto.randomUUID(), searched: false };
 };
 
-async function post(path, body, signal) {
+const post = (path, body, signal) =>
+  send(path, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "X-Run-Id": run.id },
+    body: JSON.stringify(body),
+    signal,
+  });
+
+async function send(path, options) {
   let response;
   try {
-    response = await fetch(`/api${path}`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "X-Run-Id": run.id },
-      body: JSON.stringify(body),
-      signal,
-    });
+    response = await fetch(`/api${path}`, options);
   } catch (error) {
     if (error.name === "AbortError") throw error;
     throw new ApiError("backend_unreachable", "The ClinicalScout backend is not running.");
@@ -55,6 +58,8 @@ export function findTrials(profile, signal) {
 export const checkTrial = (nctId, profile, signal) => post(`/trials/${nctId}/check`, profile, signal);
 export const scoreAnswers = (profile, checks, signal) => post("/quality", { profile, checks }, signal);
 export const testBias = (profile, check, signal) => post(`/trials/${check.nct_id}/bias`, { profile, check }, signal);
+
+export const modelHealth = (signal) => send("/health/models", { signal });
 
 const EXPLANATIONS = {
   backend_unreachable: "The ClinicalScout backend is not running. Start it, then try again.",

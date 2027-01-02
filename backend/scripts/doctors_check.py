@@ -2,9 +2,10 @@
 
     python -m backend.scripts.doctors_check --pairs 3
     python -m backend.scripts.doctors_check
+    python -m backend.scripts.doctors_check --provider cloudflare
 
-It runs both agents on real Groq for each pair of a patient and a trial. Finished pairs are saved in
-doctors-results.json, so a run that stops, at --max-tokens or at Groq's daily limit, carries on from there
+It runs both agents on one real provider for each pair of a patient and a trial, never on a mix. Finished pairs are
+saved in doctors-results.json, or doctors-results-cloudflare.json, so a run that stops, at --max-tokens or at the daily limit, carries on from there
 next time. If the agents have changed since, it starts again, because one score must not mix two versions.
 
 A pair the model gives no usable reply for is tried again in the next run. If that fails too, every rule
@@ -23,6 +24,7 @@ from ..agents.checker import check_trial
 from ..agents.errors import BadReply, ModelUnavailable
 from ..agents.intake import read_description
 from ..agents.model import ModelClient
+from ..agents.providers import PROVIDERS
 from ..evaluation.doctors import FIRST_SAMPLE, Agreement, Compared, DoctorsReport, compare_with_doctors, load_pairs, report
 from ..quality.log import MetricsLog, answer_metrics
 
@@ -76,10 +78,16 @@ def main() -> int:
     options = argparse.ArgumentParser(description="Compares the app's verdicts with physicians' answers.")
     options.add_argument("--pairs", type=int, default=FIRST_SAMPLE, help=f"how many pairs to finish in all, up to {len(pairs)}")
     options.add_argument("--max-tokens", type=int, default=80_000, help="start no new pair after this many tokens in this run")
-    options.add_argument("--save", type=Path, default=Path("doctors-results.json"))
+    options.add_argument("--provider", choices=[provider.name for provider in PROVIDERS], default=PROVIDERS[0].name)
+    options.add_argument("--save", type=Path, help="where to keep the finished pairs, one file for each provider")
     chosen = options.parse_args()
+    provider = next(provider for provider in PROVIDERS if provider.name == chosen.provider)
+    suffix = "" if provider is PROVIDERS[0] else f"-{provider.name}"
+    source = SOURCE + suffix.replace("-", "_")
+    chosen.save = chosen.save or Path(f"doctors-results{suffix}.json")
+    print(f"Both agents run on {provider.label}")
 
-    model, log = ModelClient(), MetricsLog()
+    model, log = ModelClient(provider=provider), MetricsLog()
     saved = load_results(chosen.save)
     waiting = [pair for pair in pairs[:chosen.pairs] if str(pair.order) not in saved["pairs"]]
     problem, finished, failed = None, 0, []
@@ -92,10 +100,10 @@ def main() -> int:
             break
         before = model.tokens_used
         try:
-            with log.step("read_description", saved["run_id"], model, SOURCE):
+            with log.step("read_description", saved["run_id"], model, source):
                 profile = read_description(pair.case, model)
             read = model.tokens_used - before
-            with log.step("check_trial", saved["run_id"], model, SOURCE, pair.nct_id) as row:
+            with log.step("check_trial", saved["run_id"], model, source, pair.nct_id) as row:
                 check = check_trial(pair.trial, profile, model)
                 row |= answer_metrics(profile, check)
         except BadReply as error:
@@ -136,7 +144,7 @@ def main() -> int:
         lost = [order for order, pair in saved["pairs"].items() if "failed" in pair]
         if lost:
             print(f"  Pairs without a usable reply, counted as not answered: {', '.join(lost)}")
-        log.measures(saved["run_id"], found.pairs, {"doctors_main": found.main, "doctors_all_rules": found.all_rules}, SOURCE)
+        log.measures(saved["run_id"], found.pairs, {"doctors_main": found.main, "doctors_all_rules": found.all_rules}, source)
         print(f"\nSaved to {chosen.save}, and to the CSV files in {log.folder}")
     if not log.all_saved():
         print("WARNING  Some rows could not be added to the CSV files")
