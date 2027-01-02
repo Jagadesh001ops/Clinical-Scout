@@ -39,6 +39,14 @@ const REPORT = {
 };
 REPORT.specificity.vague = [];
 REPORT.saved = true;
+const health = (groq, cloudflare) => ({
+  backup_on: cloudflare !== "off", can_answer: [groq, cloudflare].some((s) => ["working", "reachable"].includes(s)),
+  models: [["Groq", "first", groq], ["Cloudflare", "backup", cloudflare]].flatMap(([provider, role, state]) =>
+    ["Reading descriptions and searching", "Checking trials"].map((job, i) => ({
+      provider, role, job, state, model: `${provider}-${i}`, last_answer: null, requests_left: role === "first" ? 90 : null, used_today: 0.12,
+    }))
+  ),
+});
 let handlers;
 let calls;
 
@@ -72,8 +80,10 @@ beforeEach(() => {
     shortlist: () => answer(shortlist([1, 2, 3, 4, 5, 6].map(ranked))),
     check: () => answer({ ...CHECK, nct_id: calls.at(-1).path.split("/")[3] }),
     quality: () => answer(REPORT),
+    health: () => answer(health("working", "off")),
   };
   vi.stubGlobal("fetch", async (path, options) => {
+    if (path === "/api/health/models") return handlers.health();
     calls.push({ path, body: JSON.parse(options.body), run: options.headers["X-Run-Id"] });
     return handlers[path.split("/").pop()](options);
   });
@@ -230,4 +240,27 @@ test("a backend that is not running is explained, and the description is kept", 
   await readProfile();
   expect(screen.getByRole("alert")).toHaveTextContent("The ClinicalScout backend is not running");
   expect(screen.getByLabelText("Your situation")).toHaveValue(TEXT);
+});
+
+test("the status line follows the models and never blocks the form", async () => {
+  render(<App />);
+  await wait(100);
+  expect(screen.getByText(/AI models ready\. Groq: working\. Cloudflare backup: off/)).toBeInTheDocument();
+  expect(screen.getByText(/Checking trials, Groq: working, no answer yet since the start, 90 requests left today, about 12%/)).toBeInTheDocument();
+  handlers.health = () => answer(health("limit_reached", "reachable"));
+  await wait(60_000);
+  expect(screen.getByText(/AI models ready\. Groq: free limit reached\. Cloudflare backup: ready/)).toBeInTheDocument();
+  handlers.health = () => answer("", 500);
+  await wait(60_000);
+  expect(screen.queryByText(/AI models/)).toBeNull();
+  expect(screen.getByLabelText("Your situation")).toBeEnabled();
+});
+
+test("a checked trial names the models behind it", async () => {
+  const [first, second] = CHECK.requirements;
+  const requirements = [{ ...first, model: "openai/gpt-oss-120b" }, { ...second, model: "@cf/openai/gpt-oss-120b" }];
+  handlers.check = () => answer({ ...CHECK, requirements, nct_id: calls.at(-1).path.split("/")[3] });
+  await search();
+  await wait(8000);
+  expect(screen.getByText("Checked by gpt-oss-120b on Groq and gpt-oss-120b on Cloudflare")).toBeInTheDocument();
 });

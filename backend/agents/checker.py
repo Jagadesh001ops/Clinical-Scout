@@ -108,6 +108,7 @@ class Requirement(BaseModel):
     fact: FactName | None
     patient_facts: list[Fact] = Field(description="The patient's saved facts behind the verdict, copied by code")
     settles: str | None
+    model: str | None = Field(default=None, description="The model that gave the verdict, by its provider's own name")
 
 
 class LeftOut(BaseModel):
@@ -291,7 +292,7 @@ def _supported(verdict: Verdict, line: Line, facts: list[Fact]) -> bool:
     return any(fact.name not in NEEDS_SAYING or not says_absent(fact.value) for fact in facts)
 
 
-def _requirement(item: RequirementReply, line: Line, known: list[Fact]) -> Requirement:
+def _requirement(item: RequirementReply, line: Line, known: list[Fact], model: str | None = None) -> Requirement:
     facts = _evidence(item, known)
     verdict: Verdict = "unknown" if item.verdict == "not_a_rule" else item.verdict
     why, settles = item.why, item.settles
@@ -313,6 +314,7 @@ def _requirement(item: RequirementReply, line: Line, known: list[Fact]) -> Requi
         fact=item.fact,
         patient_facts=facts,
         settles=settles if verdict == "unknown" else None,
+        model=model,
     )
 
 
@@ -383,6 +385,7 @@ def check_trial(trial: Trial, profile: Profile, model: ModelClient) -> TrialChec
     lines, left_out = split_criteria(trial.criteria)
     known = _known(profile)
     replies: list[CheckReply] = []
+    read_by: dict[int, str] = {}  # The model behind each line's answer, as it can change partway.
 
     def ask(batch: list[Line]) -> dict[int, list[RequirementReply]]:
         reply = model.ask(
@@ -395,6 +398,7 @@ def check_trial(trial: Trial, profile: Profile, model: ModelClient) -> TrialChec
             number = _line_for(item, batch)
             if number is not None:
                 found.setdefault(number, []).append(item)
+                read_by[number] = model.answered_by[-1]
         return found
 
     answers: dict[int, list[RequirementReply]] = {}
@@ -429,7 +433,7 @@ def check_trial(trial: Trial, profile: Profile, model: ModelClient) -> TrialChec
         if items and all(_is_note(item, line) for item in items):
             left_out.append(LeftOut(quote=line.text, reason="note"))
             continue
-        requirements += [_requirement(item, line, known) for item in items if not _is_note(item, line)] or [_skipped(line)]
+        requirements += [_requirement(item, line, known, read_by.get(line.number)) for item in items if not _is_note(item, line)] or [_skipped(line)]
 
     order = {"not_met": 0, "unknown": 1, "met": 2}
     counts: dict[Verdict, int] = {v: sum(r.verdict == v for r in requirements) for v in ("met", "unknown", "not_met")}

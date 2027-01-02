@@ -45,6 +45,12 @@ export function toCard({ trial, distance_miles: miles, nearest_site: site, reaso
   };
 }
 
+// Cloudflare's names for models start with @cf/. Two are named if the app changed provider partway.
+function checkedBy(requirements) {
+  const models = [...new Set(requirements.map((r) => r.model).filter(Boolean))];
+  return models.map((id) => `${id.split("/").pop()} on ${id.startsWith("@cf/") ? "Cloudflare" : "Groq"}`).join(" and ");
+}
+
 export function withCheck(card, check) {
   return {
     ...card,
@@ -52,6 +58,7 @@ export function withCheck(card, check) {
     status: check.status,
     fit: check.fit,
     summary: check.summary,
+    checkedBy: checkedBy(check.requirements),
     questions: check.questions,
     records: check.records,
     leftOut: check.left_out.map(({ quote, reason }) => ({ quote, reason: LEFT_OUT[reason] })),

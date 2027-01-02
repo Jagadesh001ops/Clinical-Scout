@@ -48,6 +48,10 @@ body {
 .app .notice button { margin-top: 0.5rem; }
 .app .error { background: #fdecea; color: #8c1d18; }
 
+.app .model-status { margin-top: 1.5rem; color: #4a5672; font-size: 0.9rem; }
+.app .model-status summary { min-height: 44px; display: list-item; padding: 0.6rem 0; cursor: pointer; }
+.app .model-status ul { margin: 0 0 0.5rem 1.25rem; }
+
 @media (max-width: 560px) {
   .app .fact { grid-template-columns: minmax(0, 1fr) auto; padding-bottom: 0.5rem; }
   .app .fact select { grid-column: 1 / -1; }

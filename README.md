@@ -30,7 +30,7 @@ The best five trials are checked automatically. The others are checked on reques
 | --- | --- |
 | Website | React 19, built with Vite |
 | API | FastAPI, Python 3.11 or newer |
-| Models | GPT-OSS 20B and 120B on Groq's free plan |
+| Models | GPT-OSS 20B and 120B on Groq's free plan, with Cloudflare Workers AI as an optional backup |
 | Trial data | ClinicalTrials.gov API, version 2 |
 
 ## Run it
@@ -48,6 +48,8 @@ docker compose up --build --watch
 The website is at http://localhost:3000 and the API at http://localhost:8000/docs. Saved code changes are picked up while it runs; reload the page to see them. Packages are downloaded the first time, and again only when `backend/requirements.txt`, `package.json` or `package-lock.json` changes. After changing `.env`, run the command again.
 
 **Open the sample case** needs no key and no API.
+
+**Backup provider.** When Groq reaches its daily limit, is down, or keeps giving unusable replies, Cloudflare Workers AI can take over. Only the request that failed moves on, so finished trials are kept. It is off until you add both Cloudflare values to `.env` and set `MODEL_BACKUP=on`. Patient descriptions then also go to Cloudflare, so use invented patients only. The first page shows whether each model can be used.
 
 Every run adds rows to two files in the `metrics` folder: `llm_metrics.csv` and `scores.csv`. They hold measurements only, never what the patient wrote. See [backend/README.md](backend/README.md).
 
@@ -88,7 +90,7 @@ npm test
 
 These tests use no network and no key. To try the real services, open **Actions > Live check > Run workflow** on GitHub. It reads the key from a repository secret named `GROQ_API_KEY`. The same checks can be run locally, as described in [backend/README.md](backend/README.md).
 
-**Actions > Doctors check > Run workflow** compares the app's verdicts with answers that three physicians agreed on. **Actions > Accuracy check > Run workflow** compares the app's answers with an answer key. The key is a draft until someone has checked it, and so are its scores.
+**Actions > Doctors check > Run workflow** compares the app's verdicts with answers that three physicians agreed on, with the models on Groq or on Cloudflare. **Actions > Accuracy check > Run workflow** compares the app's answers with an answer key. The key is a draft until someone has checked it, and so are its scores.
 
 ## Folders
 

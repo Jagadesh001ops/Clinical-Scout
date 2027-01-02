@@ -15,6 +15,9 @@ from .agents.errors import ModelUnavailable
 from .agents.intake import Shortlist, find_trials, read_description
 from .agents.model import ModelClient
 from .agents.profile import Profile
+from .fallback.board import Board
+from .fallback.chain import ModelChain
+from .fallback.health import Health, HealthCheck
 from .quality.bias_test import BiasTest, run_bias_test
 from .quality.log import MetricsLog, answer_metrics
 from .quality.measures import QualityReport, measure
@@ -28,15 +31,21 @@ api = APIRouter(prefix="/api")
 
 _client = RegistryClient()
 _log = MetricsLog()
+_board = Board()
+_health = HealthCheck(_board)
 
 
 def get_client() -> RegistryClient:
     return _client
 
 
-def get_model() -> ModelClient:
+def get_model() -> ModelClient | ModelChain:
     """One for each request, so that its token count belongs to that request alone."""
-    return ModelClient()
+    return ModelChain(_board)
+
+
+def get_health() -> HealthCheck:
+    return _health
 
 
 def get_log() -> MetricsLog:
@@ -49,7 +58,7 @@ def get_run_id(x_run_id: Annotated[str | None, Header(pattern=r"^[A-Za-z0-9][A-Z
 
 
 Registry = Annotated[RegistryClient, Depends(get_client)]
-Model = Annotated[ModelClient, Depends(get_model)]
+Model = Annotated[ModelClient | ModelChain, Depends(get_model)]
 Log = Annotated[MetricsLog, Depends(get_log)]
 RunId = Annotated[str, Depends(get_run_id)]
 TrialId = Annotated[str, Path(pattern=r"^NCT\d{8}$")]
@@ -104,7 +113,14 @@ def model_unavailable(_request, error: ModelUnavailable) -> JSONResponse:
 
 @api.get("/health")
 def health() -> dict[str, str]:
+    """Only says that the API runs. Docker asks every 30 seconds, so it must not depend on other services."""
     return {"status": "ClinicalScout API is running"}
+
+
+@api.get("/health/models")
+def model_health(check: Annotated[HealthCheck, Depends(get_health)]) -> Health:
+    """Says whether each model can be used. It uses none of the model allowance."""
+    return check.read()
 
 
 @api.post("/trials/search")
@@ -155,6 +171,8 @@ def quality(answers: Answers, log: Log, run_id: RunId) -> Scores:
 def bias(nct_id: TrialId, checked: CheckedTrial, model: Model, client: Registry, log: Log, run_id: RunId) -> BiasTest:
     """Checks the trial again with only sex or age changed. It costs up to three more checks."""
     trial = client.trial(nct_id)
+    # Another provider could answer differently for the same patient, which would look like bias.
+    model = model.pinned(next((item.model for item in checked.check.requirements if item.model), None))
     with log.step("bias_test", run_id, model, nct_id=nct_id):
         result = run_bias_test(trial, checked.profile, checked.check, model)
     log.bias_test(run_id, result)

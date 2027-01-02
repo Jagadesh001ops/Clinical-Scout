@@ -63,7 +63,7 @@ def pair_replies(pair):
 
 
 def run(monkeypatch, log, path, client, *options):
-    monkeypatch.setattr(doctors_check, "ModelClient", lambda: client)
+    monkeypatch.setattr(doctors_check, "ModelClient", lambda **_: client)
     monkeypatch.setattr(doctors_check, "MetricsLog", lambda: log)
     monkeypatch.setattr(sys, "argv", ["doctors_check", "--save", str(path), *options])
     return doctors_check.main()
@@ -110,3 +110,15 @@ def test_a_pair_that_fails_twice_counts_as_not_answered(monkeypatch, tmp_path, l
     lost = json.loads(path.read_text(encoding="utf-8"))["pairs"]["1"]["rules"]
     assert lost and all(rule["app"] is None for rule in lost)
     assert "counted as not answered: 1" in capsys.readouterr().out
+
+
+def test_each_provider_has_results_and_scores_of_its_own(monkeypatch, tmp_path, log):
+    client, _, _ = model(*pair_replies(PAIRS[0]))
+    asked_for = []
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(doctors_check, "ModelClient", lambda provider: asked_for.append(provider.name) or client)
+    monkeypatch.setattr(doctors_check, "MetricsLog", lambda: log)
+    monkeypatch.setattr(sys, "argv", ["doctors_check", "--provider", "cloudflare", "--pairs", "1"])
+    assert doctors_check.main() == 0
+    assert asked_for == ["cloudflare"] and [file.name for file in tmp_path.glob("*.json")] == ["doctors-results-cloudflare.json"]
+    assert ",doctors_check_cloudflare," in (log.folder / "scores.csv").read_text()

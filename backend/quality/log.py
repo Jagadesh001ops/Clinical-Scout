@@ -89,7 +89,7 @@ class MetricsLog:
         """Times one AI step and saves its row, also when it fails. More values can be added to the row."""
         name, prompt = STEPS[step]
         row = {"run_id": run_id, "source": source, "step": step, "model": name, "prompt": prompt, "nct_id": nct_id}
-        started, tokens, spent = time.monotonic(), model.tokens_used, model.spent.copy()
+        started, tokens, spent, answers = time.monotonic(), model.tokens_used, model.spent.copy(), len(model.answered_by)
         outcome = "ok"
         try:
             yield row
@@ -99,6 +99,8 @@ class MetricsLog:
         finally:
             row |= {
                 "time": _now(), "outcome": outcome,
+                # More than one if the app changed provider partway.
+                "model": " + ".join(dict.fromkeys(model.answered_by[answers:])) or model.model_id(name),
                 "seconds": round(time.monotonic() - started, 1), "tokens": model.tokens_used - tokens,
                 **{name: model.spent[name] - spent[name] for name in TOKEN_COLUMNS},
             }
